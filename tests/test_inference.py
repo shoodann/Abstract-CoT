@@ -34,11 +34,13 @@ class InferenceTests(unittest.TestCase):
             tokenizer = types.SimpleNamespace(eos_token_id=0, convert_tokens_to_ids=lambda x: [11, 12],
                                               decode=lambda ids, **kw: '42' if ids == [4, 2] else '<token_1>')
             args = types.SimpleNamespace(config=str(root/'config.json'), model_dir=None, question=None,
-                   questions=str(root/'questions.json'), mode='both', diagnostic_samples=0, output=str(root/'out'), test_limit=3)
+                   questions=str(root/'questions.json'), mode='both', diagnostic_samples=1, output=str(root/'out'), test_limit=3)
             metrics = {'seconds': .01, 'ttft_seconds': .001, 'finish_reason': 'stop', 'generated_tokens': 2}
             with contextlib.ExitStack() as stack:
                 load = stack.enter_context(patch('abstract_cot_pilot.modeling.load_model', return_value=(object(), None)))
-                stack.enter_context(patch('abstract_cot_pilot.modeling.decode', return_value=([4, 2], metrics, [])))
+                decoder = stack.enter_context(patch('abstract_cot_pilot.modeling.decode', return_value=([4, 2], metrics, [])))
+                import torch
+                stack.enter_context(patch('abstract_cot_pilot.modeling.replay_predictors', return_value=[torch.ones(2)]))
                 prompt = stack.enter_context(patch('abstract_cot_pilot.modeling.prompt_ids', return_value=[1, 2]))
                 stack.enter_context(patch('abstract_cot_pilot.modeling.sync'))
                 stack.enter_context(patch.object(inference, 'codes_for', return_value=([13], metrics, [])))
@@ -50,9 +52,11 @@ class InferenceTests(unittest.TestCase):
                 inference.run(args)
                 inference.run(args)
                 self.assertEqual(load.call_count, 1)
+                self.assertTrue(all(not call.kwargs.get('capture', False) for call in decoder.call_args_list))
                 self.assertTrue(all(call.args[1] != '42' for call in prompt.call_args_list))
             rows = read_jsonl(root/'out/answers.jsonl')
             self.assertEqual(len(rows), 2)
+            self.assertTrue(all('diagnostic_seconds' in row for row in rows))
             self.assertEqual({r['mode'] for r in rows}, {'abstract', 'direct'})
             self.assertTrue(json.loads((root/'out/summary.json').read_text())['complete'])
             inventory = json.loads((root/'out/outputs.json').read_text())

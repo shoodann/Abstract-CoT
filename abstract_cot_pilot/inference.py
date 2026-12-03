@@ -130,7 +130,7 @@ def run(args):
                'source_hash': source_hash(), 'diagnostic_samples': args.diagnostic_samples,
                'system': 'You solve mathematical problems carefully and accurately.',
                'instruction': DIRECT, 'decoding': 'greedy; native thinking off',
-               'timing': 'Includes diagnostic copies and answer re-prefill; excludes model load/warmup.'}
+               'timing': 'Includes answer re-prefill; excludes diagnostic replay/transfer/save and model load/warmup.'}
     output = Path(args.output) if args.output else experiment/'inference'/digest(binding)[:12]
     if not output.is_absolute():
         output = ROOT/output
@@ -177,10 +177,10 @@ def run(args):
                     prefix = prompt_ids(tokenizer, row['problem'], DIRECT)
                     if mode == 'abstract':
                         codes, code_info, code_states = codes_for(model, tokenizer, row, cfg, False, False,
-                                                                 cfg['seed'], capture=capture)
+                                                                 cfg['seed'], capture=False)
                         prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT)+[begin]+codes+[end]
                     tokens, metrics, states = decode(model, prefix, normal, cfg['max_answer_tokens'],
-                                                    {tokenizer.eos_token_id}, capture=capture)
+                                                    {tokenizer.eos_token_id}, capture=False)
                     elapsed = time.perf_counter()-start
                     record = {'time': stamp(), 'id': row['id'], 'mode': mode, 'problem': row['problem'],
                               'gold': row.get('gold'), 'reference_solution': row.get('solution'),
@@ -193,10 +193,17 @@ def run(args):
                               'peak_allocated_bytes': torch.cuda.max_memory_allocated(),
                               'peak_reserved_bytes': torch.cuda.max_memory_reserved(), 'diagnostic_capture': capture,
                               'forced_closure_is_inserted_not_generated': code_info.get('forced_closure', False)}
-                    if states:
+                    if capture:
+                        from .modeling import replay_predictors
+                        diagnostic_start = time.perf_counter()
+                        states = replay_predictors(model, prefix, tokens)
+                        if mode == 'abstract':
+                            code_states = replay_predictors(model, prompt_ids(tokenizer, row['problem'], ABSTRACT)+[begin], codes)
+                        record['diagnostic_seconds'] = time.perf_counter()-diagnostic_start
+                        record['diagnostic_method'] = 'post-timing teacher-forced replay; not cached online states'
                         path = output/'diagnostics'/f'{index:04d}-{mode}.pt'
                         path.parent.mkdir(exist_ok=True)
-                        torch.save({'answer_predictor_states_fp32': torch.stack(states),
+                        torch.save({'answer_predictor_states_fp32': torch.stack(states) if states else None,
                                     'abstract_predictor_states_fp32': torch.stack(code_states) if code_states else None,
                                     'answer_ids': tokens, 'abstract_ids': codes}, path)
                         record['diagnostic'] = path.relative_to(output).as_posix()

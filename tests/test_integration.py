@@ -59,6 +59,21 @@ class QwenIntegrationTests(unittest.TestCase):
             batch = ([100, 101, 102, 298, 234, 299, 103, 104],
                      [PROMPT, PROMPT, COT, ABS, ABS, END, ANSWER, ANSWER],
                      [False, False, False, False, True, False, True, True])
+            # Compare selected-position head loss AND parameter gradients to the full-logit reference.
+            model.eval()
+            selected_loss, _ = loss_parts(model, batch, True)
+            trainable = [p for p in model.parameters() if p.requires_grad]
+            sparse_grads = torch.autograd.grad(selected_loss, trainable)
+            full_inputs = torch.tensor([batch[0]])
+            full_mask = attention_bias(batch[1], True, 'cpu', torch.float32)
+            full_logits = model(input_ids=full_inputs, attention_mask=full_mask, use_cache=False).logits[0, :-1]
+            target_mask = torch.tensor(batch[2][1:])
+            full_loss = torch.nn.functional.cross_entropy(full_logits[target_mask], torch.tensor(batch[0][1:])[target_mask])
+            full_grads = torch.autograd.grad(full_loss, trainable)
+            self.assertTrue(torch.allclose(selected_loss, full_loss, atol=1e-6, rtol=1e-6))
+            for left, right in zip(sparse_grads, full_grads):
+                self.assertTrue(torch.allclose(left, right, atol=2e-6, rtol=2e-5))
+            del selected_loss, sparse_grads, full_logits, full_loss, full_grads, trainable
             original = rows.base.weight.detach().clone()
             optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=.01)
             model.train()

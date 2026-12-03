@@ -71,6 +71,31 @@ class ProtocolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             choose_splits([],[],10,5,25,0)
 
+    def test_only_end_delimiter_is_supervised(self):
+        ids, _, targets = layout([10], [11], [12], 13, 14, [15], 16, True,
+                                  supervise_delimiters=False, supervise_end=True)
+        self.assertFalse(targets[ids.index(13)])
+        self.assertTrue(targets[ids.index(14)])
+
+    def test_append_does_not_read_entire_file(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'rows.jsonl'
+            append_jsonl(path, {'id': 1})
+            with patch.object(Path, 'read_bytes', side_effect=AssertionError('full read forbidden')):
+                append_jsonl(path, {'id': 2})
+            self.assertEqual(len(read_jsonl(path)), 2)
+
+    def test_torn_utf8_trailing_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'rows.jsonl'
+            append_jsonl(path, {'id': 1})
+            with path.open('ab') as stream:
+                stream.write(b'{"text":"\\xc3')
+            self.assertEqual(read_jsonl(path), [{'id': 1}])
+            append_jsonl(path, {'id': 2})
+            self.assertEqual(read_jsonl(path), [{'id': 1}, {'id': 2}])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,6 +1,7 @@
 """Verify tied token-row gradients, frozen base weights and adapter-independent CPU decoding with a tiny model."""
 
 import types
+from unittest.mock import patch
 import unittest
 import torch
 from torch import nn
@@ -45,6 +46,26 @@ class RowTests(unittest.TestCase):
         self.assertEqual(tokens,[2,3])
         self.assertEqual(model.calls,[(2,2),(1,3)])
         self.assertEqual(metrics['finish_reason'],'stop')
+
+    def test_timer_closes_before_diagnostics_and_no_per_token_sync(self):
+        class Tiny(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.device = torch.device('cpu')
+            def forward(self, **kw):
+                return types.SimpleNamespace(logits=torch.tensor([[[0., 2.]]]), past_key_values=None)
+        with patch('abstract_cot_pilot.modeling.sync') as sync_mock, \
+             patch('abstract_cot_pilot.modeling.time.perf_counter', side_effect=[10., 11., 13.]) as clock, \
+             patch('abstract_cot_pilot.modeling.replay_predictors') as replay:
+            def replay_after_timer(*args):
+                self.assertEqual(clock.call_count, 3)
+                return [torch.ones(2)]
+            replay.side_effect = replay_after_timer
+            _, metrics, vectors = decode(Tiny(), [0], [1], 5, set(), capture=True)
+            self.assertEqual(metrics['seconds'], 3.)
+            self.assertEqual(metrics['ttft_seconds'], 1.)
+            self.assertEqual(sync_mock.call_count, 3)
+            self.assertEqual(len(vectors), 1)
 
 
 if __name__ == '__main__':

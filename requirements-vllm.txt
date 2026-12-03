@@ -1,0 +1,3 @@
+# Use a separate Linux/WSL environment; let vLLM resolve its compatible CUDA torch stack.
+vllm==0.11.2
+transformers==4.57.6

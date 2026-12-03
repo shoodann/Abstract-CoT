@@ -3,7 +3,10 @@
   "model_revision": "main",
   "dataset": "SevenAIGmbH/MATH-lighteval",
   "dataset_revision": "main",
-  "levels": ["Level 4", "Level 5"],
+  "levels": [
+    "Level 4",
+    "Level 5"
+  ],
   "train_samples": 1000,
   "validation_samples": 50,
   "validation_probes": 5,
@@ -27,5 +30,6 @@
   "checkpoint_every_updates": 25,
   "gpu_sample_seconds": 2,
   "diagnostic_samples": 3,
-  "output": "experiments/abstract-cot-qwen3-4b-pilot-001"
+  "output": "experiments/abstract-cot-qwen3-4b-pilot-002",
+  "supervise_end": true
 }

@@ -24,7 +24,7 @@ def profile_batches(model, tokenizer, row, config, root):
         targets[at:at] = [False]*extra
         batches.append((tokens, segments, targets))
     results = []
-    for size in [1, 2, 4]:
+    for size in [n for n in [1, 2, 4] if config['gradient_accumulation'] % n == 0]:
         optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=1e-4)
         model.train()
         model.zero_grad(set_to_none=True)
@@ -32,6 +32,7 @@ def profile_batches(model, tokenizer, row, config, root):
         torch.cuda.reset_peak_memory_stats()
         result = {'microbatch_size': size, 'sequence_length': config['max_length'],
                   'total_bytes': torch.cuda.get_device_properties(0).total_memory}
+        loss = None
         try:
             elapsed = 0
             for bottleneck, batch in zip([True, False], batches):
@@ -45,12 +46,13 @@ def profile_batches(model, tokenizer, row, config, root):
                     sync()
                     if repeat == 1:
                         elapsed += time.perf_counter()-start
-                    del loss
+                    loss = None
             result.update(passed=True, seconds_per_microbatch=elapsed/2,
                           samples_per_second=2*size/elapsed)
         except torch.cuda.OutOfMemoryError:
             result.update(passed=False, error='CUDA OOM; no recommendation for this batch')
         finally:
+            loss = None
             result['peak_allocated_bytes'] = torch.cuda.max_memory_allocated()
             result['peak_reserved_bytes'] = torch.cuda.max_memory_reserved()
             optimizer.zero_grad(set_to_none=True)
@@ -64,11 +66,11 @@ def profile_batches(model, tokenizer, row, config, root):
     chosen = select_profile(results)
     report = {'profiles': results, 'recommended': chosen,
               'scope': 'Training only; synthetic max-length repeated example, not an accuracy test or full-run ETA.',
-              'effective_batch_target': 8,
+              'effective_batch_target': config['gradient_accumulation'],
               'command': f"python run.py train --microbatch-size {chosen['microbatch_size']}" if chosen else None}
     write_json(root/'batch-profile.json', report)
     if chosen:
-        print(f"[recommended] {report['command']} | effective batch=8 | then: python run.py full", flush=True)
+        print(f"[recommended] {report['command']} | effective batch={config['gradient_accumulation']} | then: python run.py full", flush=True)
     else:
         raise RuntimeError('No batch passed with 15% VRAM headroom. Reduce max_length in a NEW experiment config.')
     return report

@@ -111,7 +111,7 @@ def make_batch(tokenizer, row, codes, config, bottleneck):
     answer = tokenizer.encode(row['gold'], add_special_tokens=False)
     begin, end = tokenizer.convert_tokens_to_ids(['<beginabstract>', '<endabstract>'])
     ids, segments, targets = layout(prompt, cot, codes, begin, end, answer,
-                                    tokenizer.eos_token_id, bottleneck, config['supervise_delimiters'])
+                                    tokenizer.eos_token_id, bottleneck, config['supervise_delimiters'], config.get('supervise_end'))
     if len(ids) > config['max_length']:
         raise ValueError(f"Sample {row['id']} exceeds max_length; no silent truncation.")
     return ids, segments, targets
@@ -143,13 +143,15 @@ def loss_many(model, batches, bottleneck):
         mask[i, :, :n, :n] = attention_bias(segments, bottleneck, device, model.dtype)[0]
         for j in range(n, length):
             mask[i, 0, j, j] = 0
-    out = model(input_ids=inputs, attention_mask=mask, use_cache=False)
+    base = model.get_base_model() if hasattr(model, "get_base_model") else model
+    hidden = base.model(input_ids=inputs, attention_mask=mask, use_cache=False).last_hidden_state
     losses, answer_losses, abstract_losses = [], [], []
     answer_count = abstract_count = 0
     for i, (ids, segments, targets) in enumerate(batches):
         selected = torch.tensor(targets[1:], device=device)
         labels = torch.tensor(ids[1:], device=device)
-        values = F.cross_entropy(out.logits[i, :len(ids)-1][selected].float(), labels[selected], reduction='none')
+        logits = model.get_output_embeddings()(hidden[i, :len(ids)-1][selected])
+        values = F.cross_entropy(logits.float(), labels[selected], reduction='none')
         answer = torch.tensor(segments[1:], device=device)[selected] == ANSWER
         losses.append(values.mean())
         answer_losses.append(values[answer].mean())
@@ -174,13 +176,7 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
     generator = torch.Generator(device=device).manual_seed(seed)
     allowed = torch.tensor(allowed_ids, device=device)
     tokens, hidden = [], []
-    handle = None
-    if capture:
-        base = model.get_base_model() if hasattr(model, 'get_base_model') else model
-        norm = base.model.norm
-        def collect(module, inputs, output):
-            hidden.append(output[0, -1].detach().float().cpu())
-        handle = norm.register_forward_hook(collect)
+    full_mask = torch.ones((1, len(prefix)+max_tokens), device=device, dtype=torch.long)
     cache = None
     ids = torch.tensor([prefix], device=device)
     sync()
@@ -190,7 +186,7 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
     try:
         for i in range(max_tokens):
             total = len(prefix) + i
-            out = model(input_ids=ids, attention_mask=torch.ones((1, total), device=device, dtype=torch.long),
+            out = model(input_ids=ids, attention_mask=full_mask[:, :total],
                         past_key_values=cache, use_cache=True, logits_to_keep=1)
             cache = out.past_key_values
             scores = out.logits[0, -1, allowed].float()
@@ -199,8 +195,8 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
             else:
                 choice = scores.argmax().reshape(1)
             token = int(allowed[choice].item())
-            sync()
             if ttft is None:
+                sync()
                 ttft = time.perf_counter() - start
                 prefill = ttft
             tokens.append(token)
@@ -210,11 +206,27 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
             ids = torch.tensor([[token]], device=device)
             del out
     finally:
-        if handle:
-            handle.remove()
         model.train(was_training)
     sync()
     elapsed = time.perf_counter() - start
+    if capture:
+        hidden = replay_predictors(model, prefix, tokens)
     return tokens, {'seconds': elapsed, 'ttft_seconds': ttft, 'prefill_and_first_token_seconds': prefill,
                     'generated_tokens': len(tokens), 'finish_reason': reason,
                     'tokens_per_second': len(tokens)/elapsed if elapsed else None}, hidden
+
+
+@torch.inference_mode()
+def replay_predictors(model, prefix, tokens):
+    if not tokens:
+        return []
+    was_training = model.training
+    model.eval()
+    try:
+        base = model.get_base_model() if hasattr(model, 'get_base_model') else model
+        ids = torch.tensor([prefix+tokens[:-1]], device=model.device)
+        hidden = base.model(input_ids=ids, attention_mask=torch.ones_like(ids), use_cache=False).last_hidden_state
+        selected = hidden[0, len(prefix)-1:len(prefix)-1+len(tokens)].detach().float().cpu()
+        return list(selected.unbind(0))
+    finally:
+        model.train(was_training)

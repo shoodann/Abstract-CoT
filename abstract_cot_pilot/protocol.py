@@ -72,12 +72,12 @@ def random_codes(solution, encode, ids, maximum, rng):
     return [rng.choice(ids) for _ in range(min(maximum, max(1, length)))]
 
 
-def layout(prompt, cot, codes, begin, end, answer, eos, bottleneck, supervise_delimiters=False):
+def layout(prompt, cot, codes, begin, end, answer, eos, bottleneck, supervise_delimiters=False, supervise_end=None):
     ids = prompt + cot + [begin] + codes + [end] + answer + [eos]
     segments = ([PROMPT]*len(prompt) + [COT]*len(cot) + [ABS]*(1+len(codes))
                 + [END] + [ANSWER]*(len(answer)+1))
     targets = ([False]*(len(prompt)+len(cot)) + [supervise_delimiters]
-               + [True]*len(codes) + [supervise_delimiters] + [True]*(len(answer)+1))
+               + [True]*len(codes) + [supervise_delimiters if supervise_end is None else supervise_end] + [True]*(len(answer)+1))
     return ids, segments, targets
 
 
@@ -93,13 +93,13 @@ def read_jsonl(path):
     if not path.exists():
         return []
     rows = []
-    with path.open(encoding='utf-8') as stream:
+    with path.open('rb') as stream:
         lines = stream.readlines()
     for i, line in enumerate(lines):
         try:
             rows.append(json.loads(line))
-        except json.JSONDecodeError:
-            if i != len(lines)-1 or line.endswith('\n'):
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            if i != len(lines)-1 or line.endswith(b'\n'):
                 raise
     return rows
 
@@ -107,17 +107,31 @@ def read_jsonl(path):
 def append_jsonl(path, row):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    # Recover a torn final append before writing another durable record.
-    if path.exists():
-        raw = path.read_bytes()
-        if raw and not raw.endswith(b'\n'):
-            last = raw.rfind(b'\n') + 1
-            try:
-                json.loads(raw[last:])
-                with path.open('ab') as stream:
+    # Inspect only the trailing record when recovering an interrupted append.
+    if path.exists() and path.stat().st_size:
+        with path.open('rb+') as stream:
+            stream.seek(-1, 2)
+            if stream.read(1) != b'\n':
+                end = stream.tell()
+                position, tail = end, b''
+                while position:
+                    size = min(4096, position)
+                    position -= size
+                    stream.seek(position)
+                    tail = stream.read(size)+tail
+                    newline = tail.rfind(b'\n')
+                    if newline >= 0:
+                        start = position+newline+1
+                        tail = tail[newline+1:]
+                        break
+                else:
+                    start = 0
+                try:
+                    json.loads(tail)
+                    stream.seek(end)
                     stream.write(b'\n')
-            except json.JSONDecodeError:
-                path.write_bytes(raw[:last])
+                except (json.JSONDecodeError, UnicodeDecodeError):
+                    stream.truncate(start)
     import os
     with path.open('a', encoding='utf-8') as stream:
         stream.write(json.dumps(row, ensure_ascii=False) + '\n')

@@ -95,8 +95,8 @@ def check(config, root):
             record('CUDA kernel', True, 'BF16 matrix multiplication completed.')
         except Exception as error:
             record('CUDA kernel', False, repr(error))
-    record('config', config['test_samples'] == 25 and config['train_samples'] >= 4*config['policy_iterations'],
-           'Full test uses 25 frozen examples; enough staged training samples required.')
+    record('config', config['test_samples'] > 0 and config['train_samples'] >= 4*config['policy_iterations'],
+           'Full test uses a positive frozen sample count; enough staged training samples required.')
     record('budgets', all(config[k] > 0 for k in ['policy_iterations', 'epochs_per_phase', 'gradient_accumulation',
              'max_abstract_tokens', 'max_answer_tokens', 'max_text_tokens', 'checkpoint_every_updates', 'gpu_sample_seconds'])
            and 0 < config['validation_probes'] <= config['validation_samples'] and config['codebook_size'] == 64,
@@ -268,7 +268,7 @@ def checkpoint(model, embedding, tokenizer, optimizer, state, root):
                 'cuda_rng': torch.cuda.get_rng_state_all(), 'python_rng': random.getstate()}, temporary/'training.pt')
     write_json(temporary/'state.json', state)
     temporary.rename(path)
-    write_json(root/'latest.json', {'path': str(path.relative_to(root)), 'state': state})
+    write_json(root/'latest.json', {'path': path.relative_to(root).as_posix(), 'state': state})
     print(f"[checkpoint] Saved: {path}", flush=True)
     return path
 
@@ -374,13 +374,14 @@ def train(config, root, microbatch=None):
             start = time.perf_counter()
             stats = []
             from .modeling import loss_many
-            for offset in range(0, len(chunk), microbatch):
-                group = chunk[offset:offset+microbatch]
-                inputs = [make_batch(tokenizer, row, trace['codes'], cfg, bottleneck) for row, trace in group]
+            packed = [make_batch(tokenizer, row, trace['codes'], cfg, bottleneck) for row, trace in chunk]
+            packed.sort(key=lambda batch: len(batch[0]))
+            for offset in range(0, len(packed), microbatch):
+                inputs = packed[offset:offset+microbatch]
                 loss, detail = loss_many(model, inputs, bottleneck)
                 if not torch.isfinite(loss):
                     raise FloatingPointError('Non-finite loss; stopped without marking training complete.')
-                (loss*len(group)/len(chunk)).backward()
+                (loss*len(inputs)/len(chunk)).backward()
                 stats.append(detail)
             norm = torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], cfg['max_grad_norm'])
             if not torch.isfinite(norm):
@@ -474,17 +475,25 @@ def evaluate(config, root, smoke_mode=False, interventions=False):
                     elif condition == 'repeated':
                         codes = [vocab[0]]*len(codes)
                     else:
-                        other = abstract_rows[test[(index+1) % len(test)]['id']]['abstract_ids']
-                        codes = (other*math.ceil(len(codes)/max(1,len(other))))[:len(codes)] if other else [vocab[0]]*len(codes)
+                        donors = [test[(index+offset) % len(test)]['id'] for offset in range(1, len(test))]
+                        donor = next((key for key in donors if abstract_rows[key]['abstract_ids']), None)
+                        if donor is not None:
+                            other = abstract_rows[donor]['abstract_ids']
+                            codes = (other*math.ceil(len(codes)/len(other)))[:len(codes)]
+                            code_info['donor_id'] = donor
+                        else:
+                            code_info['intervention_note'] = 'No nonempty donor; original retained, no effective intervention.'
+                    if not codes:
+                        code_info['intervention_note'] = 'Empty abstract sequence; no effective intervention.'
                 else:
                     codes, code_info, code_hidden = codes_for(model, tokenizer, row, cfg, False, False, cfg['seed'],
-                                                              capture=index < cfg['diagnostic_samples'])
+                                                              capture=False)
                 prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT)+[begin]+codes+[end]
             else:
                 prefix = prompt_ids(tokenizer, row['problem'], TEXT if condition == 'original_text' else DIRECT)
             budget = cfg['max_text_tokens'] if condition == 'original_text' else cfg['max_answer_tokens']
             tokens, answer_info, hidden = decode(model, prefix, normal_ids, budget, {tokenizer.eos_token_id},
-                                                 capture=is_abstract and index < cfg['diagnostic_samples'])
+                                                 capture=False)
             elapsed = time.perf_counter()-start
             answer = tokenizer.decode(tokens, skip_special_tokens=True)
             extracted = boxed(answer)
@@ -497,18 +506,27 @@ def evaluate(config, root, smoke_mode=False, interventions=False):
                       'answer_metrics': answer_info, 'end_to_end_seconds': elapsed,
                       'question_to_first_answer_seconds': elapsed-answer_info['seconds']+answer_info['ttft_seconds'],
                       'answer_prefill_tokens': len(prefix), 'normal_generated_tokens': len(tokens),
+                      'intervention_changed': (codes != abstract_rows[row['id']]['abstract_ids']) if interventions else None,
                       'abstract_code_tokens': len(codes), 'total_generated_tokens': code_info.get('generated_tokens',0)+len(tokens),
                       'allocated_bytes': torch.cuda.memory_allocated(), 'reserved_bytes': torch.cuda.memory_reserved(),
                       'peak_allocated_bytes': torch.cuda.max_memory_allocated(),
                       'peak_reserved_bytes': torch.cuda.max_memory_reserved(),
                       'recomputed_answer_prefix': is_abstract,
-                      'diagnostic_capture': is_abstract and index < cfg['diagnostic_samples'],
+                      'diagnostic_capture': index < cfg['diagnostic_samples'],
                       'closure_accounting': 'forced closing token is inserted, not an additional model forward',
                       'generation': 'greedy; native Qwen thinking disabled; plain CoT prompt for original_text'}
-            if hidden:
+            if index < cfg['diagnostic_samples']:
+                from .modeling import replay_predictors
+                diagnostic_start = time.perf_counter()
+                hidden = replay_predictors(model, prefix, tokens)
+                if is_abstract:
+                    code_prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT)+[begin]
+                    code_hidden = replay_predictors(model, code_prefix, codes)
+                record['diagnostic_seconds'] = time.perf_counter()-diagnostic_start
+                record['diagnostic_method'] = 'post-timing teacher-forced replay; not cached online states'
                 diagnostic = root/'diagnostics'/f'{condition}-{index:03d}.pt'
                 diagnostic.parent.mkdir(exist_ok=True)
-                torch.save({'answer_last_layer_states_fp32': torch.stack(hidden), 'answer_ids': tokens,
+                torch.save({'answer_last_layer_states_fp32': torch.stack(hidden) if hidden else None, 'answer_ids': tokens,
                             'abstract_last_layer_states_fp32': torch.stack(code_hidden) if code_hidden else None,
                             'abstract_ids': codes, 'id': row['id'],
                             'meaning': 'pre-LM-head predictor states, not embeddings of the selected token'}, diagnostic)

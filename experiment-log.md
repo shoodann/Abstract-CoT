@@ -41,3 +41,11 @@ Artefakt yolu:
 - export_model.py: LoRA + 66 satırı standart HF ağırlıklarına birleştirme; geçici hedef, provenance/hash listesi. GPU export bu makinede çalıştırılmadı.
 - CPU: 16 test PASS; inference resume/envanter/elle karar koruma ve gerçek küçük Qwen3 modelini birleştirip HF olarak yeniden yükleme dahil.
 - EEG skill kaynakları repoya ve kişisel skill klasörüne konuldu. README Türkçe karakterleri onarıldı.
+
+## 2026-12-03 — vLLM varsayılanı ve ölçüm düzeltmeleri
+
+- infer.py varsayılan vLLM; dört koşullu vLLM smoke/full; HF referansı --backend hf ile korunur. Eğitim HF olarak kalır.
+- 0.11.2 API sürümü sabitlendi; ayrı WSL ortamı. GPU’da vLLM ve HF model kopyası aynı anda tutulmaz.
+- Üretim zamanlayıcısı içinde aktivasyon hook/CPU aktarımı yok. Tanı sonradan ayrı süreçte, kaydedilen dizilerin HF replay’i; native vLLM aktivasyonu değil.
+- Seçili konumlarda head loss/gradient eşitliği, stop hedefi, IO/timing ve streaming protokolü test edildi. CPU 24 test PASS; gerçek CUDA/vLLM smoke bu makinede çalıştırılmadı.
+- Yeni output pilot-002. Supervise_end true yerel hedef değişikliği; loss ağırlıkları aynı. Gemini kararları docs/review-20261203.md içinde.

@@ -383,12 +383,25 @@ def invoke(args):
         refresh_root(output, conditions, len(rows)*len(conditions))
     write_json(output/'complete.json', {'complete': len(all_rows)==len(rows)*len(conditions), 'signature': signature,
                                       'recorded': len(all_rows), 'expected': len(rows)*len(conditions)})
-    write_json(output/'comparison.json', [{'condition': c, 'n': len([r for r in all_rows if r['condition']==c]),
-                'mean_seconds': sum(r['seconds'] for r in all_rows if r['condition']==c)/len(rows),
-                'mean_tokens': sum(r['generated_tokens'] for r in all_rows if r['condition']==c)/len(rows),
-                'mean_shared_preparation_seconds': sum(r.get('shared_preparation_seconds',0) for r in all_rows if r['condition']==c)/len(rows),
-                'cost_scope': 'modified-answer execution; shared preparation separate' if c in INTERVENTIONS else 'whole question generation',
-                'accuracy': None, 'review': f'{c}/manual-review.csv'} for c in conditions])
+    from .verifier import verify_math_answer
+    comparison = []
+    for c in conditions:
+        cond_rows = [r for r in all_rows if r['condition'] == c]
+        cond_gold = [r for r in cond_rows if r.get('gold')]
+        auto_ok = sum(1 for r in cond_gold if verify_math_answer(r['answer'], r['gold'])[0])
+        comparison.append({
+            'condition': c,
+            'n': len(cond_rows),
+            'mean_seconds': sum(r['seconds'] for r in cond_rows)/len(rows),
+            'mean_tokens': sum(r['generated_tokens'] for r in cond_rows)/len(rows),
+            'mean_abstract_tokens': sum(r.get('abstract_code_tokens', 0) for r in cond_rows)/len(rows),
+            'mean_shared_preparation_seconds': sum(r.get('shared_preparation_seconds',0) for r in cond_rows)/len(rows),
+            'cost_scope': 'modified-answer execution; shared preparation separate' if c in INTERVENTIONS else 'whole question generation',
+            'accuracy': None,
+            'auto_accuracy': auto_ok/len(cond_gold) if cond_gold else None,
+            'review': f'{c}/manual-review.csv',
+        })
+    write_json(output/'comparison.json', comparison)
     refresh_root(output, conditions, len(rows)*len(conditions))
     print(f'PASS {args.stage}: {len(all_rows)} answers. Saved: {output}', flush=True)
 

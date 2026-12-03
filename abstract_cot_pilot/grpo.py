@@ -1,0 +1,309 @@
+"""Constrained two-phase on-policy GRPO RL stage with verifiable math equivalence rewards."""
+
+import math
+import random
+import time
+from pathlib import Path
+
+import torch
+from torch.nn import functional as F
+
+from .modeling import decode, decode_batch, prompt_ids, sync
+from .protocol import ABSTRACT, append_jsonl, code_names, write_json
+from .verifier import verify_math_answer
+
+
+def _trainable_state(model):
+    return [(name, param) for name, param in model.named_parameters() if param.requires_grad]
+
+
+def _snapshot_cpu(named_params):
+    return {name: param.detach().cpu().clone() for name, param in named_params}
+
+
+def _load_snapshot(named_params, snapshot):
+    for name, param in named_params:
+        param.data.copy_(snapshot[name].to(device=param.device, dtype=param.dtype))
+
+
+def _constrained_log_probs(logits, targets, allowed_tensor, mask_stop_mask=None, mask_steps=0):
+    """Compute exact log P(target | allowed_tensor) with optional min_tokens stop masking."""
+    if len(targets) == 0:
+        return logits.new_zeros((0,), dtype=torch.float32)
+    scores = logits[:, allowed_tensor].float()
+    if mask_stop_mask is not None and mask_steps > 0 and mask_stop_mask.any() and (~mask_stop_mask).any():
+        steps = min(mask_steps, scores.shape[0])
+        scores = scores.clone()
+        scores[:steps] = scores[:steps].masked_fill(mask_stop_mask.unsqueeze(0), float('-inf'))
+    log_z = scores.logsumexp(dim=-1)
+    # Vectorized lookup of each target token inside allowed_tensor.
+    target_pos = (targets.unsqueeze(-1) == allowed_tensor.unsqueeze(0)).long().argmax(-1)
+    target_scores = scores.gather(-1, target_pos.unsqueeze(-1)).squeeze(-1)
+    return target_scores - log_z
+
+
+def rollout_log_probs(model, rollout, abs_tensor, norm_tensor, stop_mask, min_abs_tokens):
+    """Single causal forward pass returning concatenated constrained token log-probs (abstract + answer)."""
+    device = model.device
+    full_seq = rollout['abs_prefix'] + rollout['codes'] + [rollout['end_id']] + rollout['ans_tokens']
+    ids = torch.tensor([full_seq], device=device, dtype=torch.long)
+    mask = torch.ones_like(ids)
+    base = model.get_base_model() if hasattr(model, 'get_base_model') else model
+    hidden = base.model(input_ids=ids, attention_mask=mask, use_cache=False).last_hidden_state[0]
+    head = model.get_output_embeddings()
+
+    n_prefix = len(rollout['abs_prefix'])
+    n_abs = len(rollout['raw_abs'])
+    n_codes = len(rollout['codes'])
+    n_ans = len(rollout['ans_tokens'])
+
+    parts = []
+    if n_abs > 0:
+        abs_hidden = hidden[n_prefix - 1:n_prefix - 1 + n_abs]
+        abs_logits = head(abs_hidden)
+        abs_targets = torch.tensor(rollout['raw_abs'], device=device, dtype=torch.long)
+        parts.append(_constrained_log_probs(abs_logits, abs_targets, abs_tensor, stop_mask, min_abs_tokens))
+    if n_ans > 0:
+        ans_start = n_prefix + n_codes
+        ans_hidden = hidden[ans_start:ans_start + n_ans]
+        ans_logits = head(ans_hidden)
+        ans_targets = torch.tensor(rollout['ans_tokens'], device=device, dtype=torch.long)
+        parts.append(_constrained_log_probs(ans_logits, ans_targets, norm_tensor))
+    if not parts:
+        return hidden.new_zeros((0,), dtype=torch.float32)
+    return torch.cat(parts, dim=0)
+
+
+def score_rollout(ans_text, gold, ans_reason, code_len, empty_penalty):
+    """Compute scalar RL reward from math equivalence + anti-collapse penalty."""
+    ok, extracted, verify_reason = verify_math_answer(ans_text, gold)
+    correct = bool(ok and ans_reason == 'stop')
+    reward = 1.0 if correct else 0.0
+    if code_len == 0:
+        reward -= empty_penalty
+    return reward, {'correct': correct, 'verified': bool(ok), 'extracted': extracted, 'reason': verify_reason}
+
+
+def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begin, end):
+    group_size = int(cfg['grpo_group_size'])
+    abs_allowed = code_ids + [end]
+    abs_prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT) + [begin]
+    seeds = [int(cfg['seed']) + 100000 + step * 100 + g for g in range(group_size)]
+    abs_seqs, abs_reasons = decode_batch(
+        model, abs_prefix, abs_allowed, int(cfg['grpo_max_abstract_tokens']), {end},
+        batch_size=group_size, sample=True, seeds=seeds,
+        min_tokens=int(cfg.get('min_grpo_abstract_tokens', 0)),
+        temperature=float(cfg.get('grpo_temp_abstract', 0.9)),
+    )
+    rollouts = []
+    empty_penalty = float(cfg.get('grpo_empty_penalty', 0.25))
+    max_ans = int(cfg['grpo_max_answer_tokens'])
+    temp_ans = float(cfg.get('grpo_temp_answer', 0.3))
+    for g in range(group_size):
+        raw_abs = abs_seqs[g]
+        abs_reason = abs_reasons[g]
+        codes = raw_abs[:-1] if (raw_abs and raw_abs[-1] == end) else list(raw_abs)
+        ans_prefix = abs_prefix + codes + [end]
+        ans_tokens, ans_info, _ = decode(
+            model, ans_prefix, normal_ids, max_ans, {tokenizer.eos_token_id},
+            sample=True, seed=seeds[g] + 50, temperature=temp_ans,
+        )
+        ans_text = tokenizer.decode(ans_tokens, skip_special_tokens=True)
+        reward, detail = score_rollout(ans_text, row['gold'], ans_info['finish_reason'], len(codes), empty_penalty)
+        rollouts.append({
+            'abs_prefix': abs_prefix,
+            'raw_abs': raw_abs,
+            'codes': codes,
+            'end_id': end,
+            'abs_reason': abs_reason,
+            'ans_tokens': ans_tokens,
+            'ans_reason': ans_info['finish_reason'],
+            'ans_text': ans_text,
+            'reward': reward,
+            **detail,
+        })
+    return rollouts
+
+
+def _grpo_update_step(model, optimizer, ref_snapshot, rollouts, cfg, abs_tensor, norm_tensor, stop_mask):
+    rewards = [r['reward'] for r in rollouts]
+    mean_r = sum(rewards) / len(rewards)
+    var_r = sum((r - mean_r) ** 2 for r in rewards) / len(rewards)
+    std_r = math.sqrt(var_r)
+    if std_r < 1e-6:
+        return {'skipped': True, 'mean_reward': mean_r, 'std_reward': std_r,
+                'loss': 0.0, 'kl': 0.0, 'grad_norm': 0.0}
+
+    advantages = [(r - mean_r) / std_r for r in rewards]
+    min_abs = int(cfg.get('min_grpo_abstract_tokens', 0))
+    kl_coef = float(cfg.get('grpo_kl_coef', 0.02))
+    named_params = _trainable_state(model)
+
+    cur_snapshot = _snapshot_cpu(named_params)
+    ref_log_probs = []
+    was_training = model.training
+    model.eval()
+    try:
+        _load_snapshot(named_params, ref_snapshot)
+        with torch.inference_mode():
+            for rollout in rollouts:
+                lp = rollout_log_probs(model, rollout, abs_tensor, norm_tensor, stop_mask, min_abs)
+                ref_log_probs.append(lp.detach())
+    finally:
+        _load_snapshot(named_params, cur_snapshot)
+        model.train(was_training)
+
+    optimizer.zero_grad(set_to_none=True)
+    model.train()
+    total_loss = 0.0
+    total_kl = 0.0
+    group_size = len(rollouts)
+    for g, rollout in enumerate(rollouts):
+        pol_lp = rollout_log_probs(model, rollout, abs_tensor, norm_tensor, stop_mask, min_abs)
+        if pol_lp.numel() == 0:
+            continue
+        ref_lp = ref_log_probs[g]
+        diff = ref_lp - pol_lp
+        # Schulman k3 unbiased non-negative KL estimator.
+        kl = diff.clamp(-20.0, 20.0).exp() - diff - 1.0
+        adv = advantages[g]
+        loss_g = (-(adv * pol_lp - kl_coef * kl).mean()) / group_size
+        if not torch.isfinite(loss_g):
+            raise FloatingPointError('Non-finite GRPO loss; stopped without corrupting weights.')
+        loss_g.backward()
+        total_loss += float(loss_g.item())
+        total_kl += float(kl.mean().item()) / group_size
+
+    norm = torch.nn.utils.clip_grad_norm_([p for _, p in named_params], float(cfg['max_grad_norm']))
+    if not torch.isfinite(norm):
+        raise FloatingPointError('Non-finite GRPO gradient; optimizer step not applied.')
+    optimizer.step()
+    return {'skipped': False, 'mean_reward': mean_r, 'std_reward': std_r,
+            'loss': total_loss, 'kl': total_kl, 'grad_norm': float(norm)}
+
+
+def smoke_grpo_step(model, embedding, tokenizer, row, cfg):
+    """Run one disposable tiny GRPO rollout+update during smoke check to prove finite gradients."""
+    begin, end = tokenizer.convert_tokens_to_ids(['<beginabstract>', '<endabstract>'])
+    code_ids = tokenizer.convert_tokens_to_ids(code_names(cfg['codebook_size']))
+    abs_allowed = code_ids + [end]
+    special_set = set(embedding.ids.tolist())
+    normal_ids = [i for i in range(len(tokenizer)) if i not in special_set]
+    device = model.device
+    abs_tensor = torch.tensor(abs_allowed, device=device, dtype=torch.long)
+    norm_tensor = torch.tensor(normal_ids, device=device, dtype=torch.long)
+    stop_mask = torch.tensor([tok == end for tok in abs_allowed], device=device, dtype=torch.bool)
+
+    tiny_cfg = dict(cfg, grpo_group_size=2, grpo_max_abstract_tokens=4, grpo_max_answer_tokens=4,
+                    min_grpo_abstract_tokens=0, grpo_kl_coef=0.02, max_grad_norm=1.0)
+    named_params = _trainable_state(model)
+    ref_snapshot = _snapshot_cpu(named_params)
+    token_param = embedding.rows
+    lora = [p for _, p in named_params if p is not token_param]
+    opt = torch.optim.AdamW([
+        {'params': lora, 'lr': float(cfg.get('grpo_lora_lr', 2e-5))},
+        {'params': [token_param], 'lr': float(cfg.get('grpo_token_lr', 5e-4))},
+    ], weight_decay=0)
+    rollouts = _generate_group(model, tokenizer, row, tiny_cfg, 0, code_ids, normal_ids, begin, end)
+    # Guarantee distinct advantages in smoke check so backward + step are exercised cleanly.
+    if len(set(r['reward'] for r in rollouts)) < 2:
+        rollouts[0]['reward'] = 1.0
+        rollouts[1]['reward'] = 0.0
+    stats = _grpo_update_step(model, opt, ref_snapshot, rollouts, tiny_cfg, abs_tensor, norm_tensor, stop_mask)
+    return {'passed': not stats['skipped'] and math.isfinite(stats['loss']) and math.isfinite(stats['grad_norm']),
+            'stats': stats, 'rollout_codes': [len(r['codes']) for r in rollouts]}
+
+
+def run_grpo(model, embedding, tokenizer, train_rows, cfg, root, state, checkpoint_fn, validate_fn, resume_optimizer=False):
+    """Run resumable constrained on-policy GRPO RL stage and save final checkpoint."""
+    root = Path(root)
+    ref_path = root / 'grpo-ref.pt'
+    named_params = _trainable_state(model)
+    if state.get('stage') == 'grpo' and ref_path.exists():
+        ref_snapshot = torch.load(ref_path, map_location='cpu', weights_only=True)
+    else:
+        ref_snapshot = _snapshot_cpu(named_params)
+        torch.save(ref_snapshot, ref_path)
+
+    token_param = embedding.rows
+    lora = [p for _, p in named_params if p is not token_param]
+    optimizer = torch.optim.AdamW([
+        {'params': lora, 'lr': float(cfg.get('grpo_lora_lr', 2e-5))},
+        {'params': [token_param], 'lr': float(cfg.get('grpo_token_lr', 5e-4))},
+    ], weight_decay=0)
+
+    latest_file = root / 'latest.json'
+    if resume_optimizer and latest_file.exists():
+        latest = json_load(latest_file)
+        saved = torch.load(root / latest['path'] / 'training.pt', map_location='cpu', weights_only=True)
+        optimizer.load_state_dict(saved['optimizer'])
+        torch.set_rng_state(saved['torch_rng'])
+        if saved.get('cuda_rng') and torch.cuda.is_available():
+            torch.cuda.set_rng_state_all(saved['cuda_rng'])
+        random.setstate(saved['python_rng'])
+
+    begin, end = tokenizer.convert_tokens_to_ids(['<beginabstract>', '<endabstract>'])
+    code_ids = tokenizer.convert_tokens_to_ids(code_names(cfg['codebook_size']))
+    abs_allowed = code_ids + [end]
+    special_set = set(embedding.ids.tolist())
+    normal_ids = [i for i in range(len(tokenizer)) if i not in special_set]
+    device = model.device
+    abs_tensor = torch.tensor(abs_allowed, device=device, dtype=torch.long)
+    norm_tensor = torch.tensor(normal_ids, device=device, dtype=torch.long)
+    stop_mask = torch.tensor([tok == end for tok in abs_allowed], device=device, dtype=torch.bool)
+
+    rng = random.Random(int(cfg['seed']) + 777)
+    order = list(range(len(train_rows)))
+    rng.shuffle(order)
+
+    total_steps = int(cfg['grpo_steps'])
+    start_step = int(state.get('grpo_step', 0))
+    phases = 2 * int(cfg['policy_iterations'])
+    every = int(cfg['checkpoint_every_updates'])
+
+    state = dict(state, stage='grpo', grpo_step=start_step, complete=False)
+    for step in range(start_step, total_steps):
+        row = train_rows[order[step % len(order)]]
+        sync()
+        t0 = time.perf_counter()
+        rollouts = _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begin, end)
+        stats = _grpo_update_step(model, optimizer, ref_snapshot, rollouts, cfg, abs_tensor, norm_tensor, stop_mask)
+        sync()
+        elapsed = time.perf_counter() - t0
+
+        state = dict(state, stage='grpo', grpo_step=step + 1, updates=state['updates'] + 1)
+        code_lens = [len(r['codes']) for r in rollouts]
+        ans_lens = [len(r['ans_tokens']) for r in rollouts]
+        correct_cnt = sum(1 for r in rollouts if r['correct'])
+        empty_cnt = sum(1 for r in rollouts if len(r['codes']) == 0)
+
+        append_jsonl(root / 'grpo.jsonl', {
+            'step': step + 1,
+            'id': row['id'],
+            'seconds': elapsed,
+            **stats,
+            'correct_count': correct_cnt,
+            'empty_count': empty_cnt,
+            'code_lengths': code_lens,
+            'answer_lengths': ans_lens,
+            'rewards': [r['reward'] for r in rollouts],
+        })
+        print(
+            f"[grpo {step + 1}/{total_steps}] r={stats['mean_reward']:.2f} "
+            f"ok={correct_cnt}/{len(rollouts)} empty={empty_cnt}/{len(rollouts)} "
+            f"abs={sum(code_lens)/len(code_lens):.1f} kl={stats['kl']:.4f} "
+            f"{'SKIP ' if stats['skipped'] else ''}{elapsed:.1f}s",
+            flush=True,
+        )
+        if state['updates'] % every == 0 and step + 1 < total_steps:
+            checkpoint_fn(model, embedding, tokenizer, optimizer, state, root)
+
+    validate_fn(model, tokenizer, cfg, root, phases)
+    state = dict(state, stage='grpo', phase=phases + 1, grpo_step=total_steps, complete=True)
+    checkpoint_fn(model, embedding, tokenizer, optimizer, state, root)
+    return state
+
+
+def json_load(path):
+    import json
+    return json.loads(Path(path).read_text(encoding='utf-8'))

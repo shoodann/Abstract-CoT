@@ -41,6 +41,7 @@ def questions(args, experiment):
 
 
 def report(output, expected):
+    from .verifier import verify_math_answer
     rows = read_jsonl(output/'answers.jsonl')
     review = output/'manual-review.csv'
     previous = {}
@@ -48,14 +49,21 @@ def report(output, expected):
         with review.open(encoding='utf-8-sig', newline='') as stream:
             previous = {(r['mode'], r['id']): r for r in csv.DictReader(stream)}
     fields = ['id', 'mode', 'problem', 'gold', 'answer', 'abstract_text', 'seconds',
-              'question_to_first_answer_seconds', 'generated_tokens', 'correct_manual', 'review_note']
+              'question_to_first_answer_seconds', 'generated_tokens',
+              'auto_verified', 'auto_extracted', 'auto_verify_reason', 'correct_manual', 'review_note']
+    verified = []
     with review.open('w', encoding='utf-8-sig', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, extrasaction='ignore')
         writer.writeheader()
         for row in rows:
+            ok, ext, reason = verify_math_answer(row['answer'], row['gold']) if row.get('gold') else (None, '', '')
+            verified.append(ok)
             existing = previous.get((row['mode'], row['id']), {})
-            writer.writerow(dict(row, correct_manual=existing.get('correct_manual', ''),
+            writer.writerow(dict(row, auto_verified=ok, auto_extracted=ext, auto_verify_reason=reason,
+                                 correct_manual=existing.get('correct_manual', ''),
                                  review_note=existing.get('review_note', '')))
+    with_gold = [v for v in verified if v is not None]
+    auto_acc = (sum(1 for v in with_gold if v) / len(with_gold)) if with_gold else None
     lines = ['# Inference çıktıları', '', 'Doğruluk elle değerlendirilir; biçimsel eşleşme başarı sayılmaz.', '']
     for row in rows:
         lines += [f"## {row['id']} — {row['mode']}", '', f"Soru: {row['problem']}", '',
@@ -71,9 +79,10 @@ def report(output, expected):
                'complete': actual_keys == expected_keys and len(rows) == expected,
                'missing': sorted(expected_keys-actual_keys), 'unexpected': sorted(actual_keys-expected_keys),
                'duplicate_records': len(rows)-len(actual_keys), 'accuracy': None,
+               'auto_accuracy': auto_acc,
                'answer_length_caps': sum(r['answer_metrics']['finish_reason'] == 'length' for r in rows),
                'mean_seconds': sum(r['seconds'] for r in rows)/len(rows) if rows else None,
-               'accuracy_note': 'Manual adjudication required; missing gold is not a wrong answer.'})
+               'accuracy_note': 'Manual adjudication required; auto_accuracy is symbolic verifier only.'})
     entries = []
     for path in sorted(output.rglob('*')):
         if path.is_file() and path.name not in ('outputs.json', 'outputs.md'):

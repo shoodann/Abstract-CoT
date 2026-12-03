@@ -5,6 +5,7 @@ import importlib.metadata
 import json
 import os
 import platform
+import random
 import signal
 import subprocess
 import sys
@@ -17,6 +18,32 @@ from .runner import ROOT, source_hash, environment, stage, stamp
 from .inference import file_hash, report
 
 VERSION = '0.11.2'
+INTERVENTIONS = ('shuffled', 'random', 'other_question', 'repeated')
+
+
+def intervene(codes, mode, vocab, sources, current_id, seed):
+    result = list(codes)
+    rng = random.Random(seed)
+    note = {}
+    if mode == 'shuffled':
+        rng.shuffle(result)
+    elif mode == 'random':
+        result = [rng.choice(vocab) for _ in result]
+    elif mode == 'repeated':
+        result = [vocab[0]]*len(result)
+    elif mode == 'other_question':
+        donor = next((key for key in sorted(sources) if key != current_id and sources[key]['abstract_ids']), None)
+        if donor is not None:
+            other = sources[donor]['abstract_ids']
+            result = (other*((len(codes)+len(other)-1)//len(other)))[:len(codes)]
+            note['donor_id'] = donor
+        else:
+            note['intervention_note'] = 'No nonempty donor; original retained.'
+    else:
+        raise ValueError('Unknown intervention.')
+    if not codes:
+        note['intervention_note'] = 'Empty original; no effective intervention.'
+    return result, note
 
 
 async def stream_decode(engine, prefix, allowed, budget, stops, params_type=None, delta=None):
@@ -28,7 +55,7 @@ async def stream_decode(engine, prefix, allowed, budget, stops, params_type=None
                          stop_token_ids=list(stops), output_kind=delta, detokenize=False,
                          ignore_eos=False)
     start = time.perf_counter()
-    first, tokens, finish = None, [], None
+    first, tokens, finish, stop_reason = None, [], None, None
     async for update in engine.generate({'prompt_token_ids': prefix}, params, request_id=uuid.uuid4().hex):
         for output in update.outputs:
             if output.token_ids:
@@ -37,13 +64,14 @@ async def stream_decode(engine, prefix, allowed, budget, stops, params_type=None
                 tokens.extend(output.token_ids)
             if output.finish_reason is not None:
                 finish = output.finish_reason
+                stop_reason = getattr(output, 'stop_reason', None)
     elapsed = time.perf_counter()-start
-    if not tokens or first is None or finish is None:
+    if finish is None or (not tokens and not (finish == 'stop' and (stop_reason in stops or stop_reason is None))):
         raise RuntimeError('Incomplete vLLM token stream; not a completed observation.')
     if any(t not in allowed for t in tokens):
         raise RuntimeError('vLLM violated allowed-token constraints.')
     return tokens, {'seconds': elapsed, 'ttft_seconds': first, 'generated_tokens': len(tokens),
-                    'finish_reason': finish, 'count_basis': 'returned token IDs, including any returned stop ID',
+                    'finish_reason': finish, 'stop_reason': stop_reason, 'terminal_without_returned_token': not tokens, 'count_basis': 'returned token IDs, including any returned stop ID',
                     'ttft_definition': 'request submission to first token-bearing DELTA; includes engine IPC/queue',
                     'tokens_per_second': len(tokens)/elapsed}
 
@@ -84,14 +112,21 @@ async def worker(job, output):
                 codes, code_info, code_prefix = [], {}, []
                 instruction = TEXT if condition == 'original_text' else DIRECT
                 prefix = prompt_ids(tokenizer, row['problem'], instruction)
-                if condition == 'trained_abstract':
+                if condition == 'trained_abstract' or condition in INTERVENTIONS:
                     begin, end = tokenizer.convert_tokens_to_ids(['<beginabstract>', '<endabstract>'])
                     code_prefix = prefix+[begin]
                     allowed = tokenizer.convert_tokens_to_ids(code_names(job['cfg']['codebook_size']))+[end]
-                    raw, code_info = await stream_decode(engine, code_prefix, allowed, job['cfg']['max_abstract_tokens'], {end})
-                    codes = raw[:-1] if raw[-1] == end else raw
+                    if condition in INTERVENTIONS:
+                        source = job['source_rows'][row['id']]
+                        codes, note = intervene(source['abstract_ids'], condition, allowed[:-1],
+                                                job['source_rows'], row['id'], job['cfg']['seed']+index)
+                        code_info = {'generated_tokens': 0, 'shared_preparation_seconds': source['code_metrics']['seconds'],
+                                     'intervention_changed': codes != source['abstract_ids'], **note}
+                    else:
+                        raw, code_info = await stream_decode(engine, code_prefix, allowed, job['cfg']['max_abstract_tokens'], {end})
+                        codes = raw[:-1] if raw and raw[-1] == end else raw
                     code_info.update(code_tokens=len(codes), unique_codes=len(set(codes)),
-                                     empty_abstract=not codes, forced_closure=code_info['finish_reason']=='length')
+                                     empty_abstract=not codes, forced_closure=code_info.get('finish_reason')=='length')
                     prefix = prefix+[begin]+codes+[end]
                 budget = job['cfg']['max_text_tokens'] if condition == 'original_text' else job['cfg']['max_answer_tokens']
                 tokens, metrics = await stream_decode(engine, prefix, normal, budget, {tokenizer.eos_token_id})
@@ -103,11 +138,13 @@ async def worker(job, output):
                           'answer_prefix_ids': prefix, 'code_prefix_ids': code_prefix,
                           'answer_metrics': metrics, 'code_metrics': code_info, 'seconds': elapsed,
                           'end_to_end_seconds': elapsed,
-                          'question_to_first_answer_seconds': elapsed-metrics['seconds']+metrics['ttft_seconds'],
+                          'question_to_first_answer_seconds': elapsed-metrics['seconds']+metrics['ttft_seconds'] if metrics['ttft_seconds'] is not None else None,
+                          'shared_preparation_seconds': code_info.get('shared_preparation_seconds', 0),
+                          'cost_note': 'Intervention seconds measure modified-answer execution; shared abstract preparation is separate.' if condition in INTERVENTIONS else '',
                           'answer_input_tokens': len(prefix), 'generated_tokens': len(tokens)+code_info.get('generated_tokens',0),
                           'normal_generated_tokens': len(tokens), 'abstract_code_tokens': len(codes),
                           'total_generated_tokens': len(tokens)+code_info.get('generated_tokens',0),
-                          'diagnostic_capture': False, 'backend': 'vllm', 'engine': job['engine'],
+                          'diagnostic_capture': False, 'diagnostics_status': 'postprocess ledger: diagnostics.jsonl', 'backend': 'vllm', 'engine': job['engine'],
                           'peak_allocated_bytes': None, 'peak_reserved_bytes': None,
                           'resource_note': 'Engine is a child process; parent torch counters are invalid. See timestamped gpu.jsonl.',
                           'correct_manual': None, 'recomputed_answer_prefix': bool(code_prefix)}
@@ -144,13 +181,15 @@ def diagnostics(job, output, count):
              dtype=torch.bfloat16, attn_implementation='sdpa').to('cuda').eval()
     append_jsonl(output/'events.jsonl', {'event': 'diagnostic_model_load', 'seconds': time.perf_counter()-start,
                                       'note': 'vLLM process has exited; no simultaneous model copy.'})
-    for index, row in enumerate(todo):
+    positions = {row['id']: i for i, row in enumerate(job['questions'])}
+    for row in todo:
+        index = positions[row['id']]
         start = time.perf_counter()
         answer = replay_predictors(model, row['answer_prefix_ids'], row['answer_ids'])
         codes = replay_predictors(model, row['code_prefix_ids'], row['abstract_ids']) if row['abstract_ids'] else []
         path = output/'diagnostics'/f"{index:04d}-{digest(row['id'])[:10]}.pt"
         path.parent.mkdir(exist_ok=True)
-        torch.save({'id': row['id'], 'answer_predictor_states_fp32': torch.stack(answer),
+        torch.save({'id': row['id'], 'answer_predictor_states_fp32': torch.stack(answer) if answer else None,
                     'abstract_predictor_states_fp32': torch.stack(codes) if codes else None,
                     'answer_ids': row['answer_ids'], 'abstract_ids': row['abstract_ids'],
                     'method': 'HF post-timing teacher-forced replay of vLLM token IDs; not native vLLM activations'}, path)
@@ -237,7 +276,7 @@ def invoke(args):
             rows = rows[:3]
         elif args.stage == 'infer':
             rows = rows[:args.test_limit]
-    conditions = CONDITIONS if args.stage != 'infer' else (
+    conditions = INTERVENTIONS if args.stage == 'interventions' else CONDITIONS if args.stage != 'infer' else (
         ('trained_direct', 'trained_abstract') if args.mode == 'both' else ('trained_'+args.mode,))
     engine = {'gpu_memory_utilization': args.gpu_memory_utilization, 'max_model_len': args.max_model_len,
               'concurrency': args.concurrency, 'eager': args.eager, 'prefix_caching': False,
@@ -274,7 +313,20 @@ def invoke(args):
         if ready.get('signature') != signature or not ready.get('complete'):
             raise ValueError('Run matching vllm_run.py smoke before full; do not mix profiles.')
     output.mkdir(parents=True, exist_ok=True)
-    binding = dict(identity, questions=rows, conditions=conditions)
+    sources = {}
+    source_hash_value = None
+    if args.stage == 'interventions':
+        full_output = Path(args.full_output) if args.full_output else base/'full'
+        if not full_output.is_absolute():
+            full_output = ROOT/full_output
+        completed_full = json.loads((full_output/'complete.json').read_text(encoding='utf-8'))
+        if not completed_full.get('complete') or completed_full['signature'] != signature:
+            raise ValueError('Interventions require completed full results with matching backend/profile/model/code.')
+        sources = {row['id']: row for row in read_jsonl(full_output/'answers.jsonl') if row['condition']=='trained_abstract'}
+        if set(sources) != {row['id'] for row in rows}:
+            raise ValueError('Source abstract sample identities do not match.')
+        source_hash_value = file_hash(full_output/'answers.jsonl')
+    binding = dict(identity, questions=rows, conditions=conditions, source_answers_sha256=source_hash_value)
     root_receipt = output/'run.json'
     if root_receipt.exists() and json.loads(root_receipt.read_text(encoding='utf-8')) != json.loads(json.dumps(binding)):
         raise ValueError('Run identity changed; use a new output directory.')
@@ -289,6 +341,8 @@ def invoke(args):
                'original_vocab_size': manifest['original_vocab_size'], 'engine': engine, 'identity': identity,
                'model': manifest['resolved_config']['model'] if original else str(bundle.resolve()),
                'revision': manifest['resolved_config']['model_revision'] if original else None}
+        if sources:
+            job['source_rows'] = {key: {'abstract_ids': row['abstract_ids'], 'code_metrics': row['code_metrics']} for key, row in sources.items()}
         write_json(folder/'manifest.json', job)
         for step in ['worker']+(['diagnose'] if args.diagnostic_samples else []):
             command = [sys.executable, '-u', str(ROOT/'vllm_run.py'), step, '--job', str(folder/'manifest.json'),
@@ -326,6 +380,8 @@ def invoke(args):
     write_json(output/'comparison.json', [{'condition': c, 'n': len([r for r in all_rows if r['condition']==c]),
                 'mean_seconds': sum(r['seconds'] for r in all_rows if r['condition']==c)/len(rows),
                 'mean_tokens': sum(r['generated_tokens'] for r in all_rows if r['condition']==c)/len(rows),
+                'mean_shared_preparation_seconds': sum(r.get('shared_preparation_seconds',0) for r in all_rows if r['condition']==c)/len(rows),
+                'cost_scope': 'modified-answer execution; shared preparation separate' if c in INTERVENTIONS else 'whole question generation',
                 'accuracy': None, 'review': f'{c}/manual-review.csv'} for c in conditions])
     refresh_root(output, conditions, len(rows)*len(conditions))
     print(f'PASS {args.stage}: {len(all_rows)} answers. Saved: {output}', flush=True)
@@ -341,11 +397,12 @@ def refresh_root(output, conditions, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=['check','smoke','full','infer','worker','diagnose'])
+    parser.add_argument('stage', choices=['check','smoke','full','infer','interventions','worker','diagnose'])
     parser.add_argument('--config', default=str(ROOT/'config.json'))
     parser.add_argument('--model-dir')
     parser.add_argument('--output')
     parser.add_argument('--job')
+    parser.add_argument('--full-output', help='Completed matching vLLM full directory for interventions.')
     parser.add_argument('--smoke-output', help='Smoke run directory whose matching receipt gates full.')
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--question')

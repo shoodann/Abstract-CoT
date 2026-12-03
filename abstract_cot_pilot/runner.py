@@ -316,7 +316,7 @@ def train(config, root, microbatch=None):
     microbatch = microbatch or initial.get('microbatch_size') or profile['recommended']['microbatch_size']
     safe_sizes = [r['microbatch_size'] for r in profile['profiles'] if r['passed'] and r['peak_reserved_bytes'] < .85*r['total_bytes']]
     if microbatch not in safe_sizes or cfg['gradient_accumulation'] % microbatch:
-        raise ValueError('Select a smoke-tested microbatch dividing effective batch 8.')
+        raise ValueError(f"Select a smoke-tested microbatch dividing effective batch {cfg['gradient_accumulation']}.")
     if path and initial.get('microbatch_size') != microbatch:
         raise ValueError('Do not change microbatch while resuming training.')
     initial['microbatch_size'] = microbatch

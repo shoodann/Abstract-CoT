@@ -237,9 +237,9 @@ Token adları/prompt ve batching değiştiği için önceki manifest/checkpoint 
 
 Eğitim, LoRA adapter'ını, **öğrenilmiş 66 token satırını** ve tokenizer'ı `latest.json` dosyasının gösterdiği checkpoint'e kaydeder. Eğitimden sonra orijinal Qwen3-4B + bu checkpoint birlikte kullanılabilir. Yalnız adapter dosyasını taşımak yeterli değildir; `token_rows.pt` ve genişletilmiş tokenizer da gereklidir.
 
-Komutlar etkin sanal ortam içindir. PowerShell'de `python` yerine doğrudan `.\.venv\Scripts\python.exe` kullanabilirsiniz; örneğin `.\.venv\Scripts\python.exe infer.py --test-limit 3 --mode both`.
+Komutlar etkin sanal ortam içindir. PowerShell'de `python` yerine doğrudan `.\.venv\Scripts\python.exe` kullanabilirsiniz; örneğin `.\.venv\Scripts\python.exe infer.py --backend hf --test-limit 3 --mode both`.
 
-Eğitim tamamlandıktan sonra küçük inference testi:
+vLLM için eğitim ve export_model.py tamamlandıktan sonra WSL/vLLM ortamında küçük inference testi:
 
 ```bash
 python infer.py --test-limit 3 --mode both
@@ -309,3 +309,15 @@ Export dosyalarının kökeni ve hash listesi `exported-model/abstract_cot_expor
 ## EEG skill'i
 
 Deney hazırlama yaklaşımı `skills/eren-experiment-generator/` altında **Eren-Experiment-Generator (EEG)** olarak tutulur. Kişisel skill kurulumu bu makinede `~/.codex/skills/eren-experiment-generator/` konumundadır. Kullanım: `$eren-experiment-generator`. Skill; bilimsel kontrolleri, smoke/full/inference ayrımını, ölçüm/kayıt sözleşmesini ve dürüst sonuç raporlamayı yönlendirir; kendiliğinden GPU işi başlatma veya push izni vermez.
+
+## Aynı vLLM full sonucunda içerik müdahaleleri
+
+```bash
+python vllm_run.py interventions
+```
+
+Kaynak varsayılan .../vllm/full; hedef .../vllm/interventions. Başka kaynak için --full-output PATH kullanılabilir. Aynı model/veri/engine/sürüm kimliği aranır. shuffled, random, other_question, repeated müdahaleleri kayıtlı abstract kodları değiştirir; abstract hazırlığı tekrar üretilmez. Cevap aynı vLLM backend’inde yeniden üretilir. seconds değiştirilmiş cevap yürütmesidir; kaynak hazırlık maliyeti shared_preparation_seconds alanında ayrıdır. Bu süreyi full’ün bütün-soru süresiyle aynı kapsamdaymış gibi kıyaslamayın. Boş/etkisiz müdahaleler işaretlenir. Resume eksik soru/koşulları tamamlar.
+
+Tanı dosyaları orijinal soru indeksini taşır. answers.jsonl içindeki diagnostic_capture=false online hook olmadığı anlamına gelir; sonradan kaydedilen tanıların durumunu diagnostics.jsonl defteri ve hash’leri gösterir.
+
+Çevrimdışı WSL oturumunda bütün sabit model revision’ları cache’deyse export HF_HUB_OFFLINE=1 kullanılabilir. Eksik cache’i indirmez veya ağ kısıtını aşmaz. unset HF_HUB_OFFLINE o terminalde eski davranışı geri getirir.

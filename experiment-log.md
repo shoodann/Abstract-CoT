@@ -49,3 +49,10 @@ Artefakt yolu:
 - Üretim zamanlayıcısı içinde aktivasyon hook/CPU aktarımı yok. Tanı sonradan ayrı süreçte, kaydedilen dizilerin HF replay’i; native vLLM aktivasyonu değil.
 - Seçili konumlarda head loss/gradient eşitliği, stop hedefi, IO/timing ve streaming protokolü test edildi. CPU 24 test PASS; gerçek CUDA/vLLM smoke bu makinede çalıştırılmadı.
 - Yeni output pilot-002. Supervise_end true yerel hedef değişikliği; loss ağırlıkları aynı. Gemini kararları docs/review-20261203.md içinde.
+
+## 2026-12-03 — İkinci inceleme
+
+- Eski PowerShell infer örneğine --backend hf eklendi; export/WSL sırası netleştirildi.
+- vLLM interventions aynı backend, kaynak full kimliği/hash bağlamı ve ayrı ortak hazırlık maliyetiyle eklendi.
+- Görünmeyen durma tokenında geçerli sonlanma; gözlenmeyen TTFT null. Tanı dosya indeksleri sabit.
+- CPU 26 test PASS; gerçek GPU/vLLM smoke henüz çalıştırılmadı. Loss ağırlıkları ve eğitim bütçesi aynı.

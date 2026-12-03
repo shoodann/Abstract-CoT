@@ -85,6 +85,48 @@ class StreamTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(RuntimeError):
                 await worker(job, failure_dir)
             engine.shutdown.assert_called_once()
+            intervention_dir = Path(directory)/'intervention'
+            intervention_dir.mkdir()
+            job['condition'] = 'repeated'
+            job['source_rows'] = {'x': {'abstract_ids':[21,22], 'code_metrics': {'seconds':1.5}}}
+            decode.reset_mock()
+            decode.side_effect = [([4],metrics), ([4,2],metrics)]
+            await worker(job, intervention_dir)
+            self.assertEqual(decode.await_count, 2)
+            self.assertEqual(decode.await_args_list[1].args[1], [1,2,84,20,20,85])
+            modified = json.loads((intervention_dir/'answers.jsonl').read_text(encoding='utf-8'))
+            self.assertEqual(modified['shared_preparation_seconds'], 1.5)
+            self.assertTrue(modified['code_metrics']['intervention_changed'])
+
+
+
+    async def test_omitted_immediate_stop_is_valid_without_invented_ttft(self):
+        class Engine:
+            async def generate(self, *args, **kw):
+                yield types.SimpleNamespace(outputs=[types.SimpleNamespace(
+                    token_ids=[], finish_reason='stop', stop_reason=3)])
+        tokens, metrics = await stream_decode(Engine(), [1], [2,3], 4, {3},
+                                             params_type=lambda **kw: kw, delta='DELTA')
+        self.assertEqual(tokens, [])
+        self.assertIsNone(metrics['ttft_seconds'])
+        self.assertTrue(metrics['terminal_without_returned_token'])
+        self.assertEqual(metrics['stop_reason'], 3)
+
+    def test_intervention_length_donor_and_empty_cases(self):
+        from abstract_cot_pilot.vllm_backend import intervene
+        sources = {'a': {'abstract_ids':[1,2,1]}, 'b': {'abstract_ids':[3]}}
+        for mode in ['shuffled','random','repeated','other_question']:
+            result, _ = intervene([1,2,1], mode, [1,2,3], sources, 'a', 67)
+            self.assertEqual(len(result), 3)
+        result, info = intervene([1,2,1], 'other_question', [1,2,3], sources, 'a', 67)
+        self.assertEqual(result, [3,3,3])
+        self.assertEqual(info['donor_id'], 'b')
+        result, info = intervene([], 'random', [1,2,3], sources, 'a', 67)
+        self.assertEqual(result, [])
+        self.assertIn('intervention_note', info)
+        result, info = intervene([1], 'other_question', [1,2,3], {'a':sources['a']}, 'a', 67)
+        self.assertEqual(result, [1])
+        self.assertIn('intervention_note', info)
 
 
 if __name__ == '__main__':

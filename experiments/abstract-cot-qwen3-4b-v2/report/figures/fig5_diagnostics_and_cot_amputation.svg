@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" style="background:#ffffff;font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+<text x="460.0" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Latent Temsil Kayması ve Trained Direct CoT Amputasyonu Kanıtı</text>
+<text x="260.0" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">Sol: İlk Cevap Predictor Durumu Benzerliği (Ort.)</text>
+<line x1="75" y1="338.0" x2="445" y2="338.0" stroke="#E5E7EB"/>
+<text x="67" y="342.0" text-anchor="end" font-size="11" fill="#6B7280">0.00</text>
+<line x1="75" y1="273.0" x2="445" y2="273.0" stroke="#E5E7EB"/>
+<text x="67" y="277.0" text-anchor="end" font-size="11" fill="#6B7280">0.25</text>
+<line x1="75" y1="208.0" x2="445" y2="208.0" stroke="#E5E7EB"/>
+<text x="67" y="212.0" text-anchor="end" font-size="11" fill="#6B7280">0.50</text>
+<line x1="75" y1="143.0" x2="445" y2="143.0" stroke="#E5E7EB"/>
+<text x="67" y="147.0" text-anchor="end" font-size="11" fill="#6B7280">0.75</text>
+<line x1="75" y1="78.0" x2="445" y2="78.0" stroke="#E5E7EB"/>
+<text x="67" y="82.0" text-anchor="end" font-size="11" fill="#6B7280">1.00</text>
+<rect x="92.2" y="122.7" width="26" height="215.3" rx="3" fill="#64748B"/>
+<text x="105.2" y="117.7" text-anchor="middle" font-size="10" font-weight="700" fill="#111827">0.83</text>
+<rect x="124.2" y="122.7" width="26" height="215.3" rx="3" fill="#2563EB"/>
+<text x="137.2" y="117.7" text-anchor="middle" font-size="10" font-weight="700" fill="#111827">0.83</text>
+<text x="121.2" y="354" text-anchor="middle" font-size="9.8" fill="#374151">cos(orig_text, orig_dir)</text>
+<rect x="184.8" y="229.8" width="26" height="108.2" rx="3" fill="#64748B"/>
+<text x="197.8" y="224.8" text-anchor="middle" font-size="10" font-weight="700" fill="#111827">0.42</text>
+<rect x="216.8" y="164.3" width="26" height="173.7" rx="3" fill="#2563EB"/>
+<text x="229.8" y="159.3" text-anchor="middle" font-size="10" font-weight="700" fill="#111827">0.67</text>
+<text x="213.8" y="354" text-anchor="middle" font-size="9.8" fill="#374151">cos(tr_dir, orig_dir)</text>
+<rect x="277.2" y="100.6" width="26" height="237.4" rx="3" fill="#64748B"/>
+<text x="290.2" y="95.6" text-anchor="middle" font-size="10" font-weight="700" fill="#111827">0.91</text>
+<rect x="309.2" y="153.9" width="26" height="184.1" rx="3" fill="#2563EB"/>
+<text x="322.2" y="148.9" text-anchor="middle" font-size="10" font-weight="700" fill="#111827">0.71</text>
+<text x="306.2" y="354" text-anchor="middle" font-size="9.8" fill="#374151">cos(tr_abs, tr_dir)</text>
+<rect x="369.8" y="262.1" width="26" height="75.9" rx="3" fill="#64748B"/>
+<text x="382.8" y="257.1" text-anchor="middle" font-size="10" font-weight="700" fill="#111827">0.29</text>
+<rect x="401.8" y="261.6" width="26" height="76.4" rx="3" fill="#2563EB"/>
+<text x="414.8" y="256.6" text-anchor="middle" font-size="10" font-weight="700" fill="#111827">0.29</text>
+<text x="398.8" y="354" text-anchor="middle" font-size="9.8" fill="#374151">cos(tr_abs, orig_dir)</text>
+<text x="697.5" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">Sağ: v2 trained_direct Üretim Uzunluğu vs Doğruluk</text>
+<line x1="515" y1="338.0" x2="880" y2="338.0" stroke="#E5E7EB"/>
+<text x="507" y="342.0" text-anchor="end" font-size="11" fill="#6B7280">0</text>
+<line x1="515" y1="273.0" x2="880" y2="273.0" stroke="#E5E7EB"/>
+<text x="507" y="277.0" text-anchor="end" font-size="11" fill="#6B7280">150</text>
+<line x1="515" y1="208.0" x2="880" y2="208.0" stroke="#E5E7EB"/>
+<text x="507" y="212.0" text-anchor="end" font-size="11" fill="#6B7280">300</text>
+<line x1="515" y1="143.0" x2="880" y2="143.0" stroke="#E5E7EB"/>
+<text x="507" y="147.0" text-anchor="end" font-size="11" fill="#6B7280">450</text>
+<line x1="515" y1="78.0" x2="880" y2="78.0" stroke="#E5E7EB"/>
+<text x="507" y="82.0" text-anchor="end" font-size="11" fill="#6B7280">600</text>
+<rect x="516.5" y="335.0" width="11.6" height="3.0" rx="2" fill="#EF4444"/>
+<rect x="531.1" y="335.0" width="11.6" height="3.0" rx="2" fill="#EF4444"/>
+<rect x="545.7" y="335.0" width="11.6" height="3.0" rx="2" fill="#EF4444"/>
+<rect x="560.3" y="335.0" width="11.6" height="3.0" rx="2" fill="#EF4444"/>
+<rect x="574.9" y="333.2" width="11.6" height="4.8" rx="2" fill="#EF4444"/>
+<rect x="589.5" y="333.2" width="11.6" height="4.8" rx="2" fill="#EF4444"/>
+<rect x="604.1" y="333.7" width="11.6" height="4.3" rx="2" fill="#EF4444"/>
+<rect x="618.7" y="335.0" width="11.6" height="3.0" rx="2" fill="#EF4444"/>
+<rect x="633.3" y="335.0" width="11.6" height="3.0" rx="2" fill="#EF4444"/>
+<rect x="647.9" y="335.0" width="11.6" height="3.0" rx="2" fill="#EF4444"/>
+<rect x="662.5" y="335.0" width="11.6" height="3.0" rx="2" fill="#EF4444"/>
+<rect x="677.1" y="332.4" width="11.6" height="5.6" rx="2" fill="#EF4444"/>
+<rect x="691.7" y="334.5" width="11.6" height="3.5" rx="2" fill="#059669"/>
+<text x="697.5" y="329.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">Q13 (8)</text>
+<rect x="706.3" y="335.0" width="11.6" height="3.0" rx="2" fill="#EF4444"/>
+<rect x="720.9" y="256.1" width="11.6" height="81.9" rx="2" fill="#059669"/>
+<text x="726.7" y="251.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">Q15 (189)</text>
+<rect x="735.5" y="335.0" width="11.6" height="3.0" rx="2" fill="#EF4444"/>
+<rect x="750.1" y="333.7" width="11.6" height="4.3" rx="2" fill="#EF4444"/>
+<rect x="764.7" y="335.0" width="11.6" height="3.0" rx="2" fill="#EF4444"/>
+<rect x="779.3" y="335.0" width="11.6" height="3.0" rx="2" fill="#EF4444"/>
+<rect x="793.9" y="333.7" width="11.6" height="4.3" rx="2" fill="#EF4444"/>
+<rect x="808.5" y="333.7" width="11.6" height="4.3" rx="2" fill="#EF4444"/>
+<rect x="823.1" y="96.2" width="11.6" height="241.8" rx="2" fill="#059669"/>
+<text x="828.9" y="91.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">Q22 (558)</text>
+<rect x="837.7" y="195.0" width="11.6" height="143.0" rx="2" fill="#059669"/>
+<text x="843.5" y="190.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">Q23 (330)</text>
+<rect x="852.3" y="335.0" width="11.6" height="3.0" rx="2" fill="#EF4444"/>
+<rect x="866.9" y="333.7" width="11.6" height="4.3" rx="2" fill="#EF4444"/>
+<text x="697.5" y="354" text-anchor="middle" font-size="11" fill="#374151">Q1..Q25 · Yeşil=Doğru (Q13: 8 tok; Q15,Q22,Q23: CoT korunanlar 3/3 doğru)</text>
+<text x="460.0" y="404" text-anchor="middle" font-size="11.5" fill="#374151">Sol Gri: Pilot-002 · Sol Mavi: v2 (düşük LoRA LR CoT benzerliğini 0.42→0.67 artırdı) · Sağ: Kısa tahminde 1/22, sözel CoT kalanlarda 3/3</text>
+</svg>

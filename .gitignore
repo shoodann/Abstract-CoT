@@ -7,6 +7,9 @@ experiments/**/checkpoints/
 experiments/**/smoke-checkpoint/
 experiments/**/diagnostics/*.pt
 experiments/**/training.pt
+experiments/**/grpo-ref.pt
+.env
+.env.*
 
 .test-deps/
 

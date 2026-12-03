@@ -51,14 +51,15 @@ def intervene(codes, mode, vocab, sources, current_id, seed, order=None):
     return result, note
 
 
-async def stream_decode(engine, prefix, allowed, budget, stops, params_type=None, delta=None):
+async def stream_decode(engine, prefix, allowed, budget, stops, params_type=None, delta=None, repetition_penalty=1.0):
     if params_type is None:
         from vllm import SamplingParams
         from vllm.sampling_params import RequestOutputKind
         params_type, delta = SamplingParams, RequestOutputKind.DELTA
+    extra = {'repetition_penalty': float(repetition_penalty)} if float(repetition_penalty) > 1.0 else {}
     params = params_type(temperature=0.0, max_tokens=budget, allowed_token_ids=allowed,
                          stop_token_ids=list(stops), output_kind=delta, detokenize=False,
-                         ignore_eos=False)
+                         ignore_eos=False, **extra)
     start = time.perf_counter()
     first, tokens, finish, stop_reason = None, [], None, None
     async for update in engine.generate({'prompt_token_ids': prefix}, params, request_id=uuid.uuid4().hex):
@@ -129,7 +130,10 @@ async def worker(job, output):
                         code_info = {'generated_tokens': 0, 'shared_preparation_seconds': source['code_metrics']['seconds'],
                                      'intervention_changed': codes != source['abstract_ids'], **note}
                     else:
-                        raw, code_info = await stream_decode(engine, code_prefix, allowed, job['cfg']['max_abstract_tokens'], {end})
+                        raw, code_info = await stream_decode(
+                            engine, code_prefix, allowed, job['cfg']['max_abstract_tokens'], {end},
+                            repetition_penalty=float(job['cfg'].get('abstract_repetition_penalty', 1.0)),
+                        )
                         codes = raw[:-1] if raw and raw[-1] == end else raw
                     code_info.update(code_tokens=len(codes), unique_codes=len(set(codes)),
                                      empty_abstract=not codes, forced_closure=code_info.get('finish_reason')=='length')

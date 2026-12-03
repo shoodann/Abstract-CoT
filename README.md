@@ -321,3 +321,5 @@ Kaynak varsayılan .../vllm/full; hedef .../vllm/interventions. Başka kaynak i�
 Tanı dosyaları orijinal soru indeksini taşır. answers.jsonl içindeki diagnostic_capture=false online hook olmadığı anlamına gelir; sonradan kaydedilen tanıların durumunu diagnostics.jsonl defteri ve hash’leri gösterir.
 
 Çevrimdışı WSL oturumunda bütün sabit model revision’ları cache’deyse export HF_HUB_OFFLINE=1 kullanılabilir. Eksik cache’i indirmez veya ağ kısıtını aşmaz. unset HF_HUB_OFFLINE o terminalde eski davranışı geri getirir.
+
+Donör seçimi sabit test sırasının bir sonraki boş olmayan başka sorusuna döngüsel kaydırmadır; vLLM tamamlanma sırası seçimde kullanılmaz. Bütün diziler doluyken her kaynak bir kez donör olur ve öz-donör yoktur. Boş kaynaklar varsa donör tekrarı oluşabilir; donor_id ve etkisiz müdahale notları kaydedilir. Full ve interventions aynı --diagnostic-samples değerini kullanmalıdır (varsayılan 3); bu alan doğrulama imzasının parçasıdır.

@@ -21,7 +21,7 @@ VERSION = '0.11.2'
 INTERVENTIONS = ('shuffled', 'random', 'other_question', 'repeated')
 
 
-def intervene(codes, mode, vocab, sources, current_id, seed):
+def intervene(codes, mode, vocab, sources, current_id, seed, order=None):
     result = list(codes)
     rng = random.Random(seed)
     note = {}
@@ -32,7 +32,12 @@ def intervene(codes, mode, vocab, sources, current_id, seed):
     elif mode == 'repeated':
         result = [vocab[0]]*len(result)
     elif mode == 'other_question':
-        donor = next((key for key in sorted(sources) if key != current_id and sources[key]['abstract_ids']), None)
+        ordered = list(order) if order is not None else sorted(sources)
+        if len(ordered) != len(set(ordered)) or set(ordered) != set(sources) or current_id not in sources:
+            raise ValueError('Donor order must contain each source ID exactly once.')
+        index = ordered.index(current_id)
+        candidates = [ordered[(index+offset) % len(ordered)] for offset in range(1, len(ordered))]
+        donor = next((key for key in candidates if sources[key]['abstract_ids']), None)
         if donor is not None:
             other = sources[donor]['abstract_ids']
             result = (other*((len(codes)+len(other)-1)//len(other)))[:len(codes)]
@@ -119,7 +124,8 @@ async def worker(job, output):
                     if condition in INTERVENTIONS:
                         source = job['source_rows'][row['id']]
                         codes, note = intervene(source['abstract_ids'], condition, allowed[:-1],
-                                                job['source_rows'], row['id'], job['cfg']['seed']+index)
+                                                job['source_rows'], row['id'], job['cfg']['seed']+index,
+                                                order=[question['id'] for question in job['questions']])
                         code_info = {'generated_tokens': 0, 'shared_preparation_seconds': source['code_metrics']['seconds'],
                                      'intervention_changed': codes != source['abstract_ids'], **note}
                     else:

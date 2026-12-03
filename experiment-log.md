@@ -56,3 +56,9 @@ Artefakt yolu:
 - vLLM interventions aynı backend, kaynak full kimliği/hash bağlamı ve ayrı ortak hazırlık maliyetiyle eklendi.
 - Görünmeyen durma tokenında geçerli sonlanma; gözlenmeyen TTFT null. Tanı dosya indeksleri sabit.
 - CPU 26 test PASS; gerçek GPU/vLLM smoke henüz çalıştırılmadı. Loss ağırlıkları ve eğitim bütçesi aynı.
+
+## 2026-12-03 — Döngüsel donör seçimi
+
+- other_question artık sabit test sırasına göre sonraki boş olmayan başka soruyu kullanır; sözlük/cevap tamamlanma sırasından bağımsızdır.
+- Tüm kaynaklar doluyken eşleme öz-donörsüz ve bire birdir; boş kaynaklarda tekrara izin verilir ve donor_id tutulur.
+- CPU 28 test PASS: döngüsel eşleme ve boş/yeniden sıralanmış kaynak kontrolü. GPU deneyi çalıştırılmadı.

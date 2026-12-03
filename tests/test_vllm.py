@@ -129,5 +129,28 @@ class StreamTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('intervention_note', info)
 
 
+    def test_cyclic_donors_are_unique_and_never_self_for_dense_set(self):
+        from abstract_cot_pilot.vllm_backend import intervene
+        order = ['z', 'b', 'a', 'q']
+        sources = {key: {'abstract_ids': [index+1]} for index, key in enumerate(order)}
+        chosen = []
+        for index, key in enumerate(order):
+            _, info = intervene([1,2], 'other_question', [1,2,3,4], sources, key, 67, order)
+            self.assertEqual(info['donor_id'], order[(index+1)%len(order)])
+            self.assertNotEqual(info['donor_id'], key)
+            chosen.append(info['donor_id'])
+        self.assertEqual(len(set(chosen)), len(order))
+
+    def test_cyclic_donor_ignores_completion_order_and_skips_empty(self):
+        from abstract_cot_pilot.vllm_backend import intervene
+        order = ['z', 'b', 'a', 'q']
+        sources = {'a': {'abstract_ids':[3]}, 'z': {'abstract_ids':[1]},
+                   'q': {'abstract_ids':[4]}, 'b': {'abstract_ids':[]}}
+        _, info = intervene([1,2], 'other_question', [1,2,3,4], sources, 'z', 67, order)
+        self.assertEqual(info['donor_id'], 'a')
+        _, again = intervene([1,2], 'other_question', [1,2,3,4], dict(reversed(list(sources.items()))), 'z', 67, order)
+        self.assertEqual(info, again)
+
+
 if __name__ == '__main__':
     unittest.main()

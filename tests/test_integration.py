@@ -6,11 +6,20 @@ import tempfile
 import unittest
 from pathlib import Path
 import torch
-from abstract_cot_pilot.modeling import attention_bias, load_model, loss_parts, save_adapter
+from abstract_cot_pilot.modeling import attention_bias, load_model, loss_parts, loss_many, save_adapter
 from abstract_cot_pilot.protocol import PROMPT, COT, ABS, END, ANSWER, allowed_edge, code_names
 
 
 class MaskTests(unittest.TestCase):
+    def test_profile_selection_excludes_oom_and_low_headroom(self):
+        from abstract_cot_pilot.tuning import select_profile
+        rows = [dict(passed=True, microbatch_size=1, peak_reserved_bytes=50, total_bytes=100, samples_per_second=2),
+                dict(passed=True, microbatch_size=2, peak_reserved_bytes=80, total_bytes=100, samples_per_second=3),
+                dict(passed=True, microbatch_size=4, peak_reserved_bytes=90, total_bytes=100, samples_per_second=4),
+                dict(passed=False)]
+        self.assertEqual(select_profile(rows)['microbatch_size'], 2)
+        self.assertIsNone(select_profile([dict(passed=False)]))
+
     def test_vectorized_mask_matches_edge_contract(self):
         segments = [PROMPT, COT, COT, ABS, ABS, END, ANSWER, ANSWER]
         for bottleneck in [False, True]:
@@ -64,6 +73,12 @@ class QwenIntegrationTests(unittest.TestCase):
             inputs = torch.tensor([[100, 234, 299]])
             with torch.no_grad():
                 expected = model(input_ids=inputs).logits
+            shorter = tuple(part[:6] + part[7:] for part in batch)
+            with torch.no_grad():
+                one, _ = loss_parts(model, batch, True)
+                two, _ = loss_parts(model, shorter, True)
+                combined, _ = loss_many(model, [batch, shorter], True)
+            self.assertTrue(torch.allclose(combined, (one+two)/2, atol=1e-5, rtol=1e-5))
             checkpoint = Path(temporary)/'adapter'
             save_adapter(model, rows, tokenizer, checkpoint)
             restored, restored_rows = load_model(cfg, tokenizer, device='cpu', adapter=checkpoint)

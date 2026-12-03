@@ -1,7 +1,8 @@
+test_profile_selection_excludes_oom_and_low_headroom (test_integration.MaskTests.test_profile_selection_excludes_oom_and_low_headroom) ... ok
 test_vectorized_mask_matches_edge_contract (test_integration.MaskTests.test_vectorized_mask_matches_edge_contract) ... ok
 PASS first-answer query cannot directly read CoT: {'layer1_end_delta': 0.0}
-PASS abstract query reads CoT: {'layer1_abstract_delta': 0.014337826520204544}
-PASS CoT reaches answer boundary indirectly: {'final_end_delta': 0.12396729737520218}
+PASS abstract query reads CoT: {'layer1_abstract_delta': 0.016243282705545425}
+PASS CoT reaches answer boundary indirectly: {'final_end_delta': 0.16669438779354095}
 PASS future gold does not leak: {'future_delta': 0.0}
 test_real_mask_gradients_and_lora_roundtrip (test_integration.QwenIntegrationTests.test_real_mask_gradients_and_lora_roundtrip) ... C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\.venv-directml\Lib\site-packages\torch\utils\checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
   with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
@@ -19,6 +20,6 @@ test_torn_jsonl (test_protocol.ProtocolTests.test_torn_jsonl) ... ok
 test_valid_unterminated_jsonl (test_protocol.ProtocolTests.test_valid_unterminated_jsonl) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 2.105s
+Ran 14 tests in 2.201s
 
 OK

@@ -7,3 +7,5 @@ experiments/**/checkpoints/
 experiments/**/smoke-checkpoint/
 experiments/**/diagnostics/*.pt
 experiments/**/training.pt
+
+.test-deps/

@@ -11,8 +11,9 @@ from abstract_cot_pilot.protocol import *
 class ProtocolTests(unittest.TestCase):
     def test_alphabet(self):
         names = code_names(64)
-        self.assertEqual(names[-1], '<TOKEN_BL>')
+        self.assertEqual(names[-1], '<token_64>')
         self.assertEqual(len(set(names)), 64)
+        self.assertEqual(names[0], '<token_1>')
 
     def test_nested_gold(self):
         self.assertEqual(boxed(r'Answer: \boxed{\frac{3}{7}}.'), r'\frac{3}{7}')

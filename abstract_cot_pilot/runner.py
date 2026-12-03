@@ -236,6 +236,8 @@ def smoke(config, root):
     torch.cuda.empty_cache()
     restored, restored_embedding = load_model(cfg, tokenizer, adapter=path)
     record('checkpoint round-trip', torch.equal(reference, restored_embedding.rows.detach().cpu()), 'Adapter + 66 token rows + tokenizer reloaded.')
+    from .tuning import profile_batches
+    profile_batches(restored, tokenizer, row, manifest['resolved_config'], root)
     result = {'time': stamp(), 'checks': report, 'passed': all(r['passed'] for r in report),
               'source_hash': source_hash(), 'config_hash': digest(config), 'environment': environment(),
               'peak_allocated_bytes': torch.cuda.max_memory_allocated(),
@@ -291,7 +293,7 @@ def validate(model, tokenizer, config, root, phase):
         model.train(was_training)
 
 
-def train(config, root):
+def train(config, root, microbatch=None):
     import torch
     from .modeling import load_model, loss_parts, make_batch, sync
     assert_smoke(config, root)
@@ -310,6 +312,14 @@ def train(config, root):
         if initial['complete']:
             print('Training already complete. Next: python run.py full', flush=True)
             return
+    profile = json.loads((root/'batch-profile.json').read_text(encoding='utf-8'))
+    microbatch = microbatch or initial.get('microbatch_size') or profile['recommended']['microbatch_size']
+    safe_sizes = [r['microbatch_size'] for r in profile['profiles'] if r['passed'] and r['peak_reserved_bytes'] < .85*r['total_bytes']]
+    if microbatch not in safe_sizes or cfg['gradient_accumulation'] % microbatch:
+        raise ValueError('Select a smoke-tested microbatch dividing effective batch 8.')
+    if path and initial.get('microbatch_size') != microbatch:
+        raise ValueError('Do not change microbatch while resuming training.')
+    initial['microbatch_size'] = microbatch
     model, embedding = load_model(cfg, tokenizer, adapter=path)
     token_parameter = embedding.rows
     lora = [p for p in model.parameters() if p.requires_grad and p is not token_parameter]
@@ -363,11 +373,14 @@ def train(config, root):
             sync()
             start = time.perf_counter()
             stats = []
-            for row, trace in chunk:
-                loss, detail = loss_parts(model, make_batch(tokenizer, row, trace['codes'], cfg, bottleneck), bottleneck)
+            from .modeling import loss_many
+            for offset in range(0, len(chunk), microbatch):
+                group = chunk[offset:offset+microbatch]
+                inputs = [make_batch(tokenizer, row, trace['codes'], cfg, bottleneck) for row, trace in group]
+                loss, detail = loss_many(model, inputs, bottleneck)
                 if not torch.isfinite(loss):
                     raise FloatingPointError('Non-finite loss; stopped without marking training complete.')
-                (loss/len(chunk)).backward()
+                (loss*len(group)/len(chunk)).backward()
                 stats.append(detail)
             norm = torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], cfg['max_grad_norm'])
             if not torch.isfinite(norm):
@@ -547,8 +560,11 @@ def export(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', choices=['check','prepare','smoke','train','full','interventions','export'])
+    parser.add_argument('--microbatch-size', type=int, choices=[1, 2, 4], help='Training only; must pass smoke batch profile.')
     parser.add_argument('--config', default=str(ROOT/'config.json'))
     args = parser.parse_args()
+    if args.microbatch_size is not None and args.stage != 'train':
+        parser.error('--microbatch-size applies only to train.')
     config = json.loads(Path(args.config).read_text(encoding='utf-8-sig'))
     root = Path(config['output'])
     if not root.is_absolute():
@@ -567,7 +583,7 @@ def main():
             check(config, root)
             smoke(config, root)
         elif args.stage == 'train':
-            train(config, root)
+            train(config, root, args.microbatch_size)
         else:
             evaluate(config, root, interventions=args.stage == 'interventions')
 

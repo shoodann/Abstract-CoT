@@ -11,7 +11,7 @@ CONDITIONS = ('original_direct', 'original_text', 'trained_abstract', 'trained_d
 SYSTEM = 'You solve mathematical problems carefully and accurately.'
 DIRECT = 'Return your final answer without explaining your reasoning.'
 TEXT = 'Work through the problem carefully, then give your final answer.'
-ABSTRACT = 'Use the abstract reasoning segment, then give your final answer.'
+ABSTRACT = DIRECT
 
 
 def digest(value):
@@ -19,14 +19,7 @@ def digest(value):
 
 
 def code_names(n):
-    result = []
-    for i in range(n):
-        name, j = '', i + 1
-        while j:
-            j, r = divmod(j - 1, 26)
-            name = chr(65 + r) + name
-        result.append(f'<TOKEN_{name}>')
-    return result
+    return [f'<token_{i}>' for i in range(1, n + 1)]
 
 
 def boxed(text):

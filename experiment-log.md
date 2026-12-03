@@ -1,27 +1,36 @@
-# Deney günlüğü
+# Deney gÃ¼nlÃ¼ÄŸÃ¼
 
-## 2026-12-03 — Bağımsız pilot hazırlandı
+## 2026-12-03 â€” BaÄŸÄ±msÄ±z pilot hazÄ±rlandÄ±
 
-- Amaç: Qwen3-4B'de Abstract-CoT warm-up'ını LoRA ve 66 eğitilebilir token satırıyla sınamak.
-- Durum: **GPU smoke, eğitim ve 25 soruluk full henüz çalıştırılmadı. Başarı sonucu yok.**
-- Ayrım: Tam paper replikasyonu değil; MATH Level 4–5, azaltılmış warm-up ve LoRA. GRPO yok.
-- Plan: 1.000 eğitim / 50 validation / 25 sabit test; dört koşul, toplam 100 cevap. İlk beş validation örneği aşama sonlarında ölçülecek.
-- Teknik doğrulama: 13 CPU unit/entegrasyon testi geçti. Gerçek, küçük ve rastgele başlatılmış Qwen3 kullanılarak maskenin ilk cevap sınırı, dolaylı bilgi yolu, future leakage, LoRA/66 satır gradient'leri ve adapter kaydetme/yükleme sınandı. Test için pretrained model indirilmedi.
-- Yerel test ortamı: PyTorch 2.4.1+cpu, Transformers 4.57.6, PEFT 0.17.1. Hedef CUDA gereksinimleri farklıdır; hedef ortamı GPU smoke doğrulayacak. Eski yerel PyTorch'tan CPU autocast deprecation uyarısı alındı; test hatası değildi.
-- Kayıtlar: JSONL ham cevap/trace/süre/GPU; FP32 sınırlı aktivasyon; manual-review CSV; optimizer/RNG içeren checkpoint; kod/config/veri/ortam kimlikleri.
-- Yorum: Token kullanımının çeşitlenmesi veya loss'un düşmesi tek başına işe yarar abstract reasoning kanıtı sayılmayacak. Ana kıyas trained abstract ile trained direct; ek kod müdahaleleri ancak full sonrasında.
-- Sonraki adım: Ayrı CUDA ortamını kur, unit test ve `check`, ardından `smoke`. PASS sonrası `train`; eğitim bittiğinde `full`.
+- AmaÃ§: Qwen3-4B'de Abstract-CoT warm-up'Ä±nÄ± LoRA ve 66 eÄŸitilebilir token satÄ±rÄ±yla sÄ±namak.
+- Durum: **GPU smoke, eÄŸitim ve 25 soruluk full henÃ¼z Ã§alÄ±ÅŸtÄ±rÄ±lmadÄ±. BaÅŸarÄ± sonucu yok.**
+- AyrÄ±m: Tam paper replikasyonu deÄŸil; MATH Level 4â€“5, azaltÄ±lmÄ±ÅŸ warm-up ve LoRA. GRPO yok.
+- Plan: 1.000 eÄŸitim / 50 validation / 25 sabit test; dÃ¶rt koÅŸul, toplam 100 cevap. Ä°lk beÅŸ validation Ã¶rneÄŸi aÅŸama sonlarÄ±nda Ã¶lÃ§Ã¼lecek.
+- Teknik doÄŸrulama: 13 CPU unit/entegrasyon testi geÃ§ti. GerÃ§ek, kÃ¼Ã§Ã¼k ve rastgele baÅŸlatÄ±lmÄ±ÅŸ Qwen3 kullanÄ±larak maskenin ilk cevap sÄ±nÄ±rÄ±, dolaylÄ± bilgi yolu, future leakage, LoRA/66 satÄ±r gradient'leri ve adapter kaydetme/yÃ¼kleme sÄ±nandÄ±. Test iÃ§in pretrained model indirilmedi.
+- Yerel test ortamÄ±: PyTorch 2.4.1+cpu, Transformers 4.57.6, PEFT 0.17.1. Hedef CUDA gereksinimleri farklÄ±dÄ±r; hedef ortamÄ± GPU smoke doÄŸrulayacak. Eski yerel PyTorch'tan CPU autocast deprecation uyarÄ±sÄ± alÄ±ndÄ±; test hatasÄ± deÄŸildi.
+- KayÄ±tlar: JSONL ham cevap/trace/sÃ¼re/GPU; FP32 sÄ±nÄ±rlÄ± aktivasyon; manual-review CSV; optimizer/RNG iÃ§eren checkpoint; kod/config/veri/ortam kimlikleri.
+- Yorum: Token kullanÄ±mÄ±nÄ±n Ã§eÅŸitlenmesi veya loss'un dÃ¼ÅŸmesi tek baÅŸÄ±na iÅŸe yarar abstract reasoning kanÄ±tÄ± sayÄ±lmayacak. Ana kÄ±yas trained abstract ile trained direct; ek kod mÃ¼dahaleleri ancak full sonrasÄ±nda.
+- Sonraki adÄ±m: AyrÄ± CUDA ortamÄ±nÄ± kur, unit test ve `check`, ardÄ±ndan `smoke`. PASS sonrasÄ± `train`; eÄŸitim bittiÄŸinde `full`.
 
-Yeni deney sonucu eklendiğinde şu kısa standart kullanılır:
+Yeni deney sonucu eklendiÄŸinde ÅŸu kÄ±sa standart kullanÄ±lÄ±r:
 
 ```text
-Tarih / Çalışma kimliği:
-Amaç ve değişiklik:
+Tarih / Ã‡alÄ±ÅŸma kimliÄŸi:
+AmaÃ§ ve deÄŸiÅŸiklik:
 Komut ve config:
-Kod / model / veri sürümü:
+Kod / model / veri sÃ¼rÃ¼mÃ¼:
 Tamamlanan / beklenen:
-Süre, token ve GPU özeti:
-Doğruluk değerlendirmesi ve gerekçe:
-Sınırlamalar / sonraki adım:
+SÃ¼re, token ve GPU Ã¶zeti:
+DoÄŸruluk deÄŸerlendirmesi ve gerekÃ§e:
+SÄ±nÄ±rlamalar / sonraki adÄ±m:
 Artefakt yolu:
 ```
+
+## 2026-12-03 — Prompt ve batch taraması
+
+- Kod tokenları `<token_1>` … `<token_64>` oldu; prompttan abstract mekanizma açıklaması çıkarıldı. Begin ayıracı koddan ekleniyor.
+- Smoke: tek örnekte iki temel güncelleme + batch 1/2/4 sentetik maksimum uzunluk taraması. GPU taraması burada çalıştırılmadı.
+- Eğitim gerçek padded microbatch destekliyor; örnek başına loss ortalaması ve varsayılan 8 örneklik effective batch korunuyor.
+- Öneri: yalnız ölçülmüş ve %15 VRAM payı bırakan adaylar; train komutu batch-profile.json üzerinden seçiyor. Full değerlendirme batch=1 kalıyor.
+
+- Son CPU doğrulaması: 14 test PASS; padded batch loss eşitliği ve OOM/VRAM payına göre öneri seçimi dahil. GPU taraması henüz çalıştırılmadı.

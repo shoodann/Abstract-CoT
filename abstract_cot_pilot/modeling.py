@@ -128,23 +128,40 @@ def attention_bias(segments, bottleneck, device, dtype):
 
 
 def loss_parts(model, batch, bottleneck):
-    ids, segments, targets = batch
+    return loss_many(model, [batch], bottleneck)
+
+
+def loss_many(model, batches, bottleneck):
     device = model.device
-    seq = len(ids)
-    mask = attention_bias(segments, bottleneck, device, model.dtype)
-    out = model(input_ids=torch.tensor([ids], device=device), attention_mask=mask, use_cache=False)
-    selected = torch.tensor(targets[1:], device=device)
-    labels = torch.tensor(ids[1:], device=device)
-    values = F.cross_entropy(out.logits[0, :-1][selected].float(), labels[selected], reduction='none')
-    groups = torch.tensor(segments[1:], device=device)[selected]
-    answer = groups == ANSWER
-    abstract = ~answer
-    loss = values.mean()
-    stats = {'loss': loss.item(), 'answer_loss': values[answer].mean().item(),
-             'abstract_loss': values[abstract].mean().item() if abstract.any() else None,
-             'answer_targets': int(answer.sum()), 'abstract_targets': int(abstract.sum()),
-             'sequence_tokens': seq}
-    return loss, stats
+    length = max(len(batch[0]) for batch in batches)
+    inputs = torch.zeros((len(batches), length), device=device, dtype=torch.long)
+    mask = torch.full((len(batches), 1, length, length), torch.finfo(model.dtype).min,
+                      device=device, dtype=model.dtype)
+    for i, (ids, segments, _) in enumerate(batches):
+        n = len(ids)
+        inputs[i, :n] = torch.tensor(ids, device=device)
+        mask[i, :, :n, :n] = attention_bias(segments, bottleneck, device, model.dtype)[0]
+        for j in range(n, length):
+            mask[i, 0, j, j] = 0
+    out = model(input_ids=inputs, attention_mask=mask, use_cache=False)
+    losses, answer_losses, abstract_losses = [], [], []
+    answer_count = abstract_count = 0
+    for i, (ids, segments, targets) in enumerate(batches):
+        selected = torch.tensor(targets[1:], device=device)
+        labels = torch.tensor(ids[1:], device=device)
+        values = F.cross_entropy(out.logits[i, :len(ids)-1][selected].float(), labels[selected], reduction='none')
+        answer = torch.tensor(segments[1:], device=device)[selected] == ANSWER
+        losses.append(values.mean())
+        answer_losses.append(values[answer].mean())
+        if (~answer).any():
+            abstract_losses.append(values[~answer].mean())
+        answer_count += int(answer.sum())
+        abstract_count += int((~answer).sum())
+    loss = torch.stack(losses).mean()
+    return loss, {'loss': loss.item(), 'answer_loss': torch.stack(answer_losses).mean().item(),
+                  'abstract_loss': torch.stack(abstract_losses).mean().item() if abstract_losses else None,
+                  'answer_targets': answer_count, 'abstract_targets': abstract_count,
+                  'sequence_tokens': sum(len(b[0]) for b in batches), 'microbatch_size': len(batches)}
 
 
 @torch.inference_mode()

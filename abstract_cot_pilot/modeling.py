@@ -140,16 +140,114 @@ def attention_bias(segments, bottleneck, device, dtype):
     return mask.masked_fill_(~allowed, torch.finfo(dtype).min)
 
 
+def corrupt_codes(codes, codebook_ids, donor_codes=None, seed=0):
+    """Create an order-corrupted or donor-swapped abstract sequence for counterfactual supervision."""
+    import random as _random
+    if not codes:
+        return []
+    rng = _random.Random(seed)
+    if donor_codes and (len(set(codes)) <= 1 or rng.random() < 0.5):
+        rep = (list(donor_codes) * ((len(codes) + len(donor_codes) - 1) // len(donor_codes)))[:len(codes)]
+        if rep != list(codes):
+            return rep
+    shuffled = list(codes)
+    if len(set(shuffled)) > 1:
+        for _ in range(8):
+            rng.shuffle(shuffled)
+            if shuffled != list(codes):
+                return shuffled
+    if codebook_ids:
+        pool = [int(t) for t in codebook_ids]
+        return [rng.choice(pool) for _ in codes]
+    return shuffled
+
+
+def teacher_cot_targets(model, tokenizer, row, config):
+    """Extract frozen base-model answer logits and final CoT hidden state via disable_adapter()."""
+    prompt = prompt_ids(tokenizer, row['problem'], TEXT)
+    cot_bridge = tokenizer.encode(row['solution'] + '\nFinal Answer: ', add_special_tokens=False)
+    answer = tokenizer.encode(row['gold'], add_special_tokens=False) + [tokenizer.eos_token_id]
+    ids = prompt + cot_bridge + answer
+    if len(ids) > int(config['max_length']):
+        return None
+    device = model.device
+    input_ids = torch.tensor([ids], device=device, dtype=torch.long)
+    mask = torch.ones_like(input_ids)
+    n_ctx = len(prompt) + len(cot_bridge)
+    n_ans = len(answer)
+    from contextlib import nullcontext
+    ctx = model.disable_adapter() if hasattr(model, 'disable_adapter') else nullcontext()
+    was_training = model.training
+    model.eval()
+    try:
+        with torch.inference_mode(), ctx:
+            base = model.get_base_model() if hasattr(model, 'get_base_model') else model
+            hidden = base.model(input_ids=input_ids, attention_mask=mask, use_cache=False).last_hidden_state[0]
+            pred_hidden = hidden[n_ctx - 1:n_ctx - 1 + n_ans]
+            logits = model.get_output_embeddings()(pred_hidden)
+            return {
+                'answer_ids': answer,
+                'answer_logits': logits.detach(),
+                'end_hidden': pred_hidden[0].detach(),
+            }
+    finally:
+        model.train(was_training)
+
+
+def compute_v4_aux_loss(model, tokenizer, row, good_codes, donor_codes, good_aux, config, seed,
+                        codebook_ids=None, normal_vocab_size=None):
+    """Compute counterfactual donor/shuffle margin loss and frozen teacher-CoT logit/hidden distillation."""
+    cf_w = float(config.get('counterfactual_margin_weight', 0.0))
+    cf_margin = float(config.get('counterfactual_margin', 0.5))
+    kl_w = float(config.get('teacher_logit_kl_weight', 0.0))
+    hid_w = float(config.get('teacher_hidden_align_weight', 0.0))
+    device = good_aux['answer_loss_tensor'].device
+    total = good_aux['answer_loss_tensor'].new_zeros(())
+    detail = {}
+
+    if cf_w > 0 and len(good_codes) >= 2:
+        bad_codes = corrupt_codes(good_codes, codebook_ids, donor_codes=donor_codes, seed=seed)
+        bad_batch = make_batch(tokenizer, row, bad_codes, config, False)
+        bad_loss, _ = loss_parts(model, bad_batch, False, balance_losses=True, abstract_loss_weight=0.0)
+        good_ans = good_aux['answer_loss_tensor']
+        cf_hinge = F.relu(cf_margin - (bad_loss - good_ans))
+        total = total + cf_w * cf_hinge
+        detail['cf_loss'] = float(cf_hinge.item())
+        detail['cf_margin_gap'] = float((bad_loss - good_ans).detach().item())
+
+    if kl_w > 0 or hid_w > 0:
+        t_data = teacher_cot_targets(model, tokenizer, row, config)
+        if t_data is not None and good_aux['answer_logits'].shape[0] == t_data['answer_logits'].shape[0]:
+            v_lim = int(normal_vocab_size) if normal_vocab_size else good_aux['answer_logits'].shape[-1]
+            if kl_w > 0:
+                temp = float(config.get('teacher_kl_temp', 1.5))
+                s_logp = F.log_softmax(good_aux['answer_logits'][:, :v_lim].float() / temp, dim=-1)
+                t_prob = F.softmax(t_data['answer_logits'][:, :v_lim].float() / temp, dim=-1)
+                kl_loss = F.kl_div(s_logp, t_prob, reduction='batchmean') * (temp * temp)
+                total = total + kl_w * kl_loss
+                detail['teacher_kl_loss'] = float(kl_loss.item())
+            if hid_w > 0 and good_aux.get('end_hidden') is not None:
+                cos = F.cosine_similarity(good_aux['end_hidden'].float(), t_data['end_hidden'].float(), dim=-1)
+                hid_loss = 1.0 - cos
+                total = total + hid_w * hid_loss
+                detail['teacher_hidden_cos'] = float(cos.item())
+                detail['teacher_hidden_loss'] = float(hid_loss.item())
+
+    return total, detail
+
+
 def loss_parts(model, batch, bottleneck, balance_losses=False, abstract_loss_weight=1.0,
-               codebook_ids=None, codebook_balance_weight=0.0, codebook_label_smoothing=0.0):
+               codebook_ids=None, codebook_balance_weight=0.0, codebook_label_smoothing=0.0,
+               return_aux=False):
     return loss_many(model, [batch], bottleneck, balance_losses=balance_losses,
                      abstract_loss_weight=abstract_loss_weight, codebook_ids=codebook_ids,
                      codebook_balance_weight=codebook_balance_weight,
-                     codebook_label_smoothing=codebook_label_smoothing)
+                     codebook_label_smoothing=codebook_label_smoothing, return_aux=return_aux)
 
 
 def loss_many(model, batches, bottleneck, balance_losses=False, abstract_loss_weight=1.0,
-              codebook_ids=None, codebook_balance_weight=0.0, codebook_label_smoothing=0.0):
+              codebook_ids=None, codebook_balance_weight=0.0, codebook_label_smoothing=0.0,
+              return_aux=False):
     device = model.device
     length = max(len(batch[0]) for batch in batches)
     inputs = torch.zeros((len(batches), length), device=device, dtype=torch.long)
@@ -165,16 +263,26 @@ def loss_many(model, batches, bottleneck, balance_losses=False, abstract_loss_we
     hidden = base.model(input_ids=inputs, attention_mask=mask, use_cache=False).last_hidden_state
     cb_tensor = torch.tensor(codebook_ids, device=device, dtype=torch.long) if codebook_ids is not None else None
     losses, answer_losses, abstract_losses, non_stop_probs = [], [], [], []
+    aux_items = []
     answer_count = abstract_count = 0
     for i, (ids, segments, targets) in enumerate(batches):
         selected = torch.tensor(targets[1:], device=device)
         labels = torch.tensor(ids[1:], device=device)
-        logits = model.get_output_embeddings()(hidden[i, :len(ids)-1][selected])
+        sel_hidden = hidden[i, :len(ids)-1][selected]
+        logits = model.get_output_embeddings()(sel_hidden)
         sel_labels = labels[selected]
         answer = torch.tensor(segments[1:], device=device)[selected] == ANSWER
-        ans_values = F.cross_entropy(logits[answer].float(), sel_labels[answer], reduction='none')
+        ans_logits = logits[answer]
+        ans_values = F.cross_entropy(ans_logits.float(), sel_labels[answer], reduction='none')
         ans_mean = ans_values.mean()
         answer_losses.append(ans_mean)
+        if return_aux:
+            aux_items.append({
+                'answer_loss_tensor': ans_mean,
+                'answer_logits': ans_logits,
+                'answer_labels': sel_labels[answer],
+                'end_hidden': sel_hidden[answer][0] if answer.any() else None,
+            })
         if (~answer).any():
             abs_labels = sel_labels[~answer]
             if cb_tensor is not None:
@@ -208,25 +316,37 @@ def loss_many(model, batches, bottleneck, balance_losses=False, abstract_loss_we
         p_bar = torch.cat(non_stop_probs, dim=0).mean(dim=0)
         div_loss = (p_bar * (p_bar + 1e-8).log()).sum() + math.log(p_bar.numel())
         loss = loss + float(codebook_balance_weight) * div_loss
-    return loss, {'loss': loss.item(), 'answer_loss': torch.stack(answer_losses).mean().item(),
-                  'abstract_loss': torch.stack(abstract_losses).mean().item() if abstract_losses else None,
-                  'diversity_loss': float(div_loss.item()),
-                  'answer_targets': answer_count, 'abstract_targets': abstract_count,
-                  'sequence_tokens': sum(len(b[0]) for b in batches), 'microbatch_size': len(batches)}
+    info = {'loss': loss.item(), 'answer_loss': torch.stack(answer_losses).mean().item(),
+            'abstract_loss': torch.stack(abstract_losses).mean().item() if abstract_losses else None,
+            'diversity_loss': float(div_loss.item()),
+            'answer_targets': answer_count, 'abstract_targets': abstract_count,
+            'sequence_tokens': sum(len(b[0]) for b in batches), 'microbatch_size': len(batches)}
+    if return_aux:
+        info['_aux'] = aux_items
+    return loss, info
 
 
-def _apply_repetition_penalty(scores, seen_indices, penalty):
-    if penalty <= 1.0 or not seen_indices:
+def _apply_repetition_penalty(scores, seen_counts, penalty, frequency_penalty=0.0):
+    if (penalty <= 1.0 and frequency_penalty <= 0.0) or not seen_counts:
         return scores
     out = scores.clone()
-    for idx in seen_indices:
-        out[idx] = out[idx] / penalty if out[idx] > 0 else out[idx] * penalty
+    if isinstance(seen_counts, dict):
+        items = seen_counts.items()
+    else:
+        items = ((idx, 1) for idx in seen_counts)
+    for idx, cnt in items:
+        if cnt <= 0:
+            continue
+        if penalty > 1.0:
+            out[idx] = out[idx] / penalty if out[idx] > 0 else out[idx] * penalty
+        if frequency_penalty > 0.0:
+            out[idx] = out[idx] - float(frequency_penalty) * cnt
     return out
 
 
 @torch.inference_mode()
 def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=0, capture=False,
-           min_tokens=0, temperature=1.0, repetition_penalty=1.0):
+           min_tokens=0, temperature=1.0, repetition_penalty=1.0, frequency_penalty=0.0):
     if not prefix:
         raise ValueError('Empty generation prefix.')
     was_training = model.training
@@ -237,7 +357,7 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
     id_to_pos = {tok: idx for idx, tok in enumerate(allowed_ids)}
     stop_mask = torch.tensor([tok in stop_ids for tok in allowed_ids], device=device, dtype=torch.bool)
     tokens, hidden = [], []
-    seen_pos = set()
+    seen_counts = {}
     full_mask = torch.ones((1, len(prefix)+max_tokens), device=device, dtype=torch.long)
     cache = None
     ids = torch.tensor([prefix], device=device)
@@ -252,7 +372,7 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
                         past_key_values=cache, use_cache=True, logits_to_keep=1)
             cache = out.past_key_values
             scores = out.logits[0, -1, allowed].float()
-            scores = _apply_repetition_penalty(scores, seen_pos, repetition_penalty)
+            scores = _apply_repetition_penalty(scores, seen_counts, repetition_penalty, frequency_penalty)
             if i < min_tokens and stop_mask.any() and (~stop_mask).any():
                 scores = scores.masked_fill(stop_mask, float('-inf'))
             if sample:
@@ -269,7 +389,8 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
             if token in stop_ids:
                 reason = 'stop'
                 break
-            seen_pos.add(id_to_pos[token])
+            pos = id_to_pos[token]
+            seen_counts[pos] = seen_counts.get(pos, 0) + 1
             ids = torch.tensor([[token]], device=device)
             del out
     finally:
@@ -285,7 +406,7 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
 
 @torch.inference_mode()
 def decode_batch(model, prefix, allowed_ids, max_tokens, stop_ids, batch_size, sample=True, seeds=None,
-                 min_tokens=0, temperature=1.0, repetition_penalty=1.0):
+                 min_tokens=0, temperature=1.0, repetition_penalty=1.0, frequency_penalty=0.0):
     """Generate `batch_size` independent rollouts sharing a single prefix using batched KV-cache decoding."""
     if not prefix:
         raise ValueError('Empty generation prefix.')
@@ -299,7 +420,7 @@ def decode_batch(model, prefix, allowed_ids, max_tokens, stop_ids, batch_size, s
     stop_mask = torch.tensor([tok in stop_ids for tok in allowed_ids], device=device, dtype=torch.bool)
     gens = [torch.Generator(device=device).manual_seed(int(seeds[b]) if seeds else b) for b in range(batch_size)]
     sequences = [[] for _ in range(batch_size)]
-    seen_pos = [set() for _ in range(batch_size)]
+    seen_counts = [{} for _ in range(batch_size)]
     finished = [False] * batch_size
     reasons = ['length'] * batch_size
     full_mask = torch.ones((batch_size, len(prefix) + max_tokens), device=device, dtype=torch.long)
@@ -320,7 +441,7 @@ def decode_batch(model, prefix, allowed_ids, max_tokens, stop_ids, batch_size, s
                 if finished[b]:
                     next_tokens.append(fallback_tok)
                     continue
-                row_scores = _apply_repetition_penalty(scores[b], seen_pos[b], repetition_penalty)
+                row_scores = _apply_repetition_penalty(scores[b], seen_counts[b], repetition_penalty, frequency_penalty)
                 if sample:
                     probs = (row_scores / max(1e-5, temperature)).softmax(-1)
                     choice = torch.multinomial(probs, 1, generator=gens[b])
@@ -332,7 +453,8 @@ def decode_batch(model, prefix, allowed_ids, max_tokens, stop_ids, batch_size, s
                     finished[b] = True
                     reasons[b] = 'stop'
                 else:
-                    seen_pos[b].add(id_to_pos[tok])
+                    pos = id_to_pos[tok]
+                    seen_counts[b][pos] = seen_counts[b].get(pos, 0) + 1
                 next_tokens.append(tok)
             if all(finished):
                 break

@@ -1,0 +1,452 @@
+[
+  {
+    "problem": "For how many integers $n$ with $1 \\le n \\le 2012$ is the product\n\\[\n  \\prod_{k=0}^{n-1} \\left( \\left( 1 + e^{2 \\pi i k / n} \\right)^n + 1 \\right) \n\\]equal to zero?",
+    "level": "Level 5",
+    "solution": "If the product is $0$, then one of the factors $(1 + e^{2 \\pi i k / n})^n + 1$ is $0$.  This means that\n\\[(1 + e^{2 \\pi i k / n})^n = -1,\\]which tells us that $  1 + e^{2 \\pi i k / n} $ has magnitude $1$, meaning it is on the unit circle. If we translate it to the left by subtracting $1$, we get $e^{2 \\pi i k / n} $ which will also be on the unit circle, and hence have magnitude $1$.\n\nWe can visualize this as the three complex numbers $-1$, $0$, and $e^{2 \\pi i k / n}$ forming the vertices of an equilateral triangle with side length $1$. So $e^{2 \\pi i k / n}$ is either $e^{2 \\pi i / 3}$ or its conjugate. This means that $  1 + e^{2 \\pi i k / n} $ is either $ e^{ \\pi i / 3} $ or its conjugate, which tells us that $( 1 + e^{2 \\pi i k / n})^n$ is either $ e^{ n \\pi i / 3} $ or its conjugate. The only way this can be $-1$ is if $n$ is an odd multiple of $3$, and in this case, the factor corresponding to $k=n/3$ will be zero.\n\nSo the problem becomes counting the odd multiples of $3$ between $1$ and $2012$. Since $2010 = 3\\cdot 670$ there are $670$ multiples of $3$ in this interval, half of which must be odd. Our answer is $\\boxed{335}$.",
+    "type": "Precalculus",
+    "gold": "335",
+    "id": "train:7382",
+    "source_split": "train"
+  },
+  {
+    "problem": "An isosceles trapezoid is circumscribed around a circle. The longer base of the trapezoid is $16$, and one of the base angles is $\\arcsin(.8)$. Find the area of the trapezoid.\n$\\textbf{(A)}\\ 72\\qquad \\textbf{(B)}\\ 75\\qquad \\textbf{(C)}\\ 80\\qquad \\textbf{(D)}\\ 90\\qquad \\textbf{(E)}\\ \\text{not uniquely determined}$\n",
+    "level": "Level 5",
+    "solution": "Let the trapezium have diagonal legs of length $x$ and a shorter base of length $y$. Drop altitudes from the endpoints of the shorter base to the longer base to form two right-angled triangles, which are congruent since the trapezium is isosceles. Thus using the base angle of $\\arcsin(0.8)$ gives the vertical side of these triangles as $0.8x$ and the horizontal side as $0.6x$. Now notice that the sides of the trapezium can be seen as being made up of tangents to the circle, and thus using the fact that \"the tangents from a point to a circle are equal in length\" gives $2y + 0.6x + 0.6x = 2x$. Also, using the given length of the longer base tells us that $y + 0.6x + 0.6x = 16$. Solving these equations simultaneously gives $x=10$ and $y=4$, so the height of the trapezium is $0.8 \\times 10 = 8$. Thus the area is $\\frac{1}{2}(4+16)(8) = \\boxed{80}$.",
+    "type": "Geometry",
+    "gold": "80",
+    "id": "train:3114",
+    "source_split": "train"
+  },
+  {
+    "problem": "There are four complex numbers $z$ such that\n\\[z \\overline{z}^3 + \\overline{z} z^3 = 350,\\]and both the real and imaginary parts of $z$ are integers.  These four complex numbers are plotted in the complex plane.  Find the area of the quadrilateral formed by the four complex numbers as vertices.",
+    "level": "Level 4",
+    "solution": "Let $z = x + yi,$ where $x$ and $y$ are integers.  Then\n\\begin{align*}\nz \\overline{z}^3 + \\overline{z} z^3 &= z \\overline{z} (z^2 + \\overline{z}^2) \\\\\n&= |z|^2 ((x + yi)^2 + (x - yi)^2) \\\\\n&= (x^2 + y^2)(x^2 + 2xyi - y^2 + x^2 - 2xyi - y^2) \\\\\n&= (x^2 + y^2)(2x^2 - 2y^2) = 350,\n\\end{align*}so $(x^2 + y^2)(x^2 - y^2) = 175.$\n\nSince $x^2 + y^2$ is positive, $x^2 - y^2$ is also positive.  So we seek the ways to write 175 as the product of two positive integers.  Also, $x^2 + y^2 > x^2 - y^2,$ which gives us the following ways:\n\\[\n\\begin{array}{c|c|c|c} \nx^2 + y^2 & x^2 - y^2 & x^2 & y^2 \\\\ \\hline\n175 & 1 & 88 & 87 \\\\\n35 & 5 & 20 & 15 \\\\\n25 & 7 & 16 & 9\n\\end{array}\n\\]The only possibility is $x^2 = 16$ and $y^2 = 9.$  Then $x = \\pm 4$ and $y = \\pm 3,$ so the four complex numbers $z$ are $4 + 3i,$ $4 - 3i,$ $-4 + 3i,$ and $-4 - 3i.$  When we plot these in the complex plane, we get a rectangle whose dimensions are 6 and 8.\n\n[asy]\nunitsize(0.5 cm);\n\npair A, B, C, D;\n\nA = (4,3);\nB = (4,-3);\nC = (-4,-3);\nD = (-4,3);\n\ndraw(A--B--C--D--cycle);\n\ndot(\"$4 + 3i$\", A, NE);\ndot(\"$4 - 3i$\", B, SE);\ndot(\"$-4 - 3i$\", C, SW);\ndot(\"$-4 + 3i$\", D, NW);\n[/asy]\n\nThe area of this rectangle is $6 \\cdot 8 = \\boxed{48}.$",
+    "type": "Intermediate Algebra",
+    "gold": "48",
+    "id": "train:4068",
+    "source_split": "train"
+  },
+  {
+    "problem": "In how many ways can the digits of $45,\\!520$ be arranged to form a 5-digit number?  (Remember, numbers cannot begin with 0.)",
+    "level": "Level 4",
+    "solution": "First we place the $0$, which we only have four options for (everywhere but the first digit).  Then we have 4 remaining places to put the last 4 digits, two of which are not unique (the fives), so there are $\\dfrac{4!}{2!}$ options for arranging the other 4 digits.  This gives a final answer of $\\dfrac{4 \\times 4!}{2!} = \\boxed{48}$.",
+    "type": "Counting & Probability",
+    "gold": "48",
+    "id": "train:2009",
+    "source_split": "train"
+  },
+  {
+    "problem": "What is the sum of all positive integers $n$ that satisfy $$\\mathop{\\text{lcm}}[n,100] = \\gcd(n,100)+450~?$$",
+    "level": "Level 5",
+    "solution": "We have $\\gcd(n,100) = \\mathop{\\text{lcm}}[n,100]-450$. Since $\\mathop{\\text{lcm}}[n,100]$ is a multiple of $100$, we infer that $\\gcd(n,100)$ is a multiple of $50$ but not of $100$. But $\\gcd(n,100)$ is also a divisor of $100$, so it can only be $50$.\n\nThis implies two conclusions: first, $n$ is a multiple of $50$ (but not of $100$); second, $$\\mathop{\\text{lcm}}[n,100] = \\gcd(n,100)+450 = 50+450 = 500.$$In particular, $n$ is less than $500$, so we need only check the possibilities $n=50,150,250,350,450$. Of these, only $250$ satisfies our second conclusion, so $n=250$ is the unique solution -- and the sum of all solutions is thus $\\boxed{250}$.",
+    "type": "Number Theory",
+    "gold": "250",
+    "id": "train:5358",
+    "source_split": "train"
+  },
+  {
+    "problem": "The inverse of $f(x) = \\frac{2x-1}{x+5}$ may be written in the form $f^{-1}(x)=\\frac{ax+b}{cx+d}$, where $a$, $b$, $c$, and $d$ are real numbers.  Find $a/c$.",
+    "level": "Level 5",
+    "solution": "If we substitute $f^{-1}(x)$ into our expression for $f$ we get  \\[f(f^{-1}(x))=\\frac{2f^{-1}(x)-1}{f^{-1}(x)+5}.\\]Since $f^{-1}(f(x))=x$ we get \\begin{align*}\n\\frac{2f^{-1}(x)-1}{f^{-1}(x)+5}&=x \\\\\n\\Rightarrow \\quad 2f^{-1}(x)-1&=x(f^{-1}(x)+5) \\\\\n\\Rightarrow \\quad 2f^{-1}(x)-1&=x f^{-1}(x)+5x.\n\\end{align*}Move the terms involving $f^{-1}(x)$ to the left-hand side and the remaining terms to the right-hand side to get \\begin{align*}\n2f^{-1}(x)-x f^{-1}(x)&=5x+1 \\\\\n\\Rightarrow \\quad f^{-1}(x)(2-x)&=5x+1 \\\\\n\\Rightarrow \\quad f^{-1}(x) &= \\frac{5x+1}{-x+2}.\n\\end{align*}Now we can see that $(a,b,c,d)=(5,1,-1,2)$ for this representation of $f^{-1}(x)$, so $a/c=5/(-1) = \\boxed{-5}$.\n\n(Remark: If we want to see that $a/c$ is the same for all representations of $f^{-1}(x)$, it suffices to show that for each such representation, $(a,b,c,d)$ is equal to $(5b,b,-b,2b)$. For this, set $(ax+b)/(cx+d)$ equal to $(5x+1)/(-x+2)$, clear denominators and note that the resulting quadratic polynomials are equal for all values of $x$ except possibly 2 and $-d/c$.  This implies that the coefficients are equal, and solving the resulting system of linear equations gives $(a,b,c,d)=(5b,b,-b,2b)$.)",
+    "type": "Algebra",
+    "gold": "-5",
+    "id": "train:196",
+    "source_split": "train"
+  },
+  {
+    "problem": "In triangle $ABC$, altitudes $AD$, $BE$, and $CF$ intersect at the orthocenter $H$.  If $\\angle ABC = 49^\\circ$ and $\\angle ACB = 12^\\circ$, then find the measure of $\\angle BHC$, in degrees.",
+    "level": "Level 5",
+    "solution": "Note that triangle $ABC$ is obtuse, so $H$ lies outside triangle $ABC$.\n\n[asy]\nunitsize(1 cm);\n\npair A, B, C, D, E, F, H;\n\nB = (0,0);\nC = (4,0);\nA = extension(B, B + dir(49), C, C + dir(180 - 12));\nD = (A + reflect(B,C)*(A))/2;\nE = (B + reflect(C,A)*(B))/2;\nF = (C + reflect(A,B)*(C))/2;\nH = extension(B,E,C,F);\n\ndraw(B--H--C--cycle);\ndraw(H--D);\ndraw(B--F);\ndraw(C--E);\n\nlabel(\"$A$\", A, SE);\nlabel(\"$B$\", B, SW);\nlabel(\"$C$\", C, SE);\nlabel(\"$D$\", D, S);\nlabel(\"$E$\", E, W);\nlabel(\"$F$\", F, NE);\nlabel(\"$H$\", H, N);\n[/asy]\n\nSince triangle $BEC$ is right, $\\angle CBE = 90^\\circ - \\angle BCE = 90^\\circ - 12^\\circ = 78^\\circ$.  Since triangle $BFC$ is right, $\\angle BCF = 90^\\circ - \\angle CBF = 90^\\circ - 49^\\circ = 41^\\circ$.  Therefore, $\\angle BHC = 180^\\circ - \\angle CBH - \\angle BCH = 180^\\circ - 78^\\circ - 41^\\circ = \\boxed{61^\\circ}$.",
+    "type": "Geometry",
+    "gold": "61^\\circ",
+    "id": "train:3363",
+    "source_split": "train"
+  },
+  {
+    "problem": "Find the product of the roots of the equation $18t^2 + 45t -500 =0$.",
+    "level": "Level 4",
+    "solution": "The product of the roots equals the constant term divided by the coefficient of the quadratic term, or $(-500)/18 = \\boxed{-\\frac{250}{9}}$.",
+    "type": "Algebra",
+    "gold": "-\\frac{250}{9}",
+    "id": "train:1450",
+    "source_split": "train"
+  },
+  {
+    "problem": "Given that the polynomial $x^2-kx+16$ has only positive integer roots, find the average of all distinct possibilities for $k$.",
+    "level": "Level 5",
+    "solution": "Let the roots of this polynomial be $r_1$ and $r_2$. Since $\\frac{c}{a}$ is the product and $-\\frac{b}{a}$ is the sum of the roots of $ax^2+bx+c=0$, we have $r_1r_2=16$ and $r_1+r_2=k$. Since $r_1$ and $r_2$ are integers, both must be factors of 16. The only possible combinations for $(r_1,r_2)$ are $(16,1),(8,2),(4,4)$, and the inverses of each ordered pair, which replicate values of $k$ already accounted for. Therefore, the only possible values of $k$ are 17,10, and 8, which average to $\\boxed{\\frac{35}{3}}$.",
+    "type": "Algebra",
+    "gold": "\\frac{35}{3}",
+    "id": "train:800",
+    "source_split": "train"
+  },
+  {
+    "problem": "Equilateral triangle $T$ is inscribed in circle $A$, which has radius $10$. Circle $B$ with radius $3$ is internally tangent to circle $A$ at one vertex of $T$. Circles $C$ and $D$, both with radius $2$, are internally tangent to circle $A$ at the other two vertices of $T$. Circles $B$, $C$, and $D$ are all externally tangent to circle $E$, which has radius $\\dfrac mn$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.\n[asy] unitsize(3mm); defaultpen(linewidth(.8pt)); dotfactor=4;  pair A=(0,0), D=8*dir(330), C=8*dir(210), B=7*dir(90); pair Ep=(0,4-27/5); pair[] dotted={A,B,C,D,Ep};  draw(Circle(A,10)); draw(Circle(B,3)); draw(Circle(C,2)); draw(Circle(D,2)); draw(Circle(Ep,27/5));  dot(dotted); label(\"$E$\",Ep,E); label(\"$A$\",A,W); label(\"$B$\",B,W); label(\"$C$\",C,W); label(\"$D$\",D,E); [/asy]\n",
+    "level": "Level 5",
+    "solution": "Let $X$ be the intersection of the circles with centers $B$ and $E$, and $Y$ be the intersection of the circles with centers $C$ and $E$. Since the radius of $B$ is $3$, $AX =4$. Assume $AE$ = $p$. Then $EX$ and $EY$ are radii of circle $E$ and have length $4+p$. $AC = 8$, and angle $CAE = 60$ degrees because we are given that triangle $T$ is equilateral. Using the Law of Cosines on triangle $CAE$, we obtain\n$(6+p)^2 =p^2 + 64 - 2(8)(p) \\cos 60$.\nThe $2$ and the $\\cos 60$ terms cancel out:\n$p^2 + 12p +36 = p^2 + 64 - 8p$\n$12p+ 36 = 64 - 8p$\n$p =\\frac {28}{20} = \\frac {7}{5}$. The radius of circle $E$ is $4 + \\frac {7}{5} = \\frac {27}{5}$, so the answer is $27 + 5 = \\boxed{32}$.",
+    "type": "Geometry",
+    "gold": "32",
+    "id": "train:3034",
+    "source_split": "train"
+  },
+  {
+    "problem": "Pyramid $OABCD$ has square base $ABCD,$ congruent edges $\\overline{OA}, \\overline{OB}, \\overline{OC},$ and $\\overline{OD},$ and $\\angle AOB=45^\\circ.$ Let $\\theta$ be the measure of the dihedral angle formed by faces $OAB$ and $OBC.$ Given that $\\cos \\theta=m+\\sqrt{n},$ where $m$ and $n$ are integers, find $m+n.$\n",
+    "level": "Level 5",
+    "solution": "[asy] import three;  // calculate intersection of line and plane // p = point on line // d = direction of line // q = point in plane // n = normal to plane triple lineintersectplan(triple p, triple d, triple q, triple n) { return (p + dot(n,q - p)/dot(n,d)*d); }   // projection of point A onto line BC triple projectionofpointontoline(triple A, triple B, triple C) { return lineintersectplan(B, B - C, A, B - C); }  currentprojection=perspective(2,1,1);  triple A, B, C, D, O, P;  A = (sqrt(2 - sqrt(2)), sqrt(2 - sqrt(2)), 0); B = (-sqrt(2 - sqrt(2)), sqrt(2 - sqrt(2)), 0); C = (-sqrt(2 - sqrt(2)), -sqrt(2 - sqrt(2)), 0); D = (sqrt(2 - sqrt(2)), -sqrt(2 - sqrt(2)), 0); O = (0,0,sqrt(2*sqrt(2))); P = projectionofpointontoline(A,O,B);  draw(D--A--B); draw(B--C--D,dashed); draw(A--O); draw(B--O); draw(C--O,dashed); draw(D--O); draw(A--P); draw(P--C,dashed);  label(\"$A$\", A, S); label(\"$B$\", B, E); label(\"$C$\", C, NW); label(\"$D$\", D, W); label(\"$O$\", O, N); dot(\"$P$\", P, NE); [/asy]\nThe angle $\\theta$ is the angle formed by two perpendiculars drawn to $BO$, one on the plane determined by $OAB$ and the other by $OBC$. Let the perpendiculars from $A$ and $C$ to $\\overline{OB}$ meet $\\overline{OB}$ at $P.$ Without loss of generality, let $AP = 1.$ It follows that $\\triangle OPA$ is a $45-45-90$ right triangle, so $OP = AP = 1,$ $OB = OA = \\sqrt {2},$ and $AB = \\sqrt {4 - 2\\sqrt {2}}.$ Therefore, $AC = \\sqrt {8 - 4\\sqrt {2}}.$\nFrom the Law of Cosines, $AC^{2} = AP^{2} + PC^{2} - 2(AP)(PC)\\cos \\theta,$ so\n\\[8 - 4\\sqrt {2} = 1 + 1 - 2\\cos \\theta \\Longrightarrow \\cos \\theta = - 3 + 2\\sqrt {2} = - 3 + \\sqrt{8}.\\]\nThus $m + n = \\boxed{5}$.",
+    "type": "Geometry",
+    "gold": "5",
+    "id": "train:2949",
+    "source_split": "train"
+  },
+  {
+    "problem": "How many points of intersection are there between the graphs of the following equations: \\begin{align*}\ny &=|2x + 5|, \\\\\ny &= -|3x - 2|\n\\end{align*}",
+    "level": "Level 5",
+    "solution": "The first function has a minimum value of 0, while the second has a maximum of 0.  Also, their zeros occur at different spots (in the former case, at $x = -\\frac{5}{2}$, in the latter, at $x = \\frac{2}{3}$).  Hence their graphs do not intersect, so our answer is $\\boxed{0}.$",
+    "type": "Algebra",
+    "gold": "0",
+    "id": "train:401",
+    "source_split": "train"
+  },
+  {
+    "problem": "The numbers in the sequence $101$, $104$, $109$, $116$,$\\ldots$ are of the form $a_n=100+n^2$, where $n=1,2,3,\\ldots$ For each $n$, let $d_n$ be the greatest common divisor of $a_n$ and $a_{n+1}$. Find the maximum value of $d_n$ as $n$ ranges through the positive integers.\n",
+    "level": "Level 5",
+    "solution": "If $(x,y)$ denotes the greatest common divisor of $x$ and $y$, then we have $d_n=(a_n,a_{n+1})=(100+n^2,100+n^2+2n+1)$. Now assuming that $d_n$ divides $100+n^2$, it must divide $2n+1$ if it is going to divide the entire expression $100+n^2+2n+1$.\nThus the equation turns into $d_n=(100+n^2,2n+1)$. Now note that since $2n+1$ is odd for integral $n$, we can multiply the left integer, $100+n^2$, by a power of two without affecting the greatest common divisor. Since the $n^2$ term is quite restrictive, let's multiply by $4$ so that we can get a $(2n+1)^2$ in there.\nSo $d_n=(4n^2+400,2n+1)=((2n+1)^2-4n+399,2n+1)=(-4n+399,2n+1)$. It simplified the way we wanted it to! Now using similar techniques we can write $d_n=(-2(2n+1)+401,2n+1)=(401,2n+1)$. Thus $d_n$ must divide $\\boxed{401}$ for every single $n$. This means the largest possible value for $d_n$ is $401$, and we see that it can be achieved when $n = 200$.",
+    "type": "Number Theory",
+    "gold": "401",
+    "id": "train:5232",
+    "source_split": "train"
+  },
+  {
+    "problem": "The asymptotes of a hyperbola are $y = x + 1$ and $y = 3 - x.$  Also, the hyperbola passes through $(3,3).$  Find the distance between the foci of the hyperbola.",
+    "level": "Level 5",
+    "solution": "The intersection of the asymptotes is $(1,2),$ so this is the center of the hyperbola.  Since the slopes of the asymptotes are $\\pm 1,$ the equation of the hyperbola can be written in the form\n\\[(x - 1)^2 - (y - 2)^2 = d\\]for some constant $d.$  Setting $x = 3$ and $y = 3,$ we get $d = 3,$ so the equation is\n\\[\\frac{(x - 1)^2}{3} - \\frac{(y - 2)^2}{3} = 1.\\]Then $a^2 = 3$ and $b^2 = 3,$ so $c^2 = a^2 + b^2 = 6,$ which means $c = \\sqrt{6}.$  Therefore, the distance between the foci is $2c = \\boxed{2 \\sqrt{6}}.$",
+    "type": "Intermediate Algebra",
+    "gold": "2 \\sqrt{6}",
+    "id": "train:4100",
+    "source_split": "train"
+  },
+  {
+    "problem": "At Beaumont High School, there are 12 players on the baseball team.  All 12 players are taking at least one of biology or chemistry.  If 7 players are taking biology and 2 players are taking both sciences, how many players are taking chemistry?",
+    "level": "Level 4",
+    "solution": "7 players are taking biology, so $12 - 7 = 5$ players are not taking biology, which means 5 players are taking chemistry alone.  Since 2 are taking both, there are $5 + 2 = \\boxed{7}$ players taking chemistry.",
+    "type": "Prealgebra",
+    "gold": "7",
+    "id": "train:5838",
+    "source_split": "train"
+  },
+  {
+    "problem": "If I have four boxes arranged in a $2$ x $2$ grid, in how many distinct ways can I place the digits $1$, $2$, and $3$ in the boxes such that each box contains at most one digit?  (I only have one of each digit, so one box will remain blank.)",
+    "level": "Level 4",
+    "solution": "We can think of placing a $0$ in the fourth box that will necessarily be empty. Now the problem is simple: we have four choices of digits for the first box, three for the second, two for the third, and one for the last. Thus, there are $4\\cdot 3\\cdot 2\\cdot 1 = \\boxed{24}$ distinct ways to fill the boxes.",
+    "type": "Prealgebra",
+    "gold": "24",
+    "id": "train:5963",
+    "source_split": "train"
+  },
+  {
+    "problem": "While walking on a plane surface, a traveler first headed 18 miles north, then 11 miles west, then 6 miles south and finally 6 miles east. How many miles from the starting point was the traveler after these four legs of the journey?",
+    "level": "Level 4",
+    "solution": "In total, the traveler went 12 miles north and 5 miles west. This forms a 5-12-13 Pythagorean triple, so the traveler is $\\boxed{13}$ miles away from the starting point.",
+    "type": "Prealgebra",
+    "gold": "13",
+    "id": "train:6445",
+    "source_split": "train"
+  },
+  {
+    "problem": "Find the number of functions $f(n),$ taking the integers to the integers, such that\n\\[f(a + b) + f(ab) = f(a) f(b) + 1\\]for all integers $a$ and $b.$",
+    "level": "Level 5",
+    "solution": "Setting $a = b = 0,$ we get\n\\[2f(0) = f(0)^2 + 1.\\]Then $f(0)^2 - 2f(0) + 1 = (f(0) - 1)^ 2 = 0,$ so $f(0) = 1.$\n\nSetting $a = 1$ and $b = -1,$ we get\n\\[f(0) + f(-1) = f(1) f(-1) + 1,\\]so $f(-1) (f(1) - 1) = 0.$  This means either $f(-1) = 0$ or $f(1) = 1.$\n\nFirst, we look at the case where $f(1) = 1.$  Setting $b = 1,$ we get\n\\[f(a + 1) + f(a) = f(a) + 1,\\]so $f(a + 1) = 1.$  This means $f(n) = 1$ for all integers $n.$\n\nNext, we look at the case where $f(-1) = 0.$  Setting $a = b = -1,$ we get\n\\[f(-2) + f(1) = f(-1)^2 + 1 = 1.\\]Setting $a = 1$ and $b = -2,$ we get\n\\[f(-1) + f(-2) = f(1) f(-2) + 1,\\]which simplifies to $f(-2) = f(1) f(-2) + 1.$  Substituting $f(-2) = 1 - f(1),$ we get\n\\[1 - f(1) = f(1) (1 - f(1)) + 1,\\]which simplifies to $f(1)^2 - 2f(1) = f(1) (f(1) - 2) = 0.$  Hence, either $f(1) = 0$ or $f(1) = 2.$\n\nFirst, we look at the case where $f(1) = 0.$  Setting $b = 1,$ we get\n\\[f(a + 1) + f(a) = 1,\\]so $f(a + 1) = 1 - f(a).$  This means $f(n)$ is 1 if $n$ is even, and 0 if $n$ is odd.\n\nNext, we look at the case where $f(1) = 2.$  Setting $b = 1,$ we get\n\\[f(a + 1) + f(a) = 2f(a) + 1,\\]so $f(a + 1) = f(a) + 1.$  Combined with $f(1) = 2,$ this means $f(n) = n + 1$ for all $n.$\n\nThus, there a total of $\\boxed{3}$ functions: $f(n) = 1$ for all $n,$ $f(n) = n + 1$ for all $n,$ and\n\\[f(n) = \\left\\{\n\\begin{array}{cl}\n1 & \\text{if $n$ is even}, \\\\\n0 & \\text{if $n$ is odd}.\n\\end{array}\n\\right.\\]We check that all three functions work.",
+    "type": "Intermediate Algebra",
+    "gold": "3",
+    "id": "train:4301",
+    "source_split": "train"
+  },
+  {
+    "problem": "Expand $(2z^2 + 5z - 6)(3z^3 - 2z + 1)$.",
+    "level": "Level 5",
+    "solution": "$$\\begin{array}{crrrrrrr}\n& & & 3z^3 & & -2z & + 1 & \\\\\n\\times & & & & 2z^2 & +5z & -6 \\\\\n\\cline{1-7}\\rule{0pt}{0.17in}\n& & & -18z^3 & & +12z & -6 & \\\\\n& & +15z^4 & & -10z^2 & +5z & & \\\\\n+ & 6z^5 & & -4z^3 & +2z^2 & & & \\\\\n\\cline{1-7}\\rule{0pt}{0.17in}\n& 6z^5 & +15z^4 & -22z^3 & - 8z^2 &+17z & -6 &\n\\end{array}$$ As such, the answer is $\\boxed{6z^5+15z^4-22z^3-8z^2+17z-6}$.",
+    "type": "Algebra",
+    "gold": "6z^5+15z^4-22z^3-8z^2+17z-6",
+    "id": "train:1071",
+    "source_split": "train"
+  },
+  {
+    "problem": "What is the maximum number of consecutive positive integers  that can be added together before the sum exceeds 400?",
+    "level": "Level 4",
+    "solution": "The smallest sum that can be obtained from $n$ consecutive positive integers is $1 + 2 + \\dots + n = n(n + 1)/2$, so we want to find the largest $n$ such that $n(n + 1)/2 < 400$.\n\nTesting, we find that when $n = 27$, $n(n + 1)/2 = 27 \\cdot 28/2 = 378$, and when $n = 28$, $n(n + 1)/2 = 28 \\cdot 29/2 = 406$, so the largest such $n$ is $n = \\boxed{27}$.",
+    "type": "Algebra",
+    "gold": "27",
+    "id": "train:929",
+    "source_split": "train"
+  },
+  {
+    "problem": "If $2^{3x} = 7$, evaluate $8^{x+1}$.",
+    "level": "Level 4",
+    "solution": "Rewrite $2^{3x}$ as $(2^3)^x=8^x$.  Multiply both sides of $8^x=7$ by 8 to find that $8^{x+1}=7\\cdot 8=\\boxed{56}$.",
+    "type": "Algebra",
+    "gold": "56",
+    "id": "train:1600",
+    "source_split": "train"
+  },
+  {
+    "problem": "The nine horizontal and nine vertical lines on an $8\\times8$ checkerboard form $r$ rectangles, of which $s$ are squares. The number $s/r$ can be written in the form $m/n,$ where $m$ and $n$ are relatively prime positive integers. Find $m + n.$\n",
+    "level": "Level 5",
+    "solution": "To determine the two horizontal sides of a rectangle, we have to pick two of the horizontal lines of the checkerboard, or ${9\\choose 2} = 36$. Similarily, there are ${9\\choose 2}$ ways to pick the vertical sides, giving us $r = 1296$ rectangles.\nFor $s$, there are $8^2$ unit squares, $7^2$ of the $2\\times2$ squares, and so on until $1^2$ of the $8\\times 8$ squares. Using the sum of squares formula, that gives us $s=1^2+2^2+\\cdots+8^2=\\dfrac{(8)(8+1)(2\\cdot8+1)}{6}=12*17=204$.\nThus $\\frac sr = \\dfrac{204}{1296}=\\dfrac{17}{108}$, and $m+n=\\boxed{125}$.",
+    "type": "Counting & Probability",
+    "gold": "125",
+    "id": "train:2099",
+    "source_split": "train"
+  },
+  {
+    "problem": "Let $f(x) = \\left\\lceil\\dfrac{1}{x+2}\\right\\rceil$ for $x > -2$, and $f(x) = \\left\\lfloor\\dfrac{1}{x+2}\\right\\rfloor$ for $x < -2$. ($f(x)$ is not defined at $x = -2$.) Which integer is not in the range of $f(x)$?",
+    "level": "Level 4",
+    "solution": "For $x > -2$, $\\dfrac{1}{x+2}$ takes on all positive values. Thus, $f(x)$ takes on all positive integers for $x > -2$.\n\nFor $x < -2$, $\\dfrac{1}{x+2}$ takes on all negative values. Thus, $f(x)$ takes on all negative integers for $x < -2$.\n\nSo, the range of $f(x)$ is all integers except for $\\boxed{0}$.",
+    "type": "Algebra",
+    "gold": "0",
+    "id": "train:89",
+    "source_split": "train"
+  },
+  {
+    "problem": "A license plate in a certain state consists of 4 digits, not necessarily distinct, and 2 letters, also not necessarily distinct. These six characters may appear in any order, except that the two letters must appear next to each other.  How many distinct license plates are possible?",
+    "level": "Level 5",
+    "solution": "Since the two letters have to be next to each other, think of them as forming a two-letter word $w$. So each license plate consists of 4 digits and $w$. For each digit there are 10 choices. There are $26\\cdot 26$ choices for the letters of $w$, and  there are 5 choices for the position of $w$. So the total number of distinct license plates is $5\\cdot10^4\\cdot26^2 = \\boxed{33,\\!800,\\!000}$.",
+    "type": "Counting & Probability",
+    "gold": "33,\\!800,\\!000",
+    "id": "train:2246",
+    "source_split": "train"
+  },
+  {
+    "problem": "[asy] unitsize(27); defaultpen(linewidth(.8pt)+fontsize(10pt)); pair A,B,C,D,E,F,X,Y,Z; A=(3,3); B=(0,0); C=(6,0); D=(4,0); E=(4,2); F=(1,1); draw(A--B--C--cycle); draw(A--D); draw(B--E); draw(C--F); X=intersectionpoint(A--D,C--F); Y=intersectionpoint(B--E,A--D); Z=intersectionpoint(B--E,C--F); label(\"$A$\",A,N); label(\"$B$\",B,SW); label(\"$C$\",C,SE); label(\"$D$\",D,S); label(\"$E$\",E,NE); label(\"$F$\",F,NW); label(\"$N_1$\",X,NE); label(\"$N_2$\",Y,WNW); label(\"$N_3$\",Z,S); [/asy]\nIn the figure, $\\overline{CD}$, $\\overline{AE}$ and $\\overline{BF}$ are one-third of their respective sides. It follows that $\\overline{AN_2}: \\overline{N_2N_1}: \\overline{N_1D} = 3: 3: 1$, and similarly for lines BE and CF. Then the area of triangle $N_1N_2N_3$ is:\n$\\text{(A) } \\frac {1}{10} \\triangle ABC \\qquad \\text{(B) } \\frac {1}{9} \\triangle ABC \\qquad \\text{(C) } \\frac{1}{7}\\triangle ABC\\qquad \\text{(D) } \\frac{1}{6}\\triangle ABC\\qquad \\text{(E) } \\text{none of these}$\n",
+    "level": "Level 5",
+    "solution": "Let $[ABC]=K.$ Then $[ADC] = \\frac{1}{3}K,$ and hence $[N_1DC] = \\frac{1}{7} [ADC] = \\frac{1}{21}K.$ Similarly, $[N_2EA]=[N_3FB] = \\frac{1}{21}K.$ Then $[N_2N_1CE] = [ADC] - [N_1DC]-[N_2EA] = \\frac{5}{21}K,$ and same for the other quadrilaterals. Then $[N_1N_2N_3]$ is just $[ABC]$ minus all the other regions we just computed. That is,\\[[N_1N_2N_3] = K - 3\\left(\\frac{1}{21}K\\right) - 3\\left(\\frac{5}{21}\\right)K = K - \\frac{6}{7}K = \\boxed{\\frac{1}{7}\\triangle ABC}.\\]",
+    "type": "Geometry",
+    "gold": "\\frac{1}{7}\\triangle ABC",
+    "id": "train:3142",
+    "source_split": "train"
+  },
+  {
+    "problem": "It takes Mary 30 minutes to walk uphill 1 km from her home to school, but it takes her only 10 minutes to walk from school to home along the same route. What is her average speed, in km/hr, for the round trip?",
+    "level": "Level 4",
+    "solution": "Mary walks a total of 2 km in 40 minutes. Because 40 minutes is 2/3  hr, her average speed, in km/hr, is  $\\dfrac{2\\text{ km}}{2/3\\text{ hr}} = \\boxed{3}\\text{ km/hr}.$",
+    "type": "Algebra",
+    "gold": "3",
+    "id": "train:275",
+    "source_split": "train"
+  },
+  {
+    "problem": "If $Q = 5+2i$, $E = i$, and $D = 5-2i$, find $Q\\cdot E \\cdot D$.",
+    "level": "Level 4",
+    "solution": "\\begin{align*}\nQED &= (5+2i)(i)(5-2i)\\\\\n&=i(25-(2i)^2)\\\\\n&=i(25+4)\\\\\n&=\\boxed{29i}.\n\\end{align*}",
+    "type": "Algebra",
+    "gold": "29i",
+    "id": "train:364",
+    "source_split": "train"
+  },
+  {
+    "problem": "In trapezoid $ABCD$, the parallel sides $AB$ and $CD$ have lengths of 8 and 20 units, respectively, and the altitude is 12 units. Points $E$ and $F$ are the midpoints of sides $AD$ and $BC$, respectively. What is the area of quadrilateral $EFCD$ in square units?",
+    "level": "Level 4",
+    "solution": "Since $E$ and $F$ are midpoints of the legs of the trapezoid, quadrilateral $EFCD$ is a trapezoid with half the altitude of the original trapezoid (the altitude of trapezoid $EFCD$ is $12/2 = 6$). The length of base $CD$ is still $20$, but now we have to find the length of base $EF$. Since $EF$ connects the midpoints of the legs of the trapezoid, its length is also the average of the lengths of $AB$ and $CD$. Thus, $EF$ has length $\\frac{8+20}{2} = 14$. Finally, we can find the area of the trapezoid with the formula $\\text{Area} = a \\left(\\frac{b_1+b_2}{2}\\right)$ where $a$ is the altitude and $b_1$ and $b_2$ are the lengths of the bases. The area of trapezoid $EFCD $ is $6 \\left(\\frac{14+20}{2}\\right)=6 \\cdot 17 = \\boxed{102}$ square units.",
+    "type": "Geometry",
+    "gold": "102",
+    "id": "train:3356",
+    "source_split": "train"
+  },
+  {
+    "problem": "Compute $10^{-1}\\pmod{1001}$. Express your answer as a residue from $0$ to $1000$, inclusive.",
+    "level": "Level 4",
+    "solution": "Notice that $1001=10\\cdot 100+1$. Therefore, $$10\\cdot 100\\equiv -1 \\pmod{1001},$$which implies that $$10\\cdot -100\\equiv 1\\pmod{1001}.$$The inverse of $10\\pmod{1001}$ is $-100$, but we need an answer in the interval from $0$ to $1000$. The equivalent residue in this interval is $-100+1001 = \\boxed{901}$.\n\nWe can check our answer: $10\\cdot 901 = 9010 = 9(1001)+1 \\equiv 1\\pmod{1001}$, so $901$ is indeed the inverse of $10\\pmod{1001}$.",
+    "type": "Number Theory",
+    "gold": "901",
+    "id": "train:5047",
+    "source_split": "train"
+  },
+  {
+    "problem": "The expansion of $(x+1)^n$ has 3 consecutive terms with coefficients in the ratio $1:2:3$ that can be written in the form\\[{n\\choose k} : {n\\choose k+1} : {n \\choose k+2}\\]Find the sum of all possible values of $n+k$.\n",
+    "level": "Level 5",
+    "solution": "By definition, ${n\\choose k} = \\frac{n!}{k!(n-k)!}$. The ratio of the first two terms give us that\\begin{align*}\\frac{1}{2} &= \\frac{\\frac{n!}{k!(n-k)!}}{\\frac{n!}{(k+1)!(n-k-1)!}} = \\frac{k+1}{n-k}\\\\ 2&=n-3k\\end{align*}The ratio of the second and third terms give us that\\begin{align*}\\frac{2}{3} &= \\frac{\\frac{n!}{(k+1)!(n-k-1)!}}{\\frac{n!}{(k+2)!(n-k-2)!}} = \\frac{k+2}{n-k-1}\\\\ 8&=2n-5k\\end{align*}This is a linear system of two equations with two unknowns, indicating that there is a unique solution. Solving by substitution or multiplying the top equation and subtracting, we find $k = 4, n = 14$. Thus, $n+k=\\boxed{18}$.",
+    "type": "Intermediate Algebra",
+    "gold": "18",
+    "id": "train:4591",
+    "source_split": "train"
+  },
+  {
+    "problem": "Find all real numbers $p$ so that\n\\[x^4 + 2px^3 + x^2 + 2px + 1 = 0\\]has at least two distinct negative real roots.",
+    "level": "Level 5",
+    "solution": "We see that $x = 0$ cannot be a root of the polynomial.  Dividing both sides by $x^2,$ we get\n\\[x^2 + 2px + 1 + \\frac{2p}{x} + \\frac{1}{x^2} = 0.\\]Let $y = x + \\frac{1}{x}.$  Then\n\\[y^2 = x^2 + 2 + \\frac{1}{x^2},\\]so\n\\[y^2 - 2 + 2py + 1 = 0,\\]or $y^2 + 2py - 1 = 0.$  Hence,\n\\[p = \\frac{1 - y^2}{2y}.\\]If $x$ is negative, then by AM-GM,\n\\[y = x + \\frac{1}{x} = -\\left( -x + \\frac{1}{-x} \\right) \\le -2 \\sqrt{(-x) \\cdot \\frac{1}{-x}} = -2.\\]Then\n\\[\\frac{1 - y^2}{2y} - \\frac{3}{4} = \\frac{-2y^2 - 3y + 2}{4y} = -\\frac{(y + 2)(2y - 1)}{4y} \\ge 0.\\]Therefore,\n\\[p = \\frac{1 - y^2}{2y} \\ge \\frac{3}{4}.\\]If $y = -2,$ then $x + \\frac{1}{x} = -2.$  Then $x^2 + 2x + 1 = (x + 1)^2 = 0,$ so the only negative root is $-1,$ and the condition in the problem is not met.  Therefore, $y < -2,$ and $p > \\frac{3}{4}.$\n\nOn the other hand, assume $p > \\frac{3}{4}.$  Then by the quadratic formula applied to $y^2 + 2py - 1 = 0,$\n\\[y = \\frac{-2p \\pm \\sqrt{4p^2 + 4}}{2} = -p \\pm \\sqrt{p^2 + 1}.\\]Since $p > \\frac{3}{4},$\n\\begin{align*}\n-p - \\sqrt{p^2 + 1} &= -(p + \\sqrt{p^2 + 1}) \\\\\n&< -\\left( \\frac{3}{4} + \\sqrt{\\left( \\frac{3}{4} \\right)^2 + 1} \\right) \\\\\n&= -2.\n\\end{align*}In other words, one of the possible values of $y$ is less than $-2.$\n\nThen from $y = x + \\frac{1}{x},$\n\\[x^2 - yx + 1 = 0.\\]By the quadratic formula,\n\\[x = \\frac{y \\pm \\sqrt{y^2 - 4}}{2}.\\]For the value of $y$ that is less than $-2,$ both roots are real.  Furthermore, their product is 1, so they are both positive or both negative.  The sum of the roots is $y,$ which is negative, so both roots are negative, and since $y^2 - 4 \\neq 0,$ they are distinct.\n\nTherefore, the value of $p$ that works are\n\\[p \\in \\boxed{\\left( \\frac{3}{4}, \\infty \\right)}.\\]",
+    "type": "Intermediate Algebra",
+    "gold": "\\left( \\frac{3}{4}, \\infty \\right)",
+    "id": "train:3627",
+    "source_split": "train"
+  },
+  {
+    "problem": "Find all positive real numbers $x$ that satisfy\n\\[x \\sqrt{12 - x} + \\sqrt{12x - x^3} \\ge 12.\\]Enter all solutions, separated by commas.",
+    "level": "Level 4",
+    "solution": "We write\n\\[x \\sqrt{12 - x} + \\sqrt{12x - x^3} = \\sqrt{12 - x} \\cdot \\sqrt{x^2} + \\sqrt{x} \\cdot \\sqrt{12 - x^2}\\]By Cauchy-Schwarz,\n\\[(\\sqrt{12 - x} \\cdot \\sqrt{x^2} + \\sqrt{x} \\cdot \\sqrt{12 - x^2})^2 \\le (12 - x + x)(x^2 + 12 - x^2) = 144,\\]so\n\\[\\sqrt{12 - x} \\cdot \\sqrt{x^2} + \\sqrt{x} \\cdot \\sqrt{12 - x^2} \\le 12.\\]But $\\sqrt{12 - x} \\cdot \\sqrt{x^2} + \\sqrt{x} \\cdot \\sqrt{12 - x^2} \\ge 12,$ so the expression must be equal to 12.  From the equality condition for Cauchy-Schwarz,\n\\[\\frac{12 - x}{x} = \\frac{x^2}{12 - x^2}.\\]Then $(12 - x)(12 - x^2) = x^3,$ which simplifies to $x^2 + x - 12 = 0.$  This factors as $(x - 3)(x + 4) = 0,$ so the only solution is $x = \\boxed{3}.$",
+    "type": "Intermediate Algebra",
+    "gold": "3",
+    "id": "train:3870",
+    "source_split": "train"
+  },
+  {
+    "problem": "Two of the altitudes of the scalene triangle $ABC$ have length $4$ and $12$. If the length of the third altitude is also an integer, what is the biggest it can be?\n$\\textbf{(A)}\\ 4\\qquad \\textbf{(B)}\\ 5\\qquad \\textbf{(C)}\\ 6\\qquad \\textbf{(D)}\\ 7\\qquad \\textbf{(E)}\\ \\text{none of these}$\n",
+    "level": "Level 5",
+    "solution": "Assume we have a scalene triangle $ABC$. Arbitrarily, let $12$ be the height to base $AB$ and $4$ be the height to base $AC$. Due to area equivalences, the base $AC$ must be three times the length of $AB$.\nLet the base $AB$ be $x$, thus making $AC = 3x$. Thus, setting the final height to base $BC$ to $h$, we note that (by area equivalence) $\\frac{BC \\cdot h}{2} = \\frac{3x \\cdot 4}{2} = 6x$. Thus, $h = \\frac{12x}{BC}$. We note that to maximize $h$ we must minimize $BC$. Using the triangle inequality, $BC + AB > AC$, thus $BC + x > 3x$ or $BC > 2x$. The minimum value of $BC$ is $2x$, which would output $h = 6$. However, because $BC$ must be larger than $2x$, the minimum integer height must be $\\boxed{5}$.",
+    "type": "Geometry",
+    "gold": "5",
+    "id": "train:3119",
+    "source_split": "train"
+  },
+  {
+    "problem": "How many positive four-digit integers are divisible by $8$?",
+    "level": "Level 4",
+    "solution": "An integer is divisible by $8$ if and only if the number formed from its last three digits is divisible by $8$.  Thus, the number of possibilities for the last three digits is equal to the number of three-digit multiples of $8$.  Since $1000 = 8\\cdot 125$, we find that there are $125$ such multiples.  Since the thousands digit of our four-digit integer must be nonzero, there are $9$ possibilities for the thousands digit.  Altogether, $9 \\cdot 125 = \\boxed{1125}$ four-digit integers are divisible by $8$.",
+    "type": "Number Theory",
+    "gold": "1125",
+    "id": "train:4982",
+    "source_split": "train"
+  },
+  {
+    "problem": "Let $P$ be a point outside of circle $O.$ A segment is drawn from $P$ such that it is tangent to circle $O$ at point $T.$ Meanwhile, a secant from $P$ intersects $O$ at $A$ and $B,$ such that $PA < PB.$ If $PA = 3$ and $PT = AB - PA,$ then what is $PB$?",
+    "level": "Level 5",
+    "solution": "First of all, we see that $PB = PA + AB = 3 + AB.$ By Power of a Point, we know that $(PA)(PB) = (PT)^2,$ so we have $3(PB) = (AB - 3)^2.$\n\n[asy]\nunitsize(2 cm);\n\npair A, B, O, P, T;\n\nT = dir(70);\nP = T + dir(-20);\nB = dir(150);\nO = (0,0);\nA = intersectionpoint(P--interp(P,B,0.9),Circle(O,1));\n\ndraw(Circle(O,1));\ndraw(T--P--B);\n\nlabel(\"$A$\", A, SW);\nlabel(\"$B$\", B, NW);\ndot(\"$O$\", O, S);\nlabel(\"$P$\", P, E);\nlabel(\"$T$\", T, NE);\n[/asy]\n\nLet us define $x$ such that $x = PB = 3 + AB,$ then $AB = x - 3.$ Substituting, we now have $3x = (x - 6)^2.$\n\nThen, we see that $3x = x^2 - 12x + 36,$ so $x^2 - 15x + 36 = 0.$ Factoring, we have $(x - 3)(x - 12) = 0$ so $x = 3$ or $x = 12,$ but we are given that $PA < PB,$ so $x > 3.$ That means our only answer for $x,$ hence $PB,$ is $\\boxed{12}.$",
+    "type": "Geometry",
+    "gold": "12",
+    "id": "train:3110",
+    "source_split": "train"
+  },
+  {
+    "problem": "\"Modulo $m$ graph paper\" consists of a grid of $m^2$ points, representing all pairs of integer residues $(x,y)$ where $0\\le x, y <m$. To graph a congruence on modulo $m$ graph paper, we mark every point $(x,y)$ that satisfies the congruence. For example, a graph of $y\\equiv x^2\\pmod 5$ would consist of the points $(0,0)$, $(1,1)$, $(2,4)$, $(3,4)$, and $(4,1)$.\n\nThe graph of $$3x\\equiv 4y-1 \\pmod{35}$$has a single $x$-intercept $(x_0,0)$ and a single $y$-intercept $(0,y_0)$, where $0\\le x_0,y_0<35$.\n\nWhat is the value of $x_0+y_0$?",
+    "level": "Level 5",
+    "solution": "To find the $x$-intercept, we plug in $0$ for $y$ and solve $$3x\\equiv 4(0)-1 \\pmod{35}.$$Multiplying both sides by $12$, we get $$36x \\equiv -12\\pmod{35}$$and thus $x\\equiv -12\\pmod{35}$. Translating this to the interval $0\\le x<35$, we have $x\\equiv 23\\pmod{35}$, so the $x$-intercept on our graph is at $(23,0)$.\n\nTo find the $y$-intercept, we plug in $0$ for $x$ and solve $$3(0)\\equiv 4y-1 \\pmod{35}.$$We can rewrite this as $$1\\equiv 4y\\pmod{35}.$$Multiplying both sides by $9$, we get $$9\\equiv 36y\\pmod{35},$$and thus $y\\equiv 9\\pmod{35}$. So the $y$-intercept is at $(0,9)$.\n\nWe have $x_0+y_0 = 23+9 = \\boxed{32}$.",
+    "type": "Number Theory",
+    "gold": "32",
+    "id": "train:5004",
+    "source_split": "train"
+  },
+  {
+    "problem": "Point $(x,y)$ is randomly picked from the rectangular region with vertices at $(0,0),(2008,0),(2008,2009),$ and $(0,2009)$. What is the probability that $x > 2y$? Express your answer as a common fraction.",
+    "level": "Level 5",
+    "solution": "To see which points in the rectangle satisfy $x>2y$, we rewrite the inequality as $y<\\frac{1}{2}x$.  This inequality is satisfied by the points below the line $y=\\frac{1}{2}x$.  Drawing a line with slope $\\frac{1}{2}$ and $y$-intercept 0, we obtain the figure below.  We are asked to find the ratio of the area of the shaded triangle to the area of the rectangle.  The vertices of the triangle are $(0,0), (2008,0)$, and $(2008,2008/2)$, so the ratio of areas is  \\[\n\\frac{\\frac{1}{2}(2008)\\left(\\frac{2008}{2}\\right)}{2008(2009)}=\\frac{2008/4}{2009}=\\boxed{\\frac{502}{2009}}.\n\\][asy]\nunitsize(7mm);\ndefaultpen(linewidth(.7pt)+fontsize(8pt));\ndotfactor=4;\n\nfill((0,0)--(4,0)--(4,2)--cycle,gray);\n\ndraw((-2,0)--(5,0),Arrows(4));\ndraw((0,-2)--(0,5),Arrows(4));\n\ndraw((0,0)--(4,0)--(4,4.2)--(0,4.2)--cycle);\n\ndot((4,4.2));\nlabel(\"$(2008,2009)$\",(4,4.2),NE);\n\ndraw((-1,-0.5)--(4.8,2.4),linetype(\"4 4\"),Arrows(4));\nlabel(\"$y=x/2$\",(4.8,2.4),NE); [/asy]",
+    "type": "Counting & Probability",
+    "gold": "\\frac{502}{2009}",
+    "id": "train:1807",
+    "source_split": "train"
+  },
+  {
+    "problem": "If\n\\[1 \\cdot 1987 + 2 \\cdot 1986 + 3 \\cdot 1985 + \\dots + 1986 \\cdot 2 + 1987 \\cdot 1 = 1987 \\cdot 994 \\cdot x,\\]compute the integer $x.$",
+    "level": "Level 5",
+    "solution": "We can represent the sum as\n\\[\\sum_{n = 1}^{1987} n(1988 - n).\\]This is equal to\n\\begin{align*}\n\\sum_{n = 1}^{1987} (1988n - n^2) &= 1988 \\sum_{n = 1}^{1987} n - \\sum_{n = 1}^{1987} n^2 \\\\\n&= 1988 \\cdot \\frac{1987 \\cdot 1988}{2} - \\frac{1987 \\cdot 1988 \\cdot 3975}{6} \\\\\n&= \\frac{1987 \\cdot 1988}{6} (3 \\cdot 1988 - 3975) \\\\\n&= \\frac{1987 \\cdot 2 \\cdot 994}{6} \\cdot 1989 \\\\\n&= \\frac{1987 \\cdot 994}{3} \\cdot 1989 \\\\\n&= 1987 \\cdot 994 \\cdot 663.\n\\end{align*}Thus, $x = \\boxed{663}.$",
+    "type": "Intermediate Algebra",
+    "gold": "663",
+    "id": "train:3972",
+    "source_split": "train"
+  },
+  {
+    "problem": "If $h(x)$ is a function whose domain is $[-8,8]$, and $g(x)=h\\left(\\frac x2\\right)$, then the domain of $g(x)$ is an interval of what width?",
+    "level": "Level 5",
+    "solution": "Since we defined $g(x) = h\\left(\\frac{x}{2}\\right)$, a real number $x$ is in the domain of $g$ if and only if $\\frac{x}{2}$ is in the domain of $h$.  Therefore, the domain of $g$ consists of all $x$ such that $$-8\\le \\frac x2\\le 8.$$The solutions to this inequality are given by $-16\\le x\\le 16$, so the domain of $g$ is an interval of width $16 - (-16) = \\boxed{32}$.",
+    "type": "Algebra",
+    "gold": "32",
+    "id": "train:1643",
+    "source_split": "train"
+  },
+  {
+    "problem": "Given a positive integer $n$, it can be shown that every complex number of the form $r+si$, where $r$ and $s$ are integers, can be uniquely expressed in the \"base\" $-n+i$ using the integers $1,2,\\ldots,n^2$ as \"digits.\" That is, the equation\\[r+si=a_m(-n+i)^m+a_{m-1}(-n+i)^{m-1}+\\cdots +a_1(-n+i)+a_0\\]is true for a unique choice of non-negative integer $m$ and digits $a_0,a_1,\\ldots,a_m$ chosen from the set $\\{0,1,2,\\ldots,n^2\\}$, with $a_m\\ne 0$. We write \\[r+si=(a_ma_{m-1}\\ldots a_1a_0)_{-n+i}\\]to denote the base $-n+i$ expansion of $r+si$.\n\nThere are only finitely many integers $k+0i$ that have four-digit expansions\n\\[k=(a_3a_2a_1a_0)_{-3+i} \\qquad (a_3 \\neq 0).\\]Find the sum of all such $k$.",
+    "level": "Level 5",
+    "solution": "To say that $k = (a_3a_2a_1a_0)_{-3+i}$ is to say that \\[k = a_3(-3+i)^3 + a_2(-3+i)^2 + a_1(-3+i) + a_0.\\]Expanding the right-hand side, we have  \\[k = (-18a_3+8a_2-3a_1+a_0) + (26a_3-6a_2+a_1)i.\\]Since $k$ is a real number, the imaginary part of the right-hand side must be zero; that is, \\[26a_3 - 6a_2 + a_1 = 0\\]or \\[26a_3 = 6a_2 - a_1.\\]Remember that $0 \\le a_1, a_2, a_3\\le 9$, so $6a_2 - a_1 \\le 6 \\cdot 9 - 0 = 54$. Thus, $26a_3 \\le 54$, so $a_3 \\le 2$. We take cases, remembering that $a_3 \\neq 0$:\n\nIf $a_3 = 1$, then we have $6a_2 - a_1 = 26$. The only solution to this equation is $(a_1, a_2) = (4, 5)$, so we have \\[k = -18a_3 + 8a_2 - 3a_1 + a_0 = -18 \\cdot 1 + 8 \\cdot 5 -3 \\cdot 4 + a_0 = 10 + a_0.\\]Since $a_0 \\in \\{0, 1, 2, \\ldots, 9\\}$, the possible values of $k$ are $10, 11, 12, \\ldots, 19$, and these have a sum \\[10 + 11 + 12 + \\dots + 19 = \\frac{29 \\cdot 10}{2} = 145.\\]\nIf $a_3 = 2$, then we have $6a_2 - a_1 = 52$. The only solution to this equation is $(a_1, a_2) = (2, 9)$, so we have \\[k = -18a_3 + 8a_2 - 3a_1 + a_0 = -18 \\cdot 2 + 8 \\cdot 9 -3 \\cdot 2 + a_0 = 30 + a_0.\\]Therefore, the possible values of $k$ are $30, 31, 32, \\ldots, 39$, which sum to \\[30 + 31 + 32 + \\dots + 39 = \\frac{69 \\cdot 10}{2} = 345.\\]\n\nAdding up both cases, we get the answer, $145 + 345 = \\boxed{490}$.",
+    "type": "Intermediate Algebra",
+    "gold": "490",
+    "id": "train:4358",
+    "source_split": "train"
+  },
+  {
+    "problem": "Compute the number of intersection points of the graphs of\n\\[(x - \\lfloor x \\rfloor)^2 + y^2 = x - \\lfloor x \\rfloor\\]and $y = \\frac{1}{5} x.$",
+    "level": "Level 5",
+    "solution": "We can write $x - \\lfloor x \\rfloor = \\{x\\},$ so\n\\[\\{x\\}^2 + y^2 = \\{x\\}.\\]Completing the square in $\\{x\\},$ we get\n\\[\\left( \\{x\\} - \\frac{1}{2} \\right)^2 + y^2 = \\frac{1}{4}.\\]Let $n = \\lfloor x \\rfloor,$ so $\\{x\\} = x - n.$  Hence,\n\\[\\left( x - n - \\frac{1}{2} \\right)^2 + y^2 = \\frac{1}{4}.\\]Consider the case where $n = 0.$  Then $0 \\le x < 1,$ and the equation becomes\n\\[\\left( x - \\frac{1}{2} \\right)^2 + y^2 = \\frac{1}{4}.\\]This is the equation of the circle centered at $\\left( \\frac{1}{2}, 0 \\right)$ with radius $\\frac{1}{2}.$\n\nNow consider the case where $n = 1.$  Then $1 \\le x < 2,$ and the equation becomes\n\\[\\left( x - \\frac{3}{2} \\right)^2 + y^2 = \\frac{1}{4}.\\]This is the equation of the circle centered at $\\left( \\frac{3}{2}, 0 \\right)$ with radius $\\frac{1}{2}.$\n\nIn general, for $n \\le x < n + 1,$\n\\[\\left( x - n - \\frac{1}{2} \\right)^2 + y^2 = \\frac{1}{4}\\]is the equation of a circle centered at $\\left( \\frac{2n + 1}{2}, 0 \\right)$ with radius $\\frac{1}{2}.$\n\nThus, the graph of $\\{x\\}^2 + y^2 = \\{x\\}$ is a chain of circles, each of radius $\\frac{1}{2},$ one for each integer $n.$\n\n[asy]\nunitsize(3 cm);\n\ndraw(Circle((1/2,0),1/2));\ndraw(Circle((3/2,0),1/2));\ndraw(Circle((-1/2,0),1/2));\ndraw(Circle((-3/2,0),1/2));\ndraw((-2.2,0)--(2.2,0));\ndraw((0,-1/2)--(0,1/2));\n\nlabel(\"$\\dots$\", (2.2,0.2));\nlabel(\"$\\dots$\", (-2.2,0.2));\n\ndot(\"$(-\\frac{3}{2},0)$\", (-3/2,0), S);\ndot(\"$(-\\frac{1}{2},0)$\", (-1/2,0), S);\ndot(\"$(\\frac{1}{2},0)$\", (1/2,0), S);\ndot(\"$(\\frac{3}{2},0)$\", (3/2,0), S);\n[/asy]\n\nWe then add the graph of $y = \\frac{1}{5} x.$\n\n[asy]\nunitsize(2.5 cm);\n\nint i;\npair P;\n\nfor (i = -3; i <= 2; ++i) {\n  draw(Circle((2*i + 1)/2,1/2));\n\tP = intersectionpoints(Circle((2*i + 1)/2,1/2),(-2.8,-2.8/5)--(2.8,2.8/5))[0];\n\tdot(P);\n\tP = intersectionpoints(Circle((2*i + 1)/2,1/2),(-2.8,-2.8/5)--(2.8,2.8/5))[1];\n\tdot(P);\n}\n\ndraw((-2.8,-2.8/5)--(2.8,2.8/5));\ndraw((-3.2,0)--(3.2,0));\ndraw((0,-1/2)--(0,1/2));\n\ndot(\"$(-\\frac{5}{2},0)$\", (-5/2,0), S);\ndot(\"$(-\\frac{3}{2},0)$\", (-3/2,0), S);\ndot(\"$(-\\frac{1}{2},0)$\", (-1/2,0), S);\ndot(\"$(\\frac{1}{2},0)$\", (1/2,0), S);\ndot(\"$(\\frac{3}{2},0)$\", (3/2,0), S);\ndot(\"$(\\frac{5}{2},0)$\", (5/2,0), S);\ndot(\"$(\\frac{5}{2},\\frac{1}{2})$\", (5/2,1/2), N);\ndot(\"$(-\\frac{5}{2},-\\frac{1}{2})$\", (-5/2,-1/2), S);\n[/asy]\n\nThe graph of $y = \\frac{1}{5} x$ intersects each of the six circles closest to the origin in two points.  For $x > 5,$ $y > \\frac{1}{2},$ so the line does not intersect any circles.  Similarly, the line does not intersect any circles for $x < -5.$\n\nOne point of intersection is repeated twice, namely the origin.  Hence, the number of points of intersection of the two graphs is $2 \\cdot 6 - 1 = \\boxed{11}.$",
+    "type": "Intermediate Algebra",
+    "gold": "11",
+    "id": "train:3442",
+    "source_split": "train"
+  },
+  {
+    "problem": "There are four points that are $5$ units from the line $y=13$ and $13$ units from the point $(7,13)$.  What is the sum of the $x$- and $y$-coordinates of all four of these points?",
+    "level": "Level 5",
+    "solution": "Let $(x,y)$ be one such point. Since $(x,y)$ is $5$ units from the line $y=13$, it must be 5 units above the line or 5 units below it.  This means that the $y$-coordinate is 8 or 18.  By the distance formula, since $(x,y)$ is 13 units from $(7,13)$, we have $$\\sqrt{(x-7)^2+(y-13)^2}=13.$$Since $y$ is either 5 more or 5 less than 13, we know that $(y-13)^2=25$. So we substitute:\n\n\\begin{align*}\n\\sqrt{(x-7)^2+25}&=13\\\\\n\\Rightarrow\\qquad (x-7)^2+25&=13^2\\\\\n\\Rightarrow\\qquad (x-7)^2&=144\\\\\n\\Rightarrow\\qquad x-7&=\\pm 12.\\\\\n\\end{align*}So we have $x-7=12$ or $x-7=-12$, giving $x=19$ or $x=-5$.\n\nPutting it all together, we have $y=8 \\text{ or } 18$ and $x=-5\\text{ or }19$, so our four possible points are $(-5,8),$ $(-5,18),$ $(19,8),$ and $(19,18).$  The sum of all of these coordinates is $\\boxed{80}$.",
+    "type": "Algebra",
+    "gold": "80",
+    "id": "train:741",
+    "source_split": "train"
+  },
+  {
+    "problem": "Solve for the sum of all possible values of $x$ when $3^{x^2+4x+4}=9^{x+2}$.",
+    "level": "Level 4",
+    "solution": "Since $9$ can be written as $3^2$, we know that $3^{x^2+4x+4}=3^{2(x+2)}$ and $x^2+4x+4=2(x+2)$. Solving for $x$ we have: \\begin{align*}\nx^2+4x+4=2x+4\\\\\n\\Rightarrow x^2+2x=0\\\\\n\\Rightarrow x(x+2)=0\\\\\n\\end{align*}So, $x=-2$ or $x=0$. Checking these solutions, we find that $3^0=9^0$ and $3^4=9^2$, which are both true statements. The sum of all possible values of $x$ is $-2+0=\\boxed{-2}$.",
+    "type": "Algebra",
+    "gold": "-2",
+    "id": "train:340",
+    "source_split": "train"
+  },
+  {
+    "problem": "Determine the value of $-1 + 2 + 3 + 4 - 5 - 6 - 7 - 8 - 9 + \\dots + 10000$, where the signs change after each perfect square.",
+    "level": "Level 5",
+    "solution": "We can express the sum as\n\\begin{align*}\n\\sum_{n = 1}^{100} (-1)^n \\sum_{k = (n - 1)^2 + 1}^{n^2} k &= \\sum_{n = 1}^{100} (-1)^n \\cdot \\frac{(n - 1)^2 + 1 + n^2}{2} \\cdot (2n - 1) \\\\\n&= \\sum_{n = 1}^{100} (-1)^n (2n^3 - 3n^ 2+ 3n - 1) \\\\\n&= \\sum_{n = 1}^{100} (-1)^n (n^3 + (n - 1)^3) \\\\\n&= -0^3 - 1^3 + 1^3 + 2^3 - 2^3 - 3^3 + \\dots + 99^3 + 100^3 \\\\\n&= \\boxed{1000000}.\n\\end{align*}",
+    "type": "Intermediate Algebra",
+    "gold": "1000000",
+    "id": "train:3785",
+    "source_split": "train"
+  },
+  {
+    "problem": "[asy] draw(circle((4,1),1),black+linewidth(.75)); draw((0,0)--(8,0)--(8,6)--cycle,black+linewidth(.75)); MP(\"A\",(0,0),SW);MP(\"B\",(8,0),SE);MP(\"C\",(8,6),NE);MP(\"P\",(4,1),NW); MP(\"8\",(4,0),S);MP(\"6\",(8,3),E);MP(\"10\",(4,3),NW); MP(\"->\",(5,1),E); dot((4,1)); [/asy]The sides of $\\triangle ABC$ have lengths $6,8,$ and $10$. A circle with center $P$ and radius $1$ rolls around the inside of $\\triangle ABC$, always remaining tangent to at least one side of the triangle. When $P$ first returns to its original position, through what distance has $P$ traveled?\n$\\text{(A) } 10\\quad \\text{(B) } 12\\quad \\text{(C) } 14\\quad \\text{(D) } 15\\quad \\text{(E) } 17$\n",
+    "level": "Level 5",
+    "solution": "[asy] draw(circle((4,1),1),black+linewidth(.75)); draw((0,0)--(8,0)--(8,6)--cycle,black+linewidth(.75)); draw((3,1)--(7,1)--(7,4)--cycle,black+linewidth(.75)); draw((3,1)--(3,0),black+linewidth(.75)); draw((3,1)--(2.4,1.8),black+linewidth(.75)); draw((7,1)--(8,1),black+linewidth(.75)); draw((7,1)--(7,0),black+linewidth(.75)); draw((7,4)--(6.4,4.8),black+linewidth(.75)); MP(\"A\",(0,0),SW);MP(\"B\",(8,0),SE);MP(\"C\",(8,6),NE);MP(\"P\",(4,1),NE);MP(\"E\",(7,1),NE);MP(\"D\",(3,1),SW);MP(\"G\",(3,0),SW);MP(\"H\",(2.4,1.8),NW);MP(\"F\",(7,4),NE);MP(\"I\",(6.4,4.8),NW); MP(\"8\",(4,0),S);MP(\"6\",(8,3),E);MP(\"10\",(4,3),NW); dot((4,1));dot((7,1));dot((3,1));dot((7,4)); [/asy]\nStart by considering the triangle traced by $P$ as the circle moves around the triangle. It turns out this triangle is similar to the $6-8-10$ triangle (Proof: Realize that the slope of the line made while the circle is on $AC$ is the same as line $AC$ and that it makes a right angle when the circle switches from being on $AB$ to $BC$). Then, drop the perpendiculars as shown.\nSince the smaller triangle is also a $6-8-10 = 3-4-5$ triangle, we can label the sides $EF,$ $CE,$ and $DF$ as $3x, 4x,$ and $5x$ respectively. Now, it is clear that $GB = DE + 1 = 4x + 1$, so $AH = AG = 8 - GB = 7 - 4x$ since $AH$ and $AG$ are both tangent to the circle P at some point. We can apply the same logic to the other side as well to get $CI = 5 - 3x$. Finally, since we have $HI = DF = 5x$, we have $AC = 10 = (7 - 4x) + (5x) + (5 - 3x) = 12 - 2x$, so $x = 1$ and $3x + 4x + 5x = \\boxed{12}$",
+    "type": "Geometry",
+    "gold": "12",
+    "id": "train:3098",
+    "source_split": "train"
+  },
+  {
+    "problem": "Starting at $(0,0),$ an object moves in the coordinate plane via a sequence of steps, each of length one. Each step is left, right, up, or down, all four equally likely. Let $p$ be the probability that the object reaches $(2,2)$ in six or fewer steps. Given that $p$ can be written in the form $m/n,$ where $m$ and $n$ are relatively prime positive integers, find $m+n.$\n",
+    "level": "Level 5",
+    "solution": "It takes an even number of steps for the object to reach $(2,2)$, so the number of steps the object may have taken is either $4$ or $6$.\nIf the object took $4$ steps, then it must have gone two steps N and two steps E, in some permutation. There are $\\frac{4!}{2!2!} = 6$ ways for these four steps of occuring, and the probability is $\\frac{6}{4^{4}}$.\nIf the object took $6$ steps, then it must have gone two steps N and two steps E, and an additional pair of moves that would cancel out, either N/S or W/E. The sequences N,N,N,E,E,S can be permuted in $\\frac{6!}{3!2!1!} = 60$ ways. However, if the first four steps of the sequence are N,N,E,E in some permutation, it would have already reached the point $(2,2)$ in four moves. There are $\\frac{4!}{2!2!}$ ways to order those four steps and $2!$ ways to determine the order of the remaining two steps, for a total of $12$ sequences that we have to exclude. This gives $60-12=48$ sequences of steps. There are the same number of sequences for the steps N,N,E,E,E,W, so the probability here is $\\frac{2 \\times 48}{4^6}$.\nThe total probability is $\\frac{6}{4^4} + \\frac{96}{4^6} = \\frac{3}{64}$, and $m+n= \\boxed{67}$.",
+    "type": "Counting & Probability",
+    "gold": "67",
+    "id": "train:2095",
+    "source_split": "train"
+  },
+  {
+    "problem": "For how many positive integers $n\\geq 2$ is $1001_n$ a prime number?",
+    "level": "Level 5",
+    "solution": "We see that the given number is equal to $1 \\cdot n^3 + 1 = n^3 + 1$. Using the sum of cubes factorization, it follows that $n^3 + 1 = (n+1)(n^2 - n + 1)$. Since $1$ is a digit in the base, then $n > 1$, and $n+1 > 1$ and $n^2 - n + 1 > n - n + 1 = 1$, so $n^3 + 1$ is the product of two integers greater than $1$. Thus, $1001_n$ is prime for $\\boxed{0}$ values of $n$.",
+    "type": "Number Theory",
+    "gold": "0",
+    "id": "train:4717",
+    "source_split": "train"
+  },
+  {
+    "problem": "The average of the five numbers in a list is 54. The average of the first two numbers is 48. What is the average of the last three numbers?",
+    "level": "Level 4",
+    "solution": "The sum of all five numbers is $5\\times 54=270$. The sum of the first two numbers is $2\\times 48=96$, so the sum of the last three numbers is $270-96=174$. The average of the last three numbers is $\\frac{174}{3}=\\boxed{58}$.",
+    "type": "Prealgebra",
+    "gold": "58",
+    "id": "train:5785",
+    "source_split": "train"
+  },
+  {
+    "problem": "Compute the number of ordered pairs of integers $(x,y)$ with $1\\le x<y\\le 100$ such that $i^x+i^y$ is a real number.",
+    "level": "Level 5",
+    "solution": "Let's begin by ignoring the condition that $x<y$. Instead, suppose $x,y$ are any two (not necessarily distinct) numbers between $1$ and $100$, inclusive. We want $i^x + i^y$ to be real.\n\nAny pair of even numbers will work, as both $i^x$ and $i^y$ will be real; there are $50 \\cdot 50 = 2500$ such pairs. Note that among these pairs, exactly $50$ of them satisfy $x = y$.\n\nWe have two other possibilities; (a) $i^x = i$ and $i^y = -i$, or (b) $i^x = -i$ and $i^y = i$. Note that there are $25$ numbers $n$ for which $i^n = i$ (namely, $n = 1, 4, \\ldots, 97$), and there are $25$ numbers $n$ for which $i^n = -i$ (namely $n = 3, 7, \\ldots, 99$). Therefore, there are $25 \\cdot 25 = 625$ desirable pairs in case (a), and similarly, there are $625$ desirable pairs in case (b), resulting in an additional $625 + 625 = 1250$ pairs. Note that none of these pairs satisfy $x = y$.\n\nTherefore, there are a total of $2500+1250 = 3750$ pairs $(x,y)$ with $1 \\leq x,y \\leq 100$ such that $i^x + i^y$ is a real number. Now, let's try to determine how many of these satisfy $x < y$. First of all, let's remove the $50$ pairs with $x = y$, leaving us with $3700$ pairs. Among these $3700$ pairs, we know that exactly half of them satisfy $x < y$ and the other half satisfy $x > y$ by symmetry. Therefore, the answer is $3700 / 2 = \\boxed{1850}$.",
+    "type": "Intermediate Algebra",
+    "gold": "1850",
+    "id": "train:4386",
+    "source_split": "train"
+  },
+  {
+    "problem": "A certain organization consists of five leaders and some number of regular members. Every year, the current leaders are kicked out of the organization. Next, each regular member must find two new people to join as regular members. Finally, five new people are elected from outside the organization to become leaders. In the beginning, there are fifteen people in the organization total. How many people total will be in the organization five years from now?",
+    "level": "Level 5",
+    "solution": "Let $a_k$ denote the number of people in year $k$ (with initially $k=0$). One might notice that after the leaders are kicked out, there are $a_k-5$ regular members. Then, there are $3(a_k-5)$ regular members after the new regular members join. Finally, after the new leaders are elected, we have a grand total of $3(a_k-5)+5 = 3a_k-10$ people the next year. One might wish to solve this recursion with $a_0=15$. But there is an easier way.\n\nNotice that the number of leaders stays the same each year, and the number of regular members triples. Thus the number of regular members follows a geometric sequence. In the beginning, there are $15-5=10$ regular members. Therefore, five years later, there will be $(3^5)(10)=2430$ regular members. The total number of people will be $5+2430=\\boxed{2435}$.",
+    "type": "Algebra",
+    "gold": "2435",
+    "id": "train:977",
+    "source_split": "train"
+  }
+]

@@ -1,0 +1,4 @@
+{"time": "2026-12-03T16:39:56.021513+00:00", "event": "start", "stage": "smoke", "session": "20261203T163956-6863"}
+{"time": "2026-12-03T16:41:09.827059+00:00", "stage": "smoke", "event": "end", "status": "complete", "session": "20261203T163956-6863", "seconds": 73.79921140399892}
+{"time": "2026-12-03T16:41:18.630273+00:00", "event": "start", "stage": "train", "session": "20261203T164118-7061"}
+{"time": "2026-12-03T17:12:21.579070+00:00", "stage": "train", "event": "end", "status": "complete", "session": "20261203T164118-7061", "seconds": 1862.9405288710004}

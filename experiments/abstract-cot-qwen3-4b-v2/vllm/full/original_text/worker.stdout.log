@@ -1,0 +1,53 @@
+INFO 12-03 20:29:10 [model.py:631] Resolved architecture: Qwen3ForCausalLM
+INFO 12-03 20:29:10 [model.py:1745] Using max model len 8192
+INFO 12-03 20:29:11 [scheduler.py:216] Chunked prefill is enabled with max_num_batched_tokens=4096.
+WARNING 12-03 20:29:12 [interface.py:409] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:12 [core.py:93] Initializing a V1 LLM engine (v0.11.2) with config: model='Qwen/Qwen3-4B', speculative_config=None, tokenizer='Qwen/Qwen3-4B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=1cfa9a7208912126459214e8b04321603b3df60c, tokenizer_revision=1cfa9a7208912126459214e8b04321603b3df60c, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=67, served_model_name=Qwen/Qwen3-4B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer'], 'compile_mm_encoder': False, 'use_inductor': None, 'compile_sizes': [], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {}, 'max_cudagraph_capture_size': 2, 'local_cache_dir': None}
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:15 [parallel_state.py:1208] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.20.78.3:57587 backend=nccl
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:17 [parallel_state.py:1394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:18 [gpu_model_runner.py:3259] Starting to load model Qwen/Qwen3-4B...
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:30 [cuda.py:418] Valid backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION']
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:30 [cuda.py:427] Using FLASH_ATTN backend.
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:32 [default_loader.py:314] Loading weights took 1.03 seconds
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:32 [gpu_model_runner.py:3338] Model loading took 7.5552 GiB memory and 13.988561 seconds
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:44 [backends.py:631] Using cache directory: /home/pc_7467/.cache/vllm/torch_compile_cache/53d26fa043/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:44 [backends.py:647] Dynamo bytecode transform time: 11.54 s
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:46 [backends.py:210] Directly load the compiled graph(s) for dynamic shape from the cache, took 2.176 s
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:47 [monitor.py:34] torch.compile takes 13.72 s in total
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:48 [gpu_worker.py:359] Available KV cache memory: 17.59 GiB
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:48 [kv_cache_utils.py:1229] GPU KV cache size: 128,112 tokens
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:48 [kv_cache_utils.py:1234] Maximum concurrency for 8,192 tokens per request: 15.64x
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:49 [gpu_model_runner.py:4244] Graph capturing finished in 1 secs, took 0.05 GiB
+[1;36m(EngineCore_DP0 pid=11333)[0;0m INFO 12-03 20:29:49 [core.py:250] init engine (profile, create kv cache, warmup model) took 16.68 seconds
+WARNING 12-03 20:29:50 [async_llm.py:288] Processor has been moved under OpenAIServing and will be removed from AsyncLLM in v0.13.
+[saved vLLM] original_text 1/25 | 8.96s | 1231 tokens
+[saved vLLM] original_text 2/25 | 3.56s | 514 tokens
+[saved vLLM] original_text 3/25 | 6.55s | 936 tokens
+[saved vLLM] original_text 4/25 | 4.98s | 716 tokens
+[saved vLLM] original_text 5/25 | 7.49s | 1073 tokens
+[saved vLLM] original_text 6/25 | 4.80s | 684 tokens
+[saved vLLM] original_text 7/25 | 20.89s | 2941 tokens
+[saved vLLM] original_text 8/25 | 7.47s | 1014 tokens
+[saved vLLM] original_text 9/25 | 5.44s | 747 tokens
+[saved vLLM] original_text 10/25 | 5.37s | 779 tokens
+[saved vLLM] original_text 11/25 | 9.68s | 1358 tokens
+[saved vLLM] original_text 12/25 | 2.49s | 345 tokens
+[saved vLLM] original_text 13/25 | 2.46s | 353 tokens
+[saved vLLM] original_text 14/25 | 10.91s | 1565 tokens
+[saved vLLM] original_text 15/25 | 1.84s | 261 tokens
+[saved vLLM] original_text 16/25 | 7.03s | 1011 tokens
+[saved vLLM] original_text 17/25 | 2.87s | 411 tokens
+[saved vLLM] original_text 18/25 | 3.77s | 537 tokens
+[saved vLLM] original_text 19/25 | 4.57s | 656 tokens
+[saved vLLM] original_text 20/25 | 5.75s | 828 tokens
+[saved vLLM] original_text 21/25 | 2.02s | 286 tokens
+[saved vLLM] original_text 22/25 | 7.78s | 1123 tokens
+[saved vLLM] original_text 23/25 | 3.84s | 544 tokens
+[saved vLLM] original_text 24/25 | 2.98s | 422 tokens
+[saved vLLM] original_text 25/25 | 7.88s | 1130 tokens

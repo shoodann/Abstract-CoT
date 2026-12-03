@@ -74,3 +74,9 @@ Artefakt yolu:
 - Rastgele küçük Qwen3 üzerinde gerçek LoRA/token ağırlıkları, forward/backward, dört warm-up aşaması, gerçek trace üretimi, validation ve optimizer/RNG checkpoint yükleme CPU’da çalıştırıldı. Ortam kapısı/veri hazırlığı ve modelin CPU seçimi test fixture ile sağlandı; CUDA veya gerçek benchmark eğitimi yapılmadı.
 - İlk checkpoint sonrası bilinçli kesinti oluşturuldu. Resume cursor’dan devam etti; dört aşama ve dört validation tamamlandı. Tamamlanmış eğitim tekrar çağrıldığında model yeniden yüklenmedi.
 - 29 CPU test PASS. Yeni runtime değişikliği yok; mevcut eğitim/checkpoint kod hash’i korunuyor.
+
+## 2026-12-03 — `experiment-v2` ve Planlanan `v3` Notları
+
+- `experiment-v2`: `BEGIN` segment izolasyonu, dengeli warm-up kaybı (`balance_losses=true`, `abstract_loss_weight=0.25`), SymPy tabanlı matematiksel eşdeğerlik doğrulayıcısı (`verifier.py`) ve kısıtlı on-policy GRPO RL (`grpo.py`) eklendi.
+- **Planlanan `v3` Geliştirmesi (Kullanıcı Talebi):** GRPO ödül fonksiyonunun ikili `0/1` doğrulama (`SKIP` seyrekliği) yerine, kullanıcının sağlayacağı API anahtarıyla harici bir hakem LLM'e (`0–10` arası sürekli rubrik puanı) bağlanması planlanmaktadır. Böylece her adımda grup içi standart sapma (`std > 0`) elde edilip daha yoğun RL gradyan sinyali üretilmesi hedeflenecektir.
+

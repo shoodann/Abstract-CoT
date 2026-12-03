@@ -1,0 +1,14 @@
+{
+  "path": "checkpoints/update-0000306-phase-07",
+  "state": {
+    "phase": 7,
+    "cursor": 0,
+    "updates": 306,
+    "complete": true,
+    "config_hash": "ed010182449bc7d594f20b00cf0888e4fb6a0c3f67d9584df6abcfaee047224a",
+    "source_hash": "d581326d877f2a52f2bbe5693f28bc5a3b61bdd9fe6c361e9d27361d8a17f6a8",
+    "microbatch_size": 2,
+    "stage": "grpo",
+    "grpo_step": 180
+  }
+}

@@ -6,7 +6,7 @@ import random
 import re
 from pathlib import Path
 
-PROMPT, COT, ABS, END, ANSWER = range(5)
+PROMPT, COT, BEGIN, ABS, END, ANSWER = range(6)
 CONDITIONS = ('original_direct', 'original_text', 'trained_abstract', 'trained_direct')
 SYSTEM = 'You solve mathematical problems carefully and accurately.'
 DIRECT = 'Return your final answer without explaining your reasoning.'
@@ -66,15 +66,17 @@ def choose_splits(train, test, n_train, n_validation, n_test, seed):
     return {'train': train[:n_train], 'validation': train[n_train:n_train+n_validation], 'test': test[:n_test]}
 
 
-def random_codes(solution, encode, ids, maximum, rng):
+def random_codes(solution, encode, ids, maximum, rng, minimum=1, scale=1):
     length = sum(rng.randint(1, max(1, len(encode(step)) // 2))
                  for step in solution.splitlines() if step.strip())
-    return [rng.choice(ids) for _ in range(min(maximum, max(1, length)))]
+    if scale > 1:
+        length = length // scale
+    return [rng.choice(ids) for _ in range(min(maximum, max(minimum, length)))]
 
 
 def layout(prompt, cot, codes, begin, end, answer, eos, bottleneck, supervise_delimiters=False, supervise_end=None):
     ids = prompt + cot + [begin] + codes + [end] + answer + [eos]
-    segments = ([PROMPT]*len(prompt) + [COT]*len(cot) + [ABS]*(1+len(codes))
+    segments = ([PROMPT]*len(prompt) + [COT]*len(cot) + [BEGIN] + [ABS]*len(codes)
                 + [END] + [ANSWER]*(len(answer)+1))
     targets = ([False]*(len(prompt)+len(cot)) + [supervise_delimiters]
                + [True]*len(codes) + [supervise_delimiters if supervise_end is None else supervise_end] + [True]*(len(answer)+1))
@@ -84,8 +86,8 @@ def layout(prompt, cot, codes, begin, end, answer, eos, bottleneck, supervise_de
 def allowed_edge(q, k, segments, bottleneck):
     if k > q:
         return False
-    # END predicts the first answer token under shifted causal loss.
-    return not (bottleneck and segments[q] in (END, ANSWER) and segments[k] == COT)
+    # END predicts the first answer token under shifted causal loss; BEGIN must not leak COT when codes=[].
+    return not (bottleneck and segments[q] in (END, ANSWER) and segments[k] in (COT, BEGIN))
 
 
 def read_jsonl(path):

@@ -101,6 +101,11 @@ def check(config, root):
              'max_abstract_tokens', 'max_answer_tokens', 'max_text_tokens', 'checkpoint_every_updates', 'gpu_sample_seconds'])
            and 0 < config['validation_probes'] <= config['validation_samples'] and config['codebook_size'] == 64,
            'Positive budgets, valid validation probes and a 64-code alphabet are required.')
+    if config.get('grpo_enabled'):
+        record('grpo config',
+               int(config.get('grpo_steps', 0)) > 0 and int(config.get('grpo_group_size', 0)) >= 2
+               and int(config.get('grpo_max_abstract_tokens', 0)) > 0 and int(config.get('grpo_max_answer_tokens', 0)) > 0,
+               'Positive GRPO steps, budgets and group_size >= 2 required when grpo_enabled is true.')
     write_json(root/'check.json', {'time': stamp(), 'environment': env, 'checks': rows})
     if not all(r['passed'] for r in rows):
         raise RuntimeError(f'Checks failed. Fix FAIL items before smoke. Details: {root / "check.json"}')
@@ -169,14 +174,15 @@ def tokenizer_for(root):
     return AutoTokenizer.from_pretrained(root/'tokenizer', local_files_only=True)
 
 
-def codes_for(model, tokenizer, row, config, teacher, sample, seed, capture=False):
+def codes_for(model, tokenizer, row, config, teacher, sample, seed, capture=False, min_tokens=0, temperature=1.0):
     from .modeling import decode, prompt_ids
     prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT)
     if teacher:
         prefix += tokenizer.encode(row['solution']+'\n', add_special_tokens=False)
     begin, end = tokenizer.convert_tokens_to_ids(['<beginabstract>', '<endabstract>'])
     ids = tokenizer.convert_tokens_to_ids(code_names(config['codebook_size']))
-    tokens, info, hidden = decode(model, prefix+[begin], ids+[end], config['max_abstract_tokens'], {end}, sample, seed, capture)
+    tokens, info, hidden = decode(model, prefix+[begin], ids+[end], config['max_abstract_tokens'], {end},
+                                  sample, seed, capture, min_tokens=min_tokens, temperature=temperature)
     if tokens and tokens[-1] == end:
         tokens.pop()
     info['code_tokens'] = len(tokens)
@@ -210,7 +216,9 @@ def smoke(config, root):
     for bottleneck in [True, False]:
         batch = make_batch(tokenizer, row, ids[:4], cfg, bottleneck)
         optimizer.zero_grad(set_to_none=True)
-        loss, stats = loss_parts(model, batch, bottleneck)
+        loss, stats = loss_parts(model, batch, bottleneck,
+                                 balance_losses=bool(cfg.get('balance_losses', False)),
+                                 abstract_loss_weight=float(cfg.get('abstract_loss_weight', 1.0)))
         loss.backward()
         record(f'{"bottleneck" if bottleneck else "distill"} gradients',
                torch.isfinite(loss) and embedding.rows.grad is not None and embedding.rows.grad.abs().sum() > 0,
@@ -239,6 +247,10 @@ def smoke(config, root):
     record('checkpoint round-trip', torch.equal(reference, restored_embedding.rows.detach().cpu()), 'Adapter + 66 token rows + tokenizer reloaded.')
     from .tuning import profile_batches
     profile_batches(restored, tokenizer, row, manifest['resolved_config'], root)
+    if cfg.get('grpo_enabled'):
+        from .grpo import smoke_grpo_step
+        grpo_smoke = smoke_grpo_step(restored, restored_embedding, tokenizer, row, cfg)
+        record('grpo smoke step', grpo_smoke['passed'], grpo_smoke)
     result = {'time': stamp(), 'checks': report, 'passed': all(r['passed'] for r in report),
               'source_hash': source_hash(), 'config_hash': digest(config), 'environment': environment(),
               'peak_allocated_bytes': torch.cuda.max_memory_allocated(),
@@ -277,20 +289,36 @@ def checkpoint(model, embedding, tokenizer, optimizer, state, root):
 
 def validate(model, tokenizer, config, root, phase):
     import torch
-    from .modeling import loss_parts, make_batch
+    from .modeling import decode, loss_parts, make_batch, prompt_ids
+    from .verifier import verify_math_answer
     rows = json.loads((root/'data/validation.json').read_text(encoding='utf-8'))[:config['validation_probes']]
     was_training = model.training
     model.eval()
+    can_decode = bool(config.get('validation_generate_answer', True) and hasattr(tokenizer, 'decode'))
+    if can_decode:
+        begin, end = tokenizer.convert_tokens_to_ids(['<beginabstract>', '<endabstract>'])
+        special_set = set(tokenizer.convert_tokens_to_ids(code_names(config['codebook_size']) + ['<beginabstract>', '<endabstract>']))
+        normal_ids = [i for i in range(len(tokenizer)) if i not in special_set]
     try:
         for index, row in enumerate(rows):
             start = time.perf_counter()
             with torch.inference_mode():
                 codes, info, _ = codes_for(model, tokenizer, row, config, False, False, config['seed'])
                 _, stats = loss_parts(model, make_batch(tokenizer, row, codes, config, False), False)
+                extra = {'code_tokens': info['code_tokens'], 'empty_abstract': info['empty_abstract']}
+                if can_decode:
+                    prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT) + [begin] + codes + [end]
+                    ans_tokens, ans_info, _ = decode(model, prefix, normal_ids, min(256, int(config['max_answer_tokens'])),
+                                                     {tokenizer.eos_token_id})
+                    ans_text = tokenizer.decode(ans_tokens, skip_special_tokens=True)
+                    ok, ext, reason = verify_math_answer(ans_text, row['gold'])
+                    extra.update({'auto_verified': ok, 'auto_extracted': ext, 'auto_verify_reason': reason,
+                                  'answer_tokens': len(ans_tokens), 'answer_finish_reason': ans_info['finish_reason']})
             append_jsonl(root/'validation.jsonl', {'time': stamp(), 'phase': phase, 'id': row['id'],
                                                  'seconds': time.perf_counter()-start, 'code_metrics': info,
-                                                 **stats, 'selection': 'fixed first validation probes; no test access'})
-            print(f'[validation phase {phase+1}] {index+1}/{len(rows)} | answer loss={stats["answer_loss"]:.4f}', flush=True)
+                                                 **stats, **extra, 'selection': 'fixed first validation probes; no test access'})
+            status_suffix = f" | abs={info['code_tokens']} ok={extra.get('auto_verified')}" if can_decode else ''
+            print(f'[validation phase {phase+1}] {index+1}/{len(rows)} | answer loss={stats["answer_loss"]:.4f}{status_suffix}', flush=True)
     finally:
         model.train(was_training)
 
@@ -327,7 +355,8 @@ def train(config, root, microbatch=None):
     lora = [p for p in model.parameters() if p.requires_grad and p is not token_parameter]
     optimizer = torch.optim.AdamW([{'params': lora, 'lr': cfg['lora_lr']},
                                   {'params': [token_parameter], 'lr': cfg['token_lr']}], weight_decay=0)
-    if path:
+    resuming_grpo = initial.get('stage') == 'grpo'
+    if path and not resuming_grpo:
         saved = torch.load(path/'training.pt', map_location='cpu', weights_only=True)
         optimizer.load_state_dict(saved['optimizer'])
         torch.set_rng_state(saved['torch_rng'])
@@ -354,10 +383,13 @@ def train(config, root, microbatch=None):
                 if phase == 0:
                     ids = tokenizer.convert_tokens_to_ids(code_names(cfg['codebook_size']))
                     codes = random_codes(row['solution'], lambda s: tokenizer.encode(s, add_special_tokens=False), ids,
-                                         cfg['max_abstract_tokens'], rng)
+                                         cfg['max_abstract_tokens'], rng,
+                                         minimum=int(cfg.get('min_warmup_abstract_tokens', 1)),
+                                         scale=int(cfg.get('random_code_divisor', 1)))
                     info = {'initialization': 'uniform_random_per_verbal_step'}
                 else:
-                    codes, info, _ = codes_for(model, tokenizer, row, cfg, bottleneck, True, cfg['seed']+phase*10000+i)
+                    codes, info, _ = codes_for(model, tokenizer, row, cfg, bottleneck, True, cfg['seed']+phase*10000+i,
+                                               min_tokens=int(cfg.get('min_warmup_abstract_tokens', 0)))
                 trajectories.append({'id': row['id'], 'codes': codes, 'info': info})
                 append_jsonl(root/'trace-timing.jsonl', {'time': stamp(), 'phase': phase, 'id': row['id'],
                                                       'seconds': time.perf_counter()-start, **info})
@@ -380,7 +412,9 @@ def train(config, root, microbatch=None):
             packed.sort(key=lambda batch: len(batch[0]))
             for offset in range(0, len(packed), microbatch):
                 inputs = packed[offset:offset+microbatch]
-                loss, detail = loss_many(model, inputs, bottleneck)
+                loss, detail = loss_many(model, inputs, bottleneck,
+                                         balance_losses=bool(cfg.get('balance_losses', False)),
+                                         abstract_loss_weight=float(cfg.get('abstract_loss_weight', 1.0)))
                 if not torch.isfinite(loss):
                     raise FloatingPointError('Non-finite loss; stopped without marking training complete.')
                 (loss*len(inputs)/len(chunk)).backward()
@@ -402,8 +436,16 @@ def train(config, root, microbatch=None):
             if state['updates'] % cfg['checkpoint_every_updates'] == 0:
                 checkpoint(model, embedding, tokenizer, optimizer, state, root)
         validate(model, tokenizer, cfg, root, phase)
-        state = dict(state, phase=phase+1, cursor=0, complete=phase+1 == phases)
+        state = dict(state, stage='warmup', phase=phase+1, cursor=0,
+                     complete=(phase+1 == phases) and not cfg.get('grpo_enabled', False))
         checkpoint(model, embedding, tokenizer, optimizer, state, root)
+    if cfg.get('grpo_enabled', False) and not state.get('complete', False):
+        del optimizer
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        from .grpo import run_grpo
+        state = run_grpo(model, embedding, tokenizer, rows, cfg, root, state, checkpoint, validate,
+                         resume_optimizer=resuming_grpo)
     print(f'[train] Complete. Saved: {root / "latest.json"}. Next: python run.py full', flush=True)
 
 
@@ -545,8 +587,10 @@ def evaluate(config, root, smoke_mode=False, interventions=False):
 
 
 def export(root):
+    from .verifier import verify_math_answer
     records = read_jsonl(root/'answers.jsonl')
-    fields = ['condition','id','problem','gold','answer','abstract_text','exact_match_hint','correct_manual','review_note',
+    fields = ['condition','id','problem','gold','answer','abstract_text','exact_match_hint',
+              'auto_verified','auto_extracted','auto_verify_reason','correct_manual','review_note',
               'end_to_end_seconds','question_to_first_answer_seconds','abstract_code_tokens','normal_generated_tokens',
               'total_generated_tokens','peak_allocated_bytes']
     path = root/'manual-review.csv'
@@ -554,11 +598,15 @@ def export(root):
     if path.exists():
         with path.open(encoding='utf-8-sig', newline='') as stream:
             old = {(r['condition'],r['id']):r for r in csv.DictReader(stream)}
+    verified_rows = []
     with path.open('w', encoding='utf-8-sig', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, extrasaction='ignore')
         writer.writeheader()
         for row in records:
             row = dict(row)
+            ok, ext, reason = verify_math_answer(row['answer'], row['gold']) if row.get('gold') else (None, '', '')
+            row.update({'auto_verified': ok, 'auto_extracted': ext, 'auto_verify_reason': reason})
+            verified_rows.append(row)
             existing = old.get((row['condition'],row['id']), {})
             for key in ['correct_manual','review_note']:
                 if existing.get(key):
@@ -566,10 +614,14 @@ def export(root):
             writer.writerow(row)
     summaries = []
     for condition in CONDITIONS:
-        rows = [r for r in records if r['condition'] == condition]
+        rows = [r for r in verified_rows if r['condition'] == condition]
         if rows:
+            with_gold = [r for r in rows if r['auto_verified'] is not None]
+            auto_correct = sum(1 for r in with_gold if r['auto_verified'])
             summaries.append({'condition': condition, 'n': len(rows), 'accuracy': None,
-                              'accuracy_note': 'Pending manual review; exact_match_hint is not adjudicated accuracy.',
+                              'auto_accuracy': auto_correct/len(with_gold) if with_gold else None,
+                              'auto_correct': auto_correct if with_gold else None,
+                              'accuracy_note': 'Pending manual review; auto_accuracy uses symbolic verifier, not final manual adjudication.',
                               'mean_seconds': sum(r['end_to_end_seconds'] for r in rows)/len(rows),
                               'mean_total_generated_tokens': sum(r['total_generated_tokens'] for r in rows)/len(rows),
                               'length_capped_answers': sum(r['answer_metrics']['finish_reason']=='length' for r in rows)})

@@ -4,7 +4,7 @@ import time
 import torch
 from torch import nn
 from torch.nn import functional as F
-from .protocol import ANSWER, COT, END, layout, code_names
+from .protocol import ANSWER, BEGIN, COT, END, layout, code_names
 
 
 class TokenRows(nn.Module):
@@ -121,17 +121,17 @@ def attention_bias(segments, bottleneck, device, dtype):
     groups = torch.tensor(segments, device=device)
     allowed = torch.ones((len(segments), len(segments)), device=device, dtype=torch.bool).tril_()
     if bottleneck:
-        blocked = ((groups == END) | (groups == ANSWER))[:, None] & (groups == COT)[None, :]
+        blocked = ((groups == END) | (groups == ANSWER))[:, None] & ((groups == COT) | (groups == BEGIN))[None, :]
         allowed &= ~blocked
     mask = torch.zeros((1, 1, len(segments), len(segments)), device=device, dtype=dtype)
     return mask.masked_fill_(~allowed, torch.finfo(dtype).min)
 
 
-def loss_parts(model, batch, bottleneck):
-    return loss_many(model, [batch], bottleneck)
+def loss_parts(model, batch, bottleneck, balance_losses=False, abstract_loss_weight=1.0):
+    return loss_many(model, [batch], bottleneck, balance_losses=balance_losses, abstract_loss_weight=abstract_loss_weight)
 
 
-def loss_many(model, batches, bottleneck):
+def loss_many(model, batches, bottleneck, balance_losses=False, abstract_loss_weight=1.0):
     device = model.device
     length = max(len(batch[0]) for batch in batches)
     inputs = torch.zeros((len(batches), length), device=device, dtype=torch.long)
@@ -153,10 +153,15 @@ def loss_many(model, batches, bottleneck):
         logits = model.get_output_embeddings()(hidden[i, :len(ids)-1][selected])
         values = F.cross_entropy(logits.float(), labels[selected], reduction='none')
         answer = torch.tensor(segments[1:], device=device)[selected] == ANSWER
-        losses.append(values.mean())
-        answer_losses.append(values[answer].mean())
+        ans_mean = values[answer].mean()
+        answer_losses.append(ans_mean)
         if (~answer).any():
-            abstract_losses.append(values[~answer].mean())
+            abs_mean = values[~answer].mean()
+            abstract_losses.append(abs_mean)
+            sample_loss = (ans_mean + abstract_loss_weight * abs_mean) if balance_losses else values.mean()
+        else:
+            sample_loss = ans_mean if balance_losses else values.mean()
+        losses.append(sample_loss)
         answer_count += int(answer.sum())
         abstract_count += int((~answer).sum())
     loss = torch.stack(losses).mean()
@@ -167,7 +172,7 @@ def loss_many(model, batches, bottleneck):
 
 
 @torch.inference_mode()
-def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=0, capture=False):
+def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=0, capture=False, min_tokens=0, temperature=1.0):
     if not prefix:
         raise ValueError('Empty generation prefix.')
     was_training = model.training
@@ -175,6 +180,7 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
     device = model.device
     generator = torch.Generator(device=device).manual_seed(seed)
     allowed = torch.tensor(allowed_ids, device=device)
+    stop_mask = torch.tensor([tok in stop_ids for tok in allowed_ids], device=device, dtype=torch.bool)
     tokens, hidden = [], []
     full_mask = torch.ones((1, len(prefix)+max_tokens), device=device, dtype=torch.long)
     cache = None
@@ -190,8 +196,11 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
                         past_key_values=cache, use_cache=True, logits_to_keep=1)
             cache = out.past_key_values
             scores = out.logits[0, -1, allowed].float()
+            if i < min_tokens and stop_mask.any() and (~stop_mask).any():
+                scores = scores.masked_fill(stop_mask, float('-inf'))
             if sample:
-                choice = torch.multinomial(scores.softmax(-1), 1, generator=generator)
+                probs = (scores / max(1e-5, temperature)).softmax(-1)
+                choice = torch.multinomial(probs, 1, generator=generator)
             else:
                 choice = scores.argmax().reshape(1)
             token = int(allowed[choice].item())
@@ -214,6 +223,60 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
     return tokens, {'seconds': elapsed, 'ttft_seconds': ttft, 'prefill_and_first_token_seconds': prefill,
                     'generated_tokens': len(tokens), 'finish_reason': reason,
                     'tokens_per_second': len(tokens)/elapsed if elapsed else None}, hidden
+
+
+@torch.inference_mode()
+def decode_batch(model, prefix, allowed_ids, max_tokens, stop_ids, batch_size, sample=True, seeds=None, min_tokens=0, temperature=1.0):
+    """Generate `batch_size` independent rollouts sharing a single prefix using batched KV-cache decoding."""
+    if not prefix:
+        raise ValueError('Empty generation prefix.')
+    if batch_size <= 0:
+        raise ValueError('batch_size must be positive.')
+    was_training = model.training
+    model.eval()
+    device = model.device
+    allowed = torch.tensor(allowed_ids, device=device)
+    stop_mask = torch.tensor([tok in stop_ids for tok in allowed_ids], device=device, dtype=torch.bool)
+    gens = [torch.Generator(device=device).manual_seed(int(seeds[b]) if seeds else b) for b in range(batch_size)]
+    sequences = [[] for _ in range(batch_size)]
+    finished = [False] * batch_size
+    reasons = ['length'] * batch_size
+    full_mask = torch.ones((batch_size, len(prefix) + max_tokens), device=device, dtype=torch.long)
+    cache = None
+    ids = torch.tensor([prefix] * batch_size, device=device)
+    fallback_tok = int(allowed[(~stop_mask).nonzero(as_tuple=True)[0][0]].item()) if (~stop_mask).any() else int(allowed[0].item())
+    try:
+        for i in range(max_tokens):
+            total = len(prefix) + i
+            out = model(input_ids=ids, attention_mask=full_mask[:, :total],
+                        past_key_values=cache, use_cache=True, logits_to_keep=1)
+            cache = out.past_key_values
+            scores = out.logits[:, -1, allowed].float()
+            if i < min_tokens and stop_mask.any() and (~stop_mask).any():
+                scores = scores.masked_fill(stop_mask.unsqueeze(0), float('-inf'))
+            next_tokens = []
+            for b in range(batch_size):
+                if finished[b]:
+                    next_tokens.append(fallback_tok)
+                    continue
+                if sample:
+                    probs = (scores[b] / max(1e-5, temperature)).softmax(-1)
+                    choice = torch.multinomial(probs, 1, generator=gens[b])
+                else:
+                    choice = scores[b].argmax().reshape(1)
+                tok = int(allowed[choice].item())
+                sequences[b].append(tok)
+                if tok in stop_ids:
+                    finished[b] = True
+                    reasons[b] = 'stop'
+                next_tokens.append(tok)
+            if all(finished):
+                break
+            ids = torch.tensor([[t] for t in next_tokens], device=device)
+            del out
+    finally:
+        model.train(was_training)
+    return sequences, reasons
 
 
 @torch.inference_mode()

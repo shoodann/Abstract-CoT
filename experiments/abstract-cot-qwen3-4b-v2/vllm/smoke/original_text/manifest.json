@@ -1,0 +1,137 @@
+{
+  "condition": "original_text",
+  "questions": [
+    {
+      "problem": "Find the product of the positive roots of $\\sqrt{1995} \\cdot x^{\\log_{1995}x}=x^2.$",
+      "level": "Level 4",
+      "solution": "We must have $x>0$ for $\\log_{1995} x$ to be defined. Thus, $x^2 > 0$, so both sides are positive. Then we may take logarithms of both sides, giving \\[\\log_{1995} \\left(\\sqrt{1995} x^{\\log_{1995} x} \\right) = \\log_{1995} x^2\\]or \\[\\log_{1995} \\sqrt{1995} + \\log_{1995} x^{\\log_{1995} x} = \\log_{1995} x^2.\\]Using logarithm identities, this simplifies to \\[\\tfrac{1}{2} + \\left(\\log_{1995} x\\right)^2 = 2\\log_{1995} x\\]or \\[(\\log_{1995} x)^2 - 2\\log_{1995} x - \\tfrac{1}{2} = 0.\\]By Vieta's formulas, the sum of the roots of this equation is $2$. That is, if $r_1$ and $r_2$ are the two values of $x$ that satisfy this equation, then \\[\\log_{1995} r_1 + \\log_{1995} r_2 = 2.\\]Now we have $\\log_{1995} (r_1r_2) = 2$, so $r_1r_2 = 1995^2 = \\boxed{3980025}$.",
+      "type": "Intermediate Algebra",
+      "gold": "3980025",
+      "id": "test:2960",
+      "source_split": "test"
+    },
+    {
+      "problem": "The ratio of the measures of the angles of a triangle is 3:2:1. Given that the shortest side of the triangle is 12 meters long, what is the number of meters in the longest side of the triangle?",
+      "level": "Level 4",
+      "solution": "Since the ratio of the angle measures is $3:2:1$, the angles have measures $3x$, $2x$, and $x$ for some value of $x$.  The angle measures of a triangle sum to $180^\\circ$, so we have $3x+2x+x = 180^\\circ$.  Simplifying gives $6x=180^\\circ$, so $x=30^\\circ$.  Therefore, the angle measures are $90^\\circ$, $60^\\circ$, and $30^\\circ$, which means the triangle is a 30-60-90 triangle.  In such a triangle, the hypotenuse has twice the length of the leg opposite the $30^\\circ$ angle, so the hypotenuse of the triangle in the problem has length $2\\cdot 12 = \\boxed{24}$ meters.",
+      "type": "Prealgebra",
+      "gold": "24",
+      "id": "test:4223",
+      "source_split": "test"
+    },
+    {
+      "problem": "Solve for $x$: $$(\\sqrt{12x}+12)(\\sqrt{3x}-6)=4(x+3)+x-34$$",
+      "level": "Level 4",
+      "solution": "First, we note that $x$ must be nonnegative, since $\\sqrt{12x}$ is undefined if $x<0$.  Then, we simplify both sides of the equation.  Expanding the product on the left gives \\begin{align*}\n(\\sqrt{12x} + 12)(\\sqrt{3x} - 6) &= \\sqrt{12x}(\\sqrt{3x} - 6) + 12(\\sqrt{3x} - 6)\\\\\n&= \\sqrt{36x^2} - 6\\sqrt{12x} + 12\\sqrt{3x} - 72.\n\\end{align*}Next, we notice that since $x>0$, we have $\\sqrt{36x^2} = 6x$.  Also, we have $\\sqrt{12x} = \\sqrt{4\\cdot 3 x} = 2\\sqrt{3x}$, so  \\[\\sqrt{36x^2} - 6\\sqrt{12x} + 12\\sqrt{3x} - 72 = 6x -6(2\\sqrt{3x}) + 12\\sqrt{3x} - 72 = 6x- 72.\\]Therefore, the left side of the original equation is equivalent to $6x-72$.  Simplifying the right side then gives $$6x-72=5x-22.$$Then we collect like terms, to get: $$x=\\boxed{50}.$$",
+      "type": "Algebra",
+      "gold": "50",
+      "id": "test:81",
+      "source_split": "test"
+    }
+  ],
+  "modes": [
+    "original_text"
+  ],
+  "cfg": {
+    "model": "Qwen/Qwen3-4B",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "dataset": "SevenAIGmbH/MATH-lighteval",
+    "dataset_revision": "0530c78699ea5e8eb5530600900e1f328b48acad",
+    "levels": [
+      "Level 4",
+      "Level 5"
+    ],
+    "train_samples": 1000,
+    "validation_samples": 50,
+    "validation_probes": 5,
+    "test_samples": 25,
+    "seed": 67,
+    "max_length": 2048,
+    "codebook_size": 64,
+    "max_abstract_tokens": 128,
+    "max_answer_tokens": 1024,
+    "max_text_tokens": 4096,
+    "policy_iterations": 3,
+    "epochs_per_phase": 1,
+    "gradient_accumulation": 8,
+    "random_code_divisor": 3,
+    "min_warmup_abstract_tokens": 8,
+    "balance_losses": true,
+    "abstract_loss_weight": 0.25,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_lr": 5e-05,
+    "token_lr": 0.002,
+    "max_grad_norm": 1.0,
+    "grpo_enabled": true,
+    "grpo_steps": 180,
+    "grpo_group_size": 4,
+    "grpo_max_abstract_tokens": 48,
+    "grpo_max_answer_tokens": 96,
+    "min_grpo_abstract_tokens": 0,
+    "grpo_empty_penalty": 0.25,
+    "grpo_temp_abstract": 0.9,
+    "grpo_temp_answer": 0.3,
+    "grpo_kl_coef": 0.02,
+    "grpo_lora_lr": 2e-05,
+    "grpo_token_lr": 0.0005,
+    "attention": "sdpa",
+    "supervise_delimiters": false,
+    "checkpoint_every_updates": 25,
+    "gpu_sample_seconds": 2,
+    "diagnostic_samples": 3,
+    "output": "experiments/abstract-cot-qwen3-4b-v2",
+    "supervise_end": true
+  },
+  "original_vocab_size": 151669,
+  "engine": {
+    "gpu_memory_utilization": 0.8,
+    "max_model_len": 8192,
+    "concurrency": 1,
+    "eager": false,
+    "prefix_caching": false,
+    "dtype": "bfloat16",
+    "max_num_batched_tokens": 4096,
+    "enable_chunked_prefill": true
+  },
+  "identity": {
+    "source_hash": "d581326d877f2a52f2bbe5693f28bc5a3b61bdd9fe6c361e9d27361d8a17f6a8",
+    "model_export_sha256": "728aa7ba18c1a6dd0bfe43ba01c5f83c25e305099d7fb230fd688d9968016b6b",
+    "data_hash": "248cc02246190ea7c7b54fb0dbaf6c022ac8b157bdccfe077bd4bfe18704becc",
+    "engine": {
+      "gpu_memory_utilization": 0.8,
+      "max_model_len": 8192,
+      "concurrency": 1,
+      "eager": false,
+      "prefix_caching": false,
+      "dtype": "bfloat16",
+      "max_num_batched_tokens": 4096,
+      "enable_chunked_prefill": true
+    },
+    "environment": {
+      "python": "3.12.3",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "packages": {
+        "torch": "2.9.0",
+        "transformers": "4.57.6",
+        "peft": null,
+        "accelerate": null,
+        "datasets": null,
+        "safetensors": "0.8.0",
+        "vllm": "0.11.2"
+      },
+      "hardware": {
+        "gpu": "NVIDIA GeForce RTX 5090",
+        "total_bytes": 34190458880,
+        "compute_capability": [
+          12,
+          0
+        ],
+        "torch_cuda": "12.8"
+      }
+    },
+    "diagnostic_samples": 3
+  },
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+}

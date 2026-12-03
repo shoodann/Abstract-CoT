@@ -91,6 +91,23 @@ class QwenIntegrationTests(unittest.TestCase):
             cached, metrics, _ = decode(restored, [100, 234, 299], list(range(234)), 3, set())
             self.assertEqual(len(cached), 3)
             self.assertTrue(metrics['ttft_seconds'] > 0)
+            from abstract_cot_pilot.exporting import merge_model
+            merged = merge_model(restored)
+            with torch.no_grad():
+                after_merge = merged(input_ids=inputs).logits
+            self.assertTrue(torch.allclose(actual, after_merge, atol=1e-5, rtol=1e-5))
+            self.assertFalse(any('lora_' in name for name, _ in merged.named_parameters()))
+            merged_path = Path(temporary)/'merged'
+            merged.save_pretrained(merged_path)
+            standard = Qwen3ForCausalLM.from_pretrained(merged_path)
+            standard.eval()
+            with torch.no_grad():
+                reloaded = standard(input_ids=inputs).logits
+            self.assertTrue(torch.allclose(after_merge, reloaded, atol=1e-5, rtol=1e-5))
+            _, _, merged_states = decode(standard, [100, 234, 299], list(range(234)), 2, set(), capture=True)
+            self.assertEqual(len(merged_states), 2)
+            self.assertEqual(merged_states[0].dtype, torch.float32)
+            del merged, standard, after_merge, reloaded
             del base, model, rows, optimizer, restored, restored_rows, loss, expected, actual
             gc.collect()
 

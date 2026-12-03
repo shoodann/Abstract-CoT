@@ -9,3 +9,7 @@ experiments/**/diagnostics/*.pt
 experiments/**/training.pt
 
 .test-deps/
+
+experiments/**/exported-model*/
+*.safetensors
+*.exporting/

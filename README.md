@@ -1,42 +1,42 @@
-# Abstract-CoT â€” Qwen3-4B LoRA pilotu
+# Abstract-CoT — Qwen3-4B LoRA pilotu
 
-Bu baÄŸÄ±msÄ±z proje, **Abstract-CoT warm-up mekanizmasÄ±nÄ±n kÃ¼Ã§Ã¼k bir LoRA deneyiyle Ã¶ÄŸrenilip Ã¶ÄŸrenilemediÄŸini** sÄ±nar. LatentMAS koduna veya ortamÄ±na baÄŸlÄ± deÄŸildir. HenÃ¼z bu projeyle Qwen3-4B eÄŸitimi ya da baÅŸarÄ± Ã¶lÃ§Ã¼mÃ¼ yapÄ±lmadÄ±; hazÄ±rlanan kod ve CPU testleri, 5090 Ã¼zerinde yapÄ±lacak GPU smoke testinden ayrÄ±dÄ±r.
+Bu bağımsız proje, **Abstract-CoT warm-up mekanizmasının küçük bir LoRA deneyiyle öğrenilip öğrenilemediğini** sınar. LatentMAS koduna veya ortamına bağlı değildir. Henüz bu projeyle Qwen3-4B eğitimi ya da başarı ölçümü yapılmadı; hazırlanan kod ve CPU testleri, 5090 üzerinde yapılacak GPU smoke testinden ayrıdır.
 
 ## Ne deniyoruz?
 
-Modelin mevcut aÄŸÄ±rlÄ±klarÄ± dondurulur. Yedi attention/MLP projeksiyonuna rank-16 LoRA eklenir. AyrÄ±ca **64 kod tokenÄ± ve iki ayÄ±racÄ±n toplam 66 embedding/output satÄ±rÄ±** eÄŸitilir. Girdi ve Ã§Ä±ktÄ± tarafÄ± bu yeni satÄ±rlarÄ± paylaÅŸÄ±r. Eski bÃ¼yÃ¼k embedding matrisinin tamamÄ±nÄ± eÄŸitmeyiz.
+Modelin mevcut ağırlıkları dondurulur. Yedi attention/MLP projeksiyonuna rank-16 LoRA eklenir. Ayrıca **64 kod tokenı ve iki ayıracın toplam 66 embedding/output satırı** eğitilir. Girdi ve çıktı tarafı bu yeni satırları paylaşır. Eski büyük embedding matrisinin tamamını eğitmeyiz.
 
-AkÄ±ÅŸ: `Soru â†’ <beginabstract> â†’ kod tokenlarÄ± â†’ <endabstract> â†’ normal cevap`.
+Akış: `Soru → <beginabstract> → kod tokenları → <endabstract> → normal cevap`.
 
-Warm-up iki bÃ¶lÃ¼mÃ¼ sÄ±rayla tekrarlar:
+Warm-up iki bölümü sırayla tekrarlar:
 
-1. **Bottlenecked SFT:** Tek forward iÃ§inde soru, referans Ã§Ã¶zÃ¼m, abstract dizi ve gold cevap bulunur. Abstract konumlar Ã§Ã¶zÃ¼mÃ¼ gÃ¶rebilir; cevap konumlarÄ± Ã§Ã¶zÃ¼mÃ¼ doÄŸrudan gÃ¶remez. CevabÄ±n Ã§Ã¶zÃ¼mden yararlanmasÄ± abstract konumlarÄ±n baÄŸlamsal temsilleri Ã¼zerinden olur. Ä°lk tur kodlar rastgele baÅŸlatÄ±lÄ±r; sonraki SFT turunda mevcut model soru ve referans Ã§Ã¶zÃ¼mden kod Ã¶rnekler.
-2. **Self-distillation:** Mevcut model yalnÄ±z sorudan abstract dizi Ã¼retir. ArdÄ±ndan `soru + abstract dizi + gold cevap` Ã¼zerinden supervised gÃ¼ncelleme yapÄ±lÄ±r. Gold cevap modelin tahmininden alÄ±nmaz; veri setinden gelir.
+1. **Bottlenecked SFT:** Tek forward içinde soru, referans çözüm, abstract dizi ve gold cevap bulunur. Abstract konumlar çözümü görebilir; cevap konumları çözümü doğrudan göremez. Cevabın çözümden yararlanması abstract konumların bağlamsal temsilleri üzerinden olur. İlk tur kodlar rastgele başlatılır; sonraki SFT turunda mevcut model soru ve referans çözümden kod örnekler.
+2. **Self-distillation:** Mevcut model yalnız sorudan abstract dizi üretir. Ardından `soru + abstract dizi + gold cevap` üzerinden supervised güncelleme yapılır. Gold cevap modelin tahmininden alınmaz; veri setinden gelir.
 
-VarsayÄ±lan iki tur, her alt aÅŸamada bir epoch, ayrÄ±k dÃ¶rt eÄŸitim dilimi ve toplam 1.000 eÄŸitim Ã¶rneÄŸidir. Loss, abstract kodlarÄ±n ve cevap/EOS hedeflerinin standart kaydÄ±rÄ±lmÄ±ÅŸ cross-entropy ortalamasÄ±dÄ±r; soru ve verbal Ã§Ã¶zÃ¼m loss hedefi deÄŸildir. AyÄ±raÃ§lar varsayÄ±lan olarak loss dÄ±ÅŸÄ±nda tutulur. Ä°lk cevabÄ± tahmin eden `<endabstract>` konumu da verbal Ã§Ã¶zÃ¼mÃ¼ doÄŸrudan gÃ¶remez: causal loss kaydÄ±rmasÄ± nedeniyle bu sÄ±nÄ±rÄ± ayrÄ±ca kapatÄ±yoruz.
+Varsayılan iki tur, her alt aşamada bir epoch, ayrık dört eğitim dilimi ve toplam 1.000 eğitim örneğidir. Loss, abstract kodların ve cevap/EOS hedeflerinin standart kaydırılmış cross-entropy ortalamasıdır; soru ve verbal çözüm loss hedefi değildir. Ayıraçlar varsayılan olarak loss dışında tutulur. İlk cevabı tahmin eden `<endabstract>` konumu da verbal çözümü doğrudan göremez: causal loss kaydırması nedeniyle bu sınırı ayrıca kapatıyoruz.
 
-**Bu, makalenin tam replikasyonu deÄŸildir:** Tam fine-tuning yerine LoRA; Dolci yerine MATH Ã§Ã¶zÃ¼mleri; azaltÄ±lmÄ±ÅŸ warm-up ve veri kullanÄ±lÄ±r. GRPO/RL yoktur. Berty'nin resmÃ® olmayan uygulamasÄ± yÃ¶ntem/kod referansÄ±dÄ±r; bu klasÃ¶r onun fork'u deÄŸildir. AyÄ±raÃ§ sonlandÄ±rmasÄ±nÄ±n ayrÄ±ca gÃ¶zetilmemesi nedeniyle model 128 sÄ±nÄ±rÄ±na kadar kod Ã¼retebilir; zorunlu kapanÄ±ÅŸ aÃ§Ä±kÃ§a kaydedilir. BaÅŸarÄ±lÄ± kod Ã§alÄ±ÅŸmasÄ±, abstract dilin faydalÄ± Ã¶ÄŸrenildiÄŸi anlamÄ±na gelmez.
+**Bu, makalenin tam replikasyonu değildir:** Tam fine-tuning yerine LoRA; Dolci yerine MATH çözümleri; azaltılmış warm-up ve veri kullanılır. GRPO/RL yoktur. Berty'nin resmî olmayan uygulaması yöntem/kod referansıdır; bu klasör onun fork'u değildir. Ayıraç sonlandırmasının ayrıca gözetilmemesi nedeniyle model 128 sınırına kadar kod üretebilir; zorunlu kapanış açıkça kaydedilir. Başarılı kod çalışması, abstract dilin faydalı öğrenildiği anlamına gelmez.
 
-## Veri ve dÃ¶rt koÅŸul
+## Veri ve dört koşul
 
-[MATH-lighteval](https://huggingface.co/datasets/SevenAIGmbH/MATH-lighteval) iÃ§indeki Level 4â€“5 problemler kullanÄ±lÄ±r. Referans Ã§Ã¶zÃ¼mden son `\\boxed{...}`/`\\fbox{...}` Ã§Ä±karÄ±lÄ±r. Uzun Ã¶rnekler sessizce kesilmez; 2.048 eÄŸitim konumu sÄ±nÄ±rÄ±nÄ± aÅŸanlar hazÄ±rlÄ±kta sayÄ±larak dÄ±ÅŸlanÄ±r. Bu filtre, deÄŸerlendirmeyi uzun Ã§Ã¶zÃ¼mÃ¼ olmayan alt kÃ¼meye sÄ±nÄ±rlar.
+[MATH-lighteval](https://huggingface.co/datasets/SevenAIGmbH/MATH-lighteval) içindeki Level 4–5 problemler kullanılır. Referans çözümden son `\\boxed{...}`/`\\fbox{...}` çıkarılır. Uzun örnekler sessizce kesilmez; 2.048 eğitim konumu sınırını aşanlar hazırlıkta sayılarak dışlanır. Bu filtre, değerlendirmeyi uzun çözümü olmayan alt kümeye sınırlar.
 
-Seed 67 ile 1.000 train, 50 validation ve **25 test** sorusu Ã¶nceden sabitlenir. Train/validation/test arasÄ±nda aynÄ± soru metni bulunmasÄ± engellenir. Test sorularÄ± modelin baÅŸarÄ±sÄ±na gÃ¶re seÃ§ilmez. Validation iÃ§indeki sabit ilk beÅŸ Ã¶rnek her aÅŸama sonunda cevap loss'u iÃ§in kullanÄ±lÄ±r; test seti eÄŸitime veya checkpoint seÃ§imine girmez. Level 4â€“5 seÃ§imi kolay sorulardan kaÃ§Ä±nmak iÃ§indir; Qwen'in bunlarÄ± Ã§Ã¶zemeyeceÄŸini garanti etmez. MATH'Ä±n pretraining'de gÃ¶rÃ¼lmediÄŸini de iddia etmiyoruz.
+Seed 67 ile 1.000 train, 50 validation ve **25 test** sorusu önceden sabitlenir. Train/validation/test arasında aynı soru metni bulunması engellenir. Test soruları modelin başarısına göre seçilmez. Validation içindeki sabit ilk beş örnek her aşama sonunda cevap loss'u için kullanılır; test seti eğitime veya checkpoint seçimine girmez. Level 4–5 seçimi kolay sorulardan kaçınmak içindir; Qwen'in bunları çözemeyeceğini garanti etmez. MATH'ın pretraining'de görülmediğini de iddia etmiyoruz.
 
-`full` aynÄ± 25 soruda dÃ¶rt koÅŸulu sÄ±rayla Ã§alÄ±ÅŸtÄ±rÄ±r; toplam 100 cevap:
+`full` aynı 25 soruda dört koşulu sırayla çalıştırır; toplam 100 cevap:
 
-| KoÅŸul | AÄŸÄ±rlÄ±klar | Ã‡Ä±karÄ±m |
+| Koşul | Ağırlıklar | Çıkarım |
 |---|---|---|
-| `original_direct` | Orijinal model, LoRA kapalÄ± | GerekÃ§e istemeden doÄŸrudan cevap |
-| `original_text` | Orijinal model, LoRA kapalÄ± | Serbest metinsel Ã§Ã¶zÃ¼m ve cevap |
-| `trained_abstract` | EÄŸitilmiÅŸ LoRA + 66 satÄ±r | En fazla 128 abstract Ã¼retim adÄ±mÄ±, sonra normal cevap |
-| `trained_direct` | AynÄ± eÄŸitilmiÅŸ checkpoint | Abstract bÃ¶lÃ¼m olmadan doÄŸrudan cevap |
+| `original_direct` | Orijinal model, LoRA kapalı | Gerekçe istemeden doğrudan cevap |
+| `original_text` | Orijinal model, LoRA kapalı | Serbest metinsel çözüm ve cevap |
+| `trained_abstract` | Eğitilmiş LoRA + 66 satır | En fazla 128 abstract üretim adımı, sonra normal cevap |
+| `trained_direct` | Aynı eğitilmiş checkpoint | Abstract bölüm olmadan doğrudan cevap |
 
-Qwen'in yerleÅŸik `<think>` modu bÃ¼tÃ¼n koÅŸullarda kapalÄ±dÄ±r. `original_text` metinsel reasoning'i **prompt ile**, normal tokenlarla yapar; beÅŸ adÄ±m gibi bir biÃ§im dayatÄ±lmaz. Full Ã§Ä±karÄ±m greedy'dir; eÄŸitim iÃ§in on-policy kod Ã¶rnekleme sÄ±caklÄ±ÄŸÄ± 1'dir. Birden fazla deÄŸerlendirme seed'i yoktur.
+Qwen'in yerleşik `<think>` modu bütün koşullarda kapalıdır. `original_text` metinsel reasoning'i **prompt ile**, normal tokenlarla yapar; beş adım gibi bir biçim dayatılmaz. Full çıkarım greedy'dir; eğitim için on-policy kod örnekleme sıcaklığı 1'dir. Birden fazla değerlendirme seed'i yoktur.
 
-Sistem mesajÄ±: `You solve mathematical problems carefully and accurately.` KullanÄ±cÄ± sorusuna eklenen talimatlar [protocol.py](abstract_cot_pilot/protocol.py) dosyasÄ±ndadÄ±r. Metinsel koÅŸulun toplam Ã¼retim tavanÄ± 4.096; diÄŸer koÅŸullarda cevap tavanÄ± 1.024'tÃ¼r. Abstract koÅŸulda 128 adÄ±m kod veya kapanÄ±ÅŸ Ã¼retimi iÃ§indir; cevap bÃ¼tÃ§esi ayrÄ±dÄ±r. Bu bÃ¼tÃ§eler eÅŸitlenmiÅŸ bir hÄ±z/kalite karÅŸÄ±laÅŸtÄ±rmasÄ± deÄŸildir; maliyeti de raporlarÄ±z.
+Sistem mesajı: `You solve mathematical problems carefully and accurately.` Kullanıcı sorusuna eklenen talimatlar [protocol.py](abstract_cot_pilot/protocol.py) dosyasındadır. Metinsel koşulun toplam üretim tavanı 4.096; diğer koşullarda cevap tavanı 1.024'tür. Abstract koşulda 128 adım kod veya kapanış üretimi içindir; cevap bütçesi ayrıdır. Bu bütçeler eşitlenmiş bir hız/kalite karşılaştırması değildir; maliyeti de raporlarız.
 
-## 5090 Ã¼zerinde kurulum
+## 5090 üzerinde kurulum
 
 Kaynak kod: https://github.com/shoodann/Abstract-CoT
 
@@ -45,13 +45,13 @@ git clone https://github.com/shoodann/Abstract-CoT.git
 cd Abstract-CoT
 ```
 
-ArdÄ±ndan aÅŸaÄŸÄ±daki iÅŸletim sisteminize uygun kurulum adÄ±mlarÄ±nÄ± uygulayÄ±n.
+Ardından aşağıdaki işletim sisteminize uygun kurulum adımlarını uygulayın.
 
-Python **3.11 veya 3.12**, gÃ¼ncel NVIDIA sÃ¼rÃ¼cÃ¼sÃ¼ ve CUDA destekli PyTorch gerekir. WSL/Linux veya Windows CUDA kullanÄ±labilir. DirectML ve vLLM gerekmez. Mevcut LatentMAS sanal ortamÄ±nÄ± deÄŸiÅŸtirmeyin; yeni klasÃ¶rde ayrÄ± ortam oluÅŸturun. Sistem Ã§apÄ±nda execution policy veya CUDA toolkit deÄŸiÅŸikliÄŸi yapÄ±lmaz.
+Python **3.11 veya 3.12**, güncel NVIDIA sürücüsü ve CUDA destekli PyTorch gerekir. WSL/Linux veya Windows CUDA kullanılabilir. DirectML ve vLLM gerekmez. Mevcut LatentMAS sanal ortamını değiştirmeyin; yeni klasörde ayrı ortam oluşturun. Sistem çapında execution policy veya CUDA toolkit değişikliği yapılmaz.
 
 ### WSL / Linux
 
-KlasÃ¶re geÃ§tikten sonra:
+Klasöre geçtikten sonra:
 
 ```bash
 python3 -m venv .venv
@@ -65,7 +65,7 @@ python run.py check
 python run.py smoke
 ```
 
-WSL kullanÄ±rken klasÃ¶rÃ¼ mÃ¼mkÃ¼nse Linux dosya sistemine kopyalayÄ±n; Windows ve Linux sanal ortamlarÄ± paylaÅŸÄ±lmaz. `venv` oluÅŸturulamÄ±yorsa terminalin bildirdiÄŸi `python3-venv` paketini kurumunuzun izin verdiÄŸi yÃ¶ntemle kurun.
+WSL kullanırken klasörü mümkünse Linux dosya sistemine kopyalayın; Windows ve Linux sanal ortamları paylaşılmaz. `venv` oluşturulamıyorsa terminalin bildirdiği `python3-venv` paketini kurumunuzun izin verdiği yöntemle kurun.
 
 ### Windows / PowerShell
 
@@ -81,13 +81,13 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe run.py smoke
 ```
 
-Python 3.12 kuruluysa `py -3.12` kullanÄ±n. Yolu hedef makinedeki kullanÄ±cÄ± adÄ±na gÃ¶re deÄŸiÅŸtirin. `Activate.ps1` Ã§alÄ±ÅŸtÄ±rmak gerekmez; imza politikasÄ±yla uÄŸraÅŸmadan doÄŸrudan ortamÄ±n Python'u Ã§aÄŸrÄ±lÄ±r. CUDA wheel komutu [PyTorch'un resmÃ® sÃ¼rÃ¼m tablosuna](https://pytorch.org/get-started/previous-versions/) dayanÄ±r. SÃ¼rÃ¼cÃ¼ uyumsuzluÄŸu varsa `check` iÃ§indeki BF16/kernel testi FAIL verir; CPU wheel ile eÄŸitime devam etmeyin.
+Python 3.12 kuruluysa `py -3.12` kullanın. Yolu hedef makinedeki kullanıcı adına göre değiştirin. `Activate.ps1` çalıştırmak gerekmez; imza politikasıyla uğraşmadan doğrudan ortamın Python'u çağrılır. CUDA wheel komutu [PyTorch'un resmî sürüm tablosuna](https://pytorch.org/get-started/previous-versions/) dayanır. Sürücü uyumsuzluğu varsa `check` içindeki BF16/kernel testi FAIL verir; CPU wheel ile eğitime devam etmeyin.
 
-Model ve veri seti ilk `prepare`/`smoke` sÄ±rasÄ±nda Hugging Face'ten indirilir. VarsayÄ±lan cache kullanÄ±cÄ± hesabÄ±ndaki Hugging Face cache'idir; aynÄ± modelin mevcut cache'i kullanÄ±labilir. Ä°sterseniz **ilk Ã§alÄ±ÅŸtÄ±rmadan Ã¶nce** Windows'ta `$env:HF_HOME='D:\hf-cache'`, Linux'ta `export HF_HOME=/path/to/hf-cache` belirleyin. Bu ayar yalnÄ±z o terminali etkiler. Ä°nternet eriÅŸimi, disk alanÄ± veya kurum aÄŸ kÄ±sÄ±tÄ± nedeniyle indirme baÅŸarÄ±sÄ±z olursa Ã¶nce onu Ã§Ã¶zÃ¼n; kod aÄŸ kÄ±sÄ±tlarÄ±nÄ± aÅŸmaya Ã§alÄ±ÅŸmaz. HazÄ±rlÄ±k tamamlandÄ±ktan sonra model/veri commit SHA'larÄ± manifestte sabitlenir.
+Model ve veri seti ilk `prepare`/`smoke` sırasında Hugging Face'ten indirilir. Varsayılan cache kullanıcı hesabındaki Hugging Face cache'idir; aynı modelin mevcut cache'i kullanılabilir. İsterseniz **ilk çalıştırmadan önce** Windows'ta `$env:HF_HOME='D:\hf-cache'`, Linux'ta `export HF_HOME=/path/to/hf-cache` belirleyin. Bu ayar yalnız o terminali etkiler. İnternet erişimi, disk alanı veya kurum ağ kısıtı nedeniyle indirme başarısız olursa önce onu çözün; kod ağ kısıtlarını aşmaya çalışmaz. Hazırlık tamamlandıktan sonra model/veri commit SHA'ları manifestte sabitlenir.
 
-## Smoke baÅŸarÄ±lÄ±ysa devam
+## Smoke başarılıysa devam
 
-Smoke, 66 tekil tokenÄ±, iki aÅŸamada gerÃ§ek backward iÅŸlemini, yeni satÄ±rlarÄ±n gÃ¼ncellenmesini, eski matrisin donmasÄ±nÄ±, kÄ±sÄ±tlÄ± Ã¼retimi, abstract sonrasÄ±nda normal cevap Ã¼retimini, gerÃ§ek modelde attention akÄ±ÅŸÄ±nÄ± ve checkpoint round-trip'i PASS/FAIL olarak sÄ±nar. Smoke'taki iki gÃ¼ncelleme **atÄ±lÄ±r**; eÄŸitim temiz modelden baÅŸlar. Smoke kÄ±sa bir testtir, tam eÄŸitim veya accuracy sonucu deÄŸildir.
+Smoke, 66 tekil tokenı, iki aşamada gerçek backward işlemini, yeni satırların güncellenmesini, eski matrisin donmasını, kısıtlı üretimi, abstract sonrasında normal cevap üretimini, gerçek modelde attention akışını ve checkpoint round-trip'i PASS/FAIL olarak sınar. Smoke'taki iki güncelleme **atılır**; eğitim temiz modelden başlar. Smoke kısa bir testtir, tam eğitim veya accuracy sonucu değildir.
 
 WSL/Linux'ta:
 
@@ -103,54 +103,131 @@ PowerShell'de:
 .\.venv\Scripts\python.exe run.py full
 ```
 
-`train` bittikten sonra `full` dÃ¶rt koÅŸulu tek komutta Ã§alÄ±ÅŸtÄ±rÄ±r. Burada eÄŸitim ve full deÄŸerlendirme otomatik baÅŸlatÄ±lmadÄ±. SÃ¼reyi 5090'daki ilk trace/eÄŸitim Ã¶lÃ§Ã¼mlerinden tahmin edeceÄŸiz; LoRA eÄŸitilen parametreyi azaltÄ±r ama bÃ¼yÃ¼k modelin forward/backward maliyetini ortadan kaldÄ±rmaz. Terminal eÄŸitim update sÃ¼resini, mevcut aÅŸama iÃ§in yaklaÅŸÄ±k kalan sÃ¼reyi, soru sÄ±rasÄ±nÄ± ve kayÄ±t yolunu gÃ¶sterir.
+`train` bittikten sonra `full` dört koşulu tek komutta çalıştırır. Burada eğitim ve full değerlendirme otomatik başlatılmadı. Süreyi 5090'daki ilk trace/eğitim ölçümlerinden tahmin edeceğiz; LoRA eğitilen parametreyi azaltır ama büyük modelin forward/backward maliyetini ortadan kaldırmaz. Terminal eğitim update süresini, mevcut aşama için yaklaşık kalan süreyi, soru sırasını ve kayıt yolunu gösterir.
 
-| Komut | YaptÄ±ÄŸÄ± |
+| Komut | Yaptığı |
 |---|---|
-| `python run.py check` | Paket, CUDA, BF16, gerÃ§ek CUDA kernel ve temel config PASS/FAIL |
-| `python run.py prepare` | Model/tokenizer ve veriyi indirir, Ã¶rnekleri ve commit'leri sabitler |
-| `python run.py smoke` | Check + prepare + gerÃ§ek GPU teknik smoke; bilimsel eÄŸitim yapmaz |
-| `python run.py train` | Ä°ki turlu warm-up; checkpoint varsa devam |
-| `python run.py full` | DÃ¶rt koÅŸulun 100 ham cevabÄ± ve maliyet Ã¶lÃ§Ã¼mleri; varsa eksikleri tamamlar |
-| `python run.py interventions` | Opsiyonel; aynÄ± checkpoint'te kod dizilerini bozup cevaplarÄ± yeniden Ã¼retir |
-| `python run.py export` | Mevcut cevaplardan inceleme CSV'si ve maliyet Ã¶zetini yeniler |
+| `python run.py check` | Paket, CUDA, BF16, gerçek CUDA kernel ve temel config PASS/FAIL |
+| `python run.py prepare` | Model/tokenizer ve veriyi indirir, örnekleri ve commit'leri sabitler |
+| `python run.py smoke` | Check + prepare + gerçek GPU teknik smoke; bilimsel eğitim yapmaz |
+| `python run.py train` | İki turlu warm-up; checkpoint varsa devam |
+| `python run.py full` | Dört koşulun 100 ham cevabı ve maliyet ölçümleri; varsa eksikleri tamamlar |
+| `python run.py interventions` | Opsiyonel; aynı checkpoint'te kod dizilerini bozup cevapları yeniden üretir |
+| `python run.py export` | Mevcut cevaplardan inceleme CSV'si ve maliyet özetini yeniler |
 
-TÃ¼m komutlar `--config baÅŸka-config.json` kabul eder. Ã‡Ä±ktÄ± yolu proje kÃ¶kÃ¼ne gÃ¶re Ã§Ã¶zÃ¼lÃ¼r. Config, kod veya paket ortamÄ± deÄŸiÅŸirse eski sonuÃ§larla karÄ±ÅŸmamasÄ± iÃ§in yeni smoke gerekir; eÄŸitim checkpoint'i kod/config deÄŸiÅŸikliÄŸini kabul etmez. Yeni deney iÃ§in `output` deÄŸerini deÄŸiÅŸtirin. AynÄ± Ã§Ä±ktÄ± klasÃ¶rÃ¼ne eÅŸzamanlÄ± iki sÃ¼reÃ§ Ã§alÄ±ÅŸtÄ±rmayÄ±n.
+Tüm komutlar `--config başka-config.json` kabul eder. Çıktı yolu proje köküne göre çözülür. Config, kod veya paket ortamı değişirse eski sonuçlarla karışmaması için yeni smoke gerekir; eğitim checkpoint'i kod/config değişikliğini kabul etmez. Yeni deney için `output` değerini değiştirin. Aynı çıktı klasörüne eşzamanlı iki süreç çalıştırmayın.
 
-## KayÄ±tlar ve devam etme
+## Kayıtlar ve devam etme
 
-VarsayÄ±lan Ã§Ä±ktÄ±: `experiments/abstract-cot-qwen3-4b-pilot-001/`.
+Varsayılan çıktı: `experiments/abstract-cot-qwen3-4b-pilot-001/`.
 
-| Dosya/klasÃ¶r | Ä°Ã§erik |
+| Dosya/klasör | İçerik |
 |---|---|
-| `manifest.json`, `data/`, `tokenizer/` | Ä°stenen/Ã§Ã¶zÃ¼mlenen config, kaynak SHA'lar, veri hash'i, sabit Ã¶rnekler ve geniÅŸletilmiÅŸ tokenizer |
-| `check.json`, `smoke.json` | PASS/FAIL kanÄ±tlarÄ±, ortam sÃ¼rÃ¼mleri, smoke eÅŸleÅŸme hash'leri |
-| `events.jsonl` | AÅŸama baÅŸlangÄ±Ã§/bitiÅŸ/hata, UTC ve wall time, model yÃ¼kleme sÃ¼releri |
-| `gpu.jsonl` | Ä°ki saniyede bir GPU kullanÄ±mÄ±, VRAM, gÃ¼Ã§ ve sÄ±caklÄ±k; Ã¶rnekleme anlÄ±ktÄ±r |
-| `parameters.json` | Toplam ve eÄŸitilebilir parametreler; LoRA/yeni satÄ±rlar ayrÄ± |
-| `traces/`, `trace-timing.jsonl` | EÄŸitimde kullanÄ±lan abstract token ID'leri, Ã¼retim/sÃ¼re ve zorunlu kapanÄ±ÅŸ bilgisi |
-| `training.jsonl`, `validation.jsonl` | AÅŸama/update, toplam/abstract/cevap loss, gradient norm, sÃ¼re, VRAM ve validation Ã¶lÃ§Ã¼mÃ¼ |
-| `checkpoints/`, `latest.json` | LoRA, 66 token satÄ±rÄ±, optimizer, CPU/CUDA/Python RNG ve devam imleci |
-| `answers.jsonl` | Her soru/koÅŸul iÃ§in gold, referans Ã§Ã¶zÃ¼m, tam ham cevap, abstract/normal token ID'leri ve metinleri |
-| `manual-review.csv` | Her cevabÄ± gold ile deÄŸerlendirmek iÃ§in `correct_manual` ve `review_note`; UTF-8 BOM |
-| `summary.json` | KoÅŸul baÅŸÄ±na tamamlanan sayÄ±, ortalama sÃ¼re/token, cevap tavanÄ±na takÄ±lma; accuracy elle incelemeye kadar boÅŸ |
-| `diagnostics/*.pt` | Ä°lk Ã¼Ã§ abstract Ã¶rneÄŸinin son katman kod/cevap tahmin konumu vektÃ¶rleri, FP32; KV'nin tamamÄ± kaydedilmez |
-| `evaluation-binding.json`, `full-complete.json` | SonuÃ§larÄ±n checkpoint/ortam baÄŸlamÄ± ve 100/100 tamamlanma kontrolÃ¼ |
+| `manifest.json`, `data/`, `tokenizer/` | İstenen/çözümlenen config, kaynak SHA'lar, veri hash'i, sabit örnekler ve genişletilmiş tokenizer |
+| `check.json`, `smoke.json` | PASS/FAIL kanıtları, ortam sürümleri, smoke eşleşme hash'leri |
+| `events.jsonl` | Aşama başlangıç/bitiş/hata, UTC ve wall time, model yükleme süreleri |
+| `gpu.jsonl` | İki saniyede bir GPU kullanımı, VRAM, güç ve sıcaklık; örnekleme anlıktır |
+| `parameters.json` | Toplam ve eğitilebilir parametreler; LoRA/yeni satırlar ayrı |
+| `traces/`, `trace-timing.jsonl` | Eğitimde kullanılan abstract token ID'leri, üretim/süre ve zorunlu kapanış bilgisi |
+| `training.jsonl`, `validation.jsonl` | Aşama/update, toplam/abstract/cevap loss, gradient norm, süre, VRAM ve validation ölçümü |
+| `checkpoints/`, `latest.json` | LoRA, 66 token satırı, optimizer, CPU/CUDA/Python RNG ve devam imleci |
+| `answers.jsonl` | Her soru/koşul için gold, referans çözüm, tam ham cevap, abstract/normal token ID'leri ve metinleri |
+| `manual-review.csv` | Her cevabı gold ile değerlendirmek için `correct_manual` ve `review_note`; UTF-8 BOM |
+| `summary.json` | Koşul başına tamamlanan sayı, ortalama süre/token, cevap tavanına takılma; accuracy elle incelemeye kadar boş |
+| `diagnostics/*.pt` | İlk üç abstract örneğinin son katman kod/cevap tahmin konumu vektörleri, FP32; KV'nin tamamı kaydedilmez |
+| `evaluation-binding.json`, `full-complete.json` | Sonuçların checkpoint/ortam bağlamı ve 100/100 tamamlanma kontrolü |
 
-Cevap baÅŸÄ±na abstract Ã¼retim sÃ¼resi, cevap Ã¼retim sÃ¼resi, her ikisinin TTFT'si, sorudan ilk **cevap bÃ¶lÃ¼mÃ¼ne** kadar geÃ§en sÃ¼re, toplam sÃ¼re, Ã¼retim tokenlarÄ± ve allocated/reserved/peak VRAM bulunur. TTFT ilk normal tokenÄ±n Ã¶rneklenmesine kadardÄ±r; bunun anlamlÄ± cevap metni olmasÄ± garanti edilmez. Native `<think>` modu kapalÄ±dÄ±r ama model talimata raÄŸmen aÃ§Ä±klama yazarsa ham metinde gÃ¶rÃ¼nÃ¼r. `stop` ve `length` ayrÄ±dÄ±r; limite takÄ±lan cevap otomatik doÄŸru/yanlÄ±ÅŸ ilan edilmez.
+Cevap başına abstract üretim süresi, cevap üretim süresi, her ikisinin TTFT'si, sorudan ilk **cevap bölümüne** kadar geçen süre, toplam süre, üretim tokenları ve allocated/reserved/peak VRAM bulunur. TTFT ilk normal tokenın örneklenmesine kadardır; bunun anlamlı cevap metni olması garanti edilmez. Native `<think>` modu kapalıdır ama model talimata rağmen açıklama yazarsa ham metinde görünür. `stop` ve `length` ayrıdır; limite takılan cevap otomatik doğru/yanlış ilan edilmez.
 
-Abstract kodlarÄ±nÄ±n Ã¼retimi bitince cevap prefix'i yeniden prefill edilir. Bu tekrar hesaplama toplam sÃ¼reye dahildir; doÄŸrudan KV devamÄ±yla aynÄ± hÄ±z iddiasÄ±nda bulunmayÄ±z. Ä°lk Ã¼Ã§ abstract Ã¶rnekte vektÃ¶rleri CPU'ya kopyalamanÄ±n ek maliyeti de Ã¶lÃ§Ã¼me dahildir; hÄ±z analizinde bu Ã¶rnekleri ayrÄ±ca iÅŸaretleyin. Token toplamÄ± modelin gerÃ§ekten seÃ§tiÄŸi kapanÄ±ÅŸ/EOS'u iÃ§erir; zorunlu eklenen kapanÄ±ÅŸ tokenÄ± Ã¼retilmiÅŸ sayÄ±lmaz.
+Abstract kodlarının üretimi bitince cevap prefix'i yeniden prefill edilir. Bu tekrar hesaplama toplam süreye dahildir; doğrudan KV devamıyla aynı hız iddiasında bulunmayız. İlk üç abstract örnekte vektörleri CPU'ya kopyalamanın ek maliyeti de ölçüme dahildir; hız analizinde bu örnekleri ayrıca işaretleyin. Token toplamı modelin gerçekten seçtiği kapanış/EOS'u içerir; zorunlu eklenen kapanış tokenı üretilmiş sayılmaz.
 
-SonuÃ§lar her tamamlanan cevapta `fsync` ile yazÄ±lÄ±r. `full` aynÄ± komutla tekrar Ã§alÄ±ÅŸtÄ±rÄ±ldÄ±ÄŸÄ±nda kaydedilmiÅŸ soru/koÅŸullarÄ± atlar. YarÄ±da kalan bir cevabÄ± baÅŸtan Ã¼retir; token ortasÄ±ndan devam etmez. `train` son tamamlanmÄ±ÅŸ checkpoint'ten devam eder; her 25 optimizer update ve aÅŸama sonunda checkpoint alÄ±nÄ±r. Son checkpoint'ten sonraki iÅŸler tekrar edilebilir. Bir trace aÅŸamasÄ± ortasÄ±nda kesilirse o aÅŸamanÄ±n trace Ã¼retimi yeniden yapÄ±labilir. Loglarda yeniden deneme satÄ±rlarÄ± bulunabilir; analizin checkpoint ve aÅŸama/update kimliÄŸini dikkate almasÄ± gerekir. Model dosyalarÄ± bÃ¼yÃ¼yebilir; checkpoint ve aktivasyon dosyalarÄ± `.gitignore` iÃ§indedir. Ä°ndirilen model varsayÄ±lan HF cache'inde kalÄ±r, deney klasÃ¶rÃ¼ne kopyalanmaz.
+Sonuçlar her tamamlanan cevapta `fsync` ile yazılır. `full` aynı komutla tekrar çalıştırıldığında kaydedilmiş soru/koşulları atlar. Yarıda kalan bir cevabı baştan üretir; token ortasından devam etmez. `train` son tamamlanmış checkpoint'ten devam eder; her 25 optimizer update ve aşama sonunda checkpoint alınır. Son checkpoint'ten sonraki işler tekrar edilebilir. Bir trace aşaması ortasında kesilirse o aşamanın trace üretimi yeniden yapılabilir. Loglarda yeniden deneme satırları bulunabilir; analizin checkpoint ve aşama/update kimliğini dikkate alması gerekir. Model dosyaları büyüyebilir; checkpoint ve aktivasyon dosyaları `.gitignore` içindedir. İndirilen model varsayılan HF cache'inde kalır, deney klasörüne kopyalanmaz.
 
-## SonuÃ§tan ne Ã§Ä±karabiliriz?
+## Sonuçtan ne çıkarabiliriz?
 
-Ã–nce `manual-review.csv` iÃ§indeki cevaplarÄ± **gold ve referans Ã§Ã¶zÃ¼mle** tek tek okuyup notlandÄ±rÄ±n. `exact_match_hint` yalnÄ±z metinsel yardÄ±mcÄ± eÅŸleÅŸmedir; matematiksel doÄŸruluk deÄŸildir. Kod otomatik accuracy basarak baÅŸarÄ± iddiasÄ±nda bulunmaz; CSV'deki elle verilen kararlarÄ± export sÄ±rasÄ±nda korur. `summary.json` accuracy alanÄ± bu pilotta otomatik doldurulmaz.
+Önce `manual-review.csv` içindeki cevapları **gold ve referans çözümle** tek tek okuyup notlandırın. `exact_match_hint` yalnız metinsel yardımcı eşleşmedir; matematiksel doğruluk değildir. Kod otomatik accuracy basarak başarı iddiasında bulunmaz; CSV'deki elle verilen kararları export sırasında korur. `summary.json` accuracy alanı bu pilotta otomatik doldurulmaz.
 
-`trained_abstract > trained_direct` gÃ¶zlemi, bu checkpoint'te abstract baÄŸlamÄ±n katkÄ±sÄ±na dair Ã¶n kanÄ±ttÄ±r; tek baÅŸÄ±na semantik bir dil Ã¶ÄŸrenildiÄŸini gÃ¶stermez. DÃ¶rt koÅŸul, aynÄ± veriyle ayrÄ±ca eÄŸitilmiÅŸ **kÄ±sa metinsel CoT** kontrolÃ¼nÃ¼ iÃ§ermez. Ã–zel alfabenin metne Ã¼stÃ¼nlÃ¼ÄŸÃ¼ iddiasÄ± iÃ§in o ek eÄŸitim kontrolÃ¼ ve eÅŸitlenmiÅŸ bÃ¼tÃ§eler gerekir. 25 soru kÃ¼Ã§Ã¼k bir pilottur; her soru dÃ¶rt yÃ¼zde puanÄ± oynatÄ±r. RL iÃ§ermeyen LoRA warm-up'Ä±n baÅŸarÄ±sÄ±zlÄ±ÄŸÄ± makaledeki tam yÃ¶ntemi Ã§Ã¼rÃ¼tmez.
+`trained_abstract > trained_direct` gözlemi, bu checkpoint'te abstract bağlamın katkısına dair ön kanıttır; tek başına semantik bir dil öğrenildiğini göstermez. Dört koşul, aynı veriyle ayrıca eğitilmiş **kısa metinsel CoT** kontrolünü içermez. Özel alfabenin metne üstünlüğü iddiası için o ek eğitim kontrolü ve eşitlenmiş bütçeler gerekir. 25 soru küçük bir pilottur; her soru dört yüzde puanı oynatır. RL içermeyen LoRA warm-up'ın başarısızlığı makaledeki tam yöntemi çürütmez.
 
-Opsiyonel `interventions`, eÄŸitimden sonra aynÄ± sorunun kodlarÄ±nÄ± karÄ±ÅŸtÄ±rÄ±r, rastgele kodlarla deÄŸiÅŸtirir, baÅŸka sorunun kodlarÄ±yla deÄŸiÅŸtirir veya tek kodu tekrarlar. Bu, ana dÃ¶rt Ã§Ä±ktÄ± arasÄ±ndaki kÄ±yastan farklÄ± olarak **aynÄ± abstract koÅŸulun baÄŸlamÄ±na mÃ¼dahale** eder. Her mÃ¼dahalede cevap prefix'i sÄ±fÄ±rdan hesaplanÄ±r; orijinal kodlara ait KV belleÄŸi kullanÄ±lmaz. Aksi halde deÄŸiÅŸtirdiÄŸimiz metne raÄŸmen eski baÄŸlam bilgisi sonucu etkileyebilirdi. MÃ¼dahale cevaplarÄ± `interventions.jsonl` dosyasÄ±na yazÄ±lÄ±r; ana 100 cevap deÄŸiÅŸtirilmez.
+Opsiyonel `interventions`, eğitimden sonra aynı sorunun kodlarını karıştırır, rastgele kodlarla değiştirir, başka sorunun kodlarıyla değiştirir veya tek kodu tekrarlar. Bu, ana dört çıktı arasındaki kıyastan farklı olarak **aynı abstract koşulun bağlamına müdahale** eder. Her müdahalede cevap prefix'i sıfırdan hesaplanır; orijinal kodlara ait KV belleği kullanılmaz. Aksi halde değiştirdiğimiz metne rağmen eski bağlam bilgisi sonucu etkileyebilirdi. Müdahale cevapları `interventions.jsonl` dosyasına yazılır; ana 100 cevap değiştirilmez.
 
-Referanslar: [Abstract-CoT makalesi](https://arxiv.org/abs/2604.22709), [Berty'nin resmÃ® olmayan uygulamasÄ±](https://github.com/bertybaums/abstract-cot). HazÄ±rlÄ±k ve doÄŸrulama kaydÄ±: [experiment-log.md](experiment-log.md).
+Referanslar: [Abstract-CoT makalesi](https://arxiv.org/abs/2604.22709), [Berty'nin resmî olmayan uygulaması](https://github.com/bertybaums/abstract-cot). Hazırlık ve doğrulama kaydı: [experiment-log.md](experiment-log.md).
 
 Token adları/prompt ve batching değiştiği için önceki manifest/checkpoint kullanılmamalıdır. İlk GPU koşusundan önce güncel kodla smoke çalıştırın.
+
+## Kaydedilmiş modelle inference ve abstract modunu açma/kapatma
+
+Eğitim, LoRA adapter'ını, **öğrenilmiş 66 token satırını** ve tokenizer'ı `latest.json` dosyasının gösterdiği checkpoint'e kaydeder. Eğitimden sonra orijinal Qwen3-4B + bu checkpoint birlikte kullanılabilir. Yalnız adapter dosyasını taşımak yeterli değildir; `token_rows.pt` ve genişletilmiş tokenizer da gereklidir.
+
+Komutlar etkin sanal ortam içindir. PowerShell'de `python` yerine doğrudan `.\.venv\Scripts\python.exe` kullanabilirsiniz; örneğin `.\.venv\Scripts\python.exe infer.py --test-limit 3 --mode both`.
+
+Eğitim tamamlandıktan sonra küçük inference testi:
+
+```bash
+python infer.py --test-limit 3 --mode both
+```
+
+Bu komut sabit test kümesinin ilk üç sorusunda eğitilmiş checkpoint'i abstract açık/kapalı karşılaştırır; **altı cevap** üretir. Eğitim veya orijinal model baseline'ı çalıştırmaz. Varsayılan örneklerde gold cevaplar da kaydedilir. Ana dört koşullu karşılaştırma için `python run.py full` kullanılmaya devam edilir.
+
+Kendi sorunuzu verin:
+
+```bash
+python infer.py --question "Find the integer roots of x^2 - 7x + 12 = 0." --mode abstract
+python infer.py --question "Find the integer roots of x^2 - 7x + 12 = 0." --mode direct
+```
+
+`--mode abstract`: Kod `<beginabstract>` ekler, yalnız 64 kod tokenı/kapanışa izin vererek en fazla 128 üretim adımı yapar; ardından normal cevap üretir. `--mode direct`: Abstract bölüm eklenmez; aynı eğitilmiş modelden doğrudan cevap istenir. `--mode both`: Aynı sorular iki koşulda sırayla çalıştırılır. Bu seçim Qwen'in yerleşik `<think>` anahtarı değildir; native thinking her iki koşulda da kapalıdır. Direct talimatına rağmen model açıklama yazarsa ham cevap korunur.
+
+Soru dosyası da verebilirsiniz. `questions.json` biçimi:
+
+```json
+[
+  {"id": "my-001", "problem": "Find the integer roots of x^2 - 7x + 12 = 0.", "gold": "3 and 4"},
+  {"id": "my-002", "problem": "Your next question here."}
+]
+```
+
+```bash
+python infer.py --questions questions.json --mode both --output experiments/my-inference-001
+```
+
+`gold` ve `solution` opsiyoneldir; varsa yalnız kayıt/inceleme için kullanılır, inference promptuna eklenmez. Gold'u olmayan sorular yanlış sayılmaz. `--test-limit` yalnız soru dosyası/özel soru verilmediğinde kullanılır. `--diagnostic-samples 0` vektör kaydını kapatır; varsayılan ilk üç soruda FP32 predictor vektörleri kaydedilir. `--config` farklı bir eğitim config'i seçer. Model yükleme/ısınma süreleri ayrı kaydedilir; soru süreleri bunları içermez.
+
+### Tek başına taşınabilir Hugging Face modeli
+
+```bash
+python export_model.py
+```
+
+Bu ayrı komut **tamamlanmış checkpoint'teki LoRA ağırlıklarını temel modele birleştirir; 66 yeni satırı gerçek embedding/output matrisine yerleştirir**. Standart Qwen3 mimarisi, config, tokenizer ve bütün model ağırlıkları `experiments/abstract-cot-qwen3-4b-pilot-001/exported-model/` içine yazılır. Temel model ağırlıkları dahil olduğu için disk maliyeti birkaç GB'dır. Yarım yazılmış çıktı `.exporting` klasöründe kalır; mevcut çıktı üzerine sessizce yazılmaz. Başka hedef için `--output PATH`, başka eğitim için `--config PATH` kullanın.
+
+```bash
+python infer.py --model-dir experiments/abstract-cot-qwen3-4b-pilot-001/exported-model --question "Find the integer roots of x^2 - 7x + 12 = 0." --mode both
+```
+
+Taşıma için **exported-model klasörünün tamamını**, inference için bu repoyu ve bağımlılıkları alın. Export klasöründe soru veri seti bulunmaz; `--model-dir` kullanırken `--question` veya `--questions` gerekir. Adapter veya HF cache'deki eski temel modele ihtiyaç duyulmaz. Model dosyalarının hash'leri yüklemeden önce doğrulanır.
+
+Birleştirme sonrasında dosya standart `AutoModelForCausalLM` ile yüklenebilir. Ancak sıradan `generate()` çağrısı bizim özel alfabe maskelemesini kendiliğinden uygulamaz; abstract mod için inference scriptinin evre/kısıt mantığı gerekir. BF16 LoRA birleştirmesi küçük yuvarlama farkları yaratabilir; adapter ve birleşik yolun bit düzeyinde aynı olacağını iddia etmiyoruz. CPU küçük-model testi, birleştirme öncesi/sonrası ve HF yeniden yükleme çıktılarının sayısal tutarlılığını sınar. Export, eğitim bitince otomatik başlamaz; disk kullanımını kontrol ederek bu komutu siz çalıştırırsınız.
+
+### Inference ne kaydediyor?
+
+Varsayılan hedef eğitim çıktısı altındaki `inference/<kimlik>/`; birleşik modelde `exported-model/inference/<kimlik>/`. Özel `--output` verilebilir. Aynı komut kayıtlı soru/koşulları atlayarak devam eder. Soru, checkpoint, mod, kod/ortam veya tanı ayarı değişirse ayrı kimlik gerekir; sabit hedefte uyumsuz kayıtlar karıştırılmaz.
+
+| Dosya | İçerik |
+|---|---|
+| `manifest.json` | Checkpoint/ağırlık hash'leri, model/config, soru listesi, prompt, mod, ortam ve decoding kimliği |
+| `answers.jsonl` | Tam ham cevaplar; abstract/normal token ID ve metinleri; varsa gold/referans; iki üretim evresinin süre, TTFT, token ve bitiş bilgileri; VRAM allocated/reserved/peak |
+| `answers.md` | Soruyu, gold'u, abstract diziyi ve cevabı kolay okunur biçimde gösterir |
+| `manual-review.csv` | Elle doğruluk kararı ve açıklama; tekrar export sırasında bu alanlar korunur |
+| `summary.json` | Beklenen/kaydedilmiş cevap sayısı, tamamlanma, cevap token tavanı ve süre özeti; accuracy elle değerlendirmeye kadar boş |
+| `events.jsonl`, `gpu.jsonl` | Aşama/hata/model yükleme süreleri ve zaman damgalı GPU ölçümleri |
+| `diagnostics/*.pt` | Seçili sorularda abstract/cevap tahmin konumlarının FP32 son katman vektörleri; token embedding'i değildir |
+| **`outputs.md`, `outputs.json`** | **Hangi dosyalar kaydedilmiş?** Dosya yolları, boyutlar ve SHA-256 hash'leri; kendilerini hash listesine katmazlar |
+
+Envanter normal tamamlanma ve yakalanabilir hata/kesinti sonrasında yenilenir; elektrik kesintisinde veya zorla öldürülen süreçte güncel olmayabilir. Ham JSONL cevaplar her tamamlanan cevapta kalıcı yazılır. Ara abstract hazırlığı, cevap için tekrar prefill ve tanı kopyalama maliyeti soru süresine dahildir. Token tavanına takılmak ve yanlış cevap vermek ayrı tutulur. Kaydı olmayan attention ağırlıkları, tüm katmanların KV'si veya enerji integrali gibi ölçümler tutulmuş gibi raporlanmaz.
+
+Export dosyalarının kökeni ve hash listesi `exported-model/abstract_cot_export.json` içindedir. Büyük model/checkpoint dosyaları Git'e eklenmez.
+
+## EEG skill'i
+
+Deney hazırlama yaklaşımı `skills/eren-experiment-generator/` altında **Eren-Experiment-Generator (EEG)** olarak tutulur. Kişisel skill kurulumu bu makinede `~/.codex/skills/eren-experiment-generator/` konumundadır. Kullanım: `$eren-experiment-generator`. Skill; bilimsel kontrolleri, smoke/full/inference ayrımını, ölçüm/kayıt sözleşmesini ve dürüst sonuç raporlamayı yönlendirir; kendiliğinden GPU işi başlatma veya push izni vermez.

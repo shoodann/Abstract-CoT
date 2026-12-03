@@ -176,7 +176,8 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
     tokens, hidden = [], []
     handle = None
     if capture:
-        norm = model.get_base_model().model.norm
+        base = model.get_base_model() if hasattr(model, 'get_base_model') else model
+        norm = base.model.norm
         def collect(module, inputs, output):
             hidden.append(output[0, -1].detach().float().cpu())
         handle = norm.register_forward_hook(collect)

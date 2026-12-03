@@ -1,8 +1,23 @@
+test_duplicate_question_ids_rejected (test_inference.InferenceTests.test_duplicate_question_ids_rejected) ... ok
+[inference] Checkpoint: C:\Users\PC_421~3\AppData\Local\Temp\tmpfmh0t4v7\checkpoints\final
+[inference] Output: C:\Users\PC_421~3\AppData\Local\Temp\tmpfmh0t4v7\out
+[inference] 1/1 one — direct
+[saved] 0.00s | tokens=2
+42
+[inference] 1/1 one — abstract
+[saved] 0.00s | tokens=4
+42
+[inventory] C:\Users\PC_421~3\AppData\Local\Temp\tmpfmh0t4v7\out\outputs.md
+[inference] Checkpoint: C:\Users\PC_421~3\AppData\Local\Temp\tmpfmh0t4v7\checkpoints\final
+[inference] Output: C:\Users\PC_421~3\AppData\Local\Temp\tmpfmh0t4v7\out
+[resume] All requested answers already exist.
+[inventory] C:\Users\PC_421~3\AppData\Local\Temp\tmpfmh0t4v7\out\outputs.md
+test_inference_resume_and_inventory_without_gpu (test_inference.InferenceTests.test_inference_resume_and_inventory_without_gpu) ... ok
 test_profile_selection_excludes_oom_and_low_headroom (test_integration.MaskTests.test_profile_selection_excludes_oom_and_low_headroom) ... ok
 test_vectorized_mask_matches_edge_contract (test_integration.MaskTests.test_vectorized_mask_matches_edge_contract) ... ok
 PASS first-answer query cannot directly read CoT: {'layer1_end_delta': 0.0}
-PASS abstract query reads CoT: {'layer1_abstract_delta': 0.016243282705545425}
-PASS CoT reaches answer boundary indirectly: {'final_end_delta': 0.16669438779354095}
+PASS abstract query reads CoT: {'layer1_abstract_delta': 0.024495335295796394}
+PASS CoT reaches answer boundary indirectly: {'final_end_delta': 0.38371992111206055}
 PASS future gold does not leak: {'future_delta': 0.0}
 test_real_mask_gradients_and_lora_roundtrip (test_integration.QwenIntegrationTests.test_real_mask_gradients_and_lora_roundtrip) ... C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\.venv-directml\Lib\site-packages\torch\utils\checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
   with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
@@ -20,6 +35,6 @@ test_torn_jsonl (test_protocol.ProtocolTests.test_torn_jsonl) ... ok
 test_valid_unterminated_jsonl (test_protocol.ProtocolTests.test_valid_unterminated_jsonl) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 2.201s
+Ran 16 tests in 2.396s
 
 OK

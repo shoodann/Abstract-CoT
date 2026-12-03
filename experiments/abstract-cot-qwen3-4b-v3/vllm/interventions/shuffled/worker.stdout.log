@@ -1,0 +1,53 @@
+INFO 12-04 00:39:58 [model.py:631] Resolved architecture: Qwen3ForCausalLM
+INFO 12-04 00:39:58 [model.py:1745] Using max model len 8192
+INFO 12-04 00:40:00 [scheduler.py:216] Chunked prefill is enabled with max_num_batched_tokens=4096.
+WARNING 12-04 00:40:00 [interface.py:409] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:00 [core.py:93] Initializing a V1 LLM engine (v0.11.2) with config: model='/mnt/c/Users/PC_7467/Desktop/LatCom/abstract-cot/Abstract-CoT/experiments/abstract-cot-qwen3-4b-v3/exported-model', speculative_config=None, tokenizer='/mnt/c/Users/PC_7467/Desktop/LatCom/abstract-cot/Abstract-CoT/experiments/abstract-cot-qwen3-4b-v3/exported-model', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=67, served_model_name=/mnt/c/Users/PC_7467/Desktop/LatCom/abstract-cot/Abstract-CoT/experiments/abstract-cot-qwen3-4b-v3/exported-model, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer'], 'compile_mm_encoder': False, 'use_inductor': None, 'compile_sizes': [], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {}, 'max_cudagraph_capture_size': 2, 'local_cache_dir': None}
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:03 [parallel_state.py:1208] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.20.78.3:55763 backend=nccl
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:06 [parallel_state.py:1394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:06 [gpu_model_runner.py:3259] Starting to load model /mnt/c/Users/PC_7467/Desktop/LatCom/abstract-cot/Abstract-CoT/experiments/abstract-cot-qwen3-4b-v3/exported-model...
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:18 [cuda.py:418] Valid backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION']
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:18 [cuda.py:427] Using FLASH_ATTN backend.
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:39 [default_loader.py:314] Loading weights took 20.17 seconds
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:39 [gpu_model_runner.py:3338] Model loading took 7.5552 GiB memory and 32.921565 seconds
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:51 [backends.py:631] Using cache directory: /home/pc_7467/.cache/vllm/torch_compile_cache/6a9a63785c/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:51 [backends.py:647] Dynamo bytecode transform time: 11.38 s
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:53 [backends.py:210] Directly load the compiled graph(s) for dynamic shape from the cache, took 2.221 s
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:54 [monitor.py:34] torch.compile takes 13.60 s in total
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:55 [gpu_worker.py:359] Available KV cache memory: 17.59 GiB
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:55 [kv_cache_utils.py:1229] GPU KV cache size: 128,112 tokens
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:55 [kv_cache_utils.py:1234] Maximum concurrency for 8,192 tokens per request: 15.64x
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:56 [gpu_model_runner.py:4244] Graph capturing finished in 1 secs, took 0.05 GiB
+[1;36m(EngineCore_DP0 pid=559)[0;0m INFO 12-04 00:40:56 [core.py:250] init engine (profile, create kv cache, warmup model) took 16.66 seconds
+WARNING 12-04 00:40:57 [async_llm.py:288] Processor has been moved under OpenAIServing and will be removed from AsyncLLM in v0.13.
+[saved vLLM] shuffled 1/25 | 0.10s | 5 tokens
+[saved vLLM] shuffled 2/25 | 0.08s | 3 tokens
+[saved vLLM] shuffled 3/25 | 0.07s | 2 tokens
+[saved vLLM] shuffled 4/25 | 0.07s | 2 tokens
+[saved vLLM] shuffled 5/25 | 0.13s | 10 tokens
+[saved vLLM] shuffled 6/25 | 0.13s | 8 tokens
+[saved vLLM] shuffled 7/25 | 0.11s | 4 tokens
+[saved vLLM] shuffled 8/25 | 0.09s | 4 tokens
+[saved vLLM] shuffled 9/25 | 0.07s | 2 tokens
+[saved vLLM] shuffled 10/25 | 0.08s | 3 tokens
+[saved vLLM] shuffled 11/25 | 0.08s | 3 tokens
+[saved vLLM] shuffled 12/25 | 0.13s | 10 tokens
+[saved vLLM] shuffled 13/25 | 0.10s | 6 tokens
+[saved vLLM] shuffled 14/25 | 0.09s | 5 tokens
+[saved vLLM] shuffled 15/25 | 0.08s | 3 tokens
+[saved vLLM] shuffled 16/25 | 0.08s | 3 tokens
+[saved vLLM] shuffled 17/25 | 0.14s | 12 tokens
+[saved vLLM] shuffled 18/25 | 0.07s | 2 tokens
+[saved vLLM] shuffled 19/25 | 0.09s | 3 tokens
+[saved vLLM] shuffled 20/25 | 0.11s | 8 tokens
+[saved vLLM] shuffled 21/25 | 0.09s | 5 tokens
+[saved vLLM] shuffled 22/25 | 0.09s | 4 tokens
+[saved vLLM] shuffled 23/25 | 0.08s | 3 tokens
+[saved vLLM] shuffled 24/25 | 0.07s | 2 tokens
+[saved vLLM] shuffled 25/25 | 0.11s | 8 tokens

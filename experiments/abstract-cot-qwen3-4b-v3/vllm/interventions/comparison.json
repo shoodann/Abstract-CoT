@@ -1,0 +1,50 @@
+[
+  {
+    "condition": "shuffled",
+    "n": 25,
+    "mean_seconds": 0.09373008812006446,
+    "mean_tokens": 4.8,
+    "mean_abstract_tokens": 112.96,
+    "mean_shared_preparation_seconds": 0.7818559808800637,
+    "cost_scope": "modified-answer execution; shared preparation separate",
+    "accuracy": null,
+    "auto_accuracy": 0.2,
+    "review": "shuffled/manual-review.csv"
+  },
+  {
+    "condition": "random",
+    "n": 25,
+    "mean_seconds": 0.09044818588037742,
+    "mean_tokens": 4.36,
+    "mean_abstract_tokens": 112.96,
+    "mean_shared_preparation_seconds": 0.7818559808800637,
+    "cost_scope": "modified-answer execution; shared preparation separate",
+    "accuracy": null,
+    "auto_accuracy": 0.28,
+    "review": "random/manual-review.csv"
+  },
+  {
+    "condition": "other_question",
+    "n": 25,
+    "mean_seconds": 0.09381696063952404,
+    "mean_tokens": 4.88,
+    "mean_abstract_tokens": 112.96,
+    "mean_shared_preparation_seconds": 0.7818559808800637,
+    "cost_scope": "modified-answer execution; shared preparation separate",
+    "accuracy": null,
+    "auto_accuracy": 0.28,
+    "review": "other_question/manual-review.csv"
+  },
+  {
+    "condition": "repeated",
+    "n": 25,
+    "mean_seconds": 0.09149855660027242,
+    "mean_tokens": 4.56,
+    "mean_abstract_tokens": 112.96,
+    "mean_shared_preparation_seconds": 0.7818559808800637,
+    "cost_scope": "modified-answer execution; shared preparation separate",
+    "accuracy": null,
+    "auto_accuracy": 0.12,
+    "review": "repeated/manual-review.csv"
+  }
+]

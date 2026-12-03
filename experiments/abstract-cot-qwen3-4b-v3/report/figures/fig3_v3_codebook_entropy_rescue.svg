@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" style="background:#ffffff;font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+<text x="480.0" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Sözlük Çöküşünün Çözümü: Warm-up Boyunca Entropi ve Tek-Kod Hakimiyeti</text>
+<text x="260.0" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">Sol: Sözlük Shannon Entropisi (Maks = 6.00 bit)</text>
+<line x1="70" y1="344.0" x2="450" y2="344.0" stroke="#E5E7EB"/>
+<text x="62" y="348.0" text-anchor="end" font-size="11" fill="#6B7280">0.0</text>
+<line x1="70" y1="276.5" x2="450" y2="276.5" stroke="#E5E7EB"/>
+<text x="62" y="280.5" text-anchor="end" font-size="11" fill="#6B7280">1.5</text>
+<line x1="70" y1="209.0" x2="450" y2="209.0" stroke="#E5E7EB"/>
+<text x="62" y="213.0" text-anchor="end" font-size="11" fill="#6B7280">3.0</text>
+<line x1="70" y1="141.5" x2="450" y2="141.5" stroke="#E5E7EB"/>
+<text x="62" y="145.5" text-anchor="end" font-size="11" fill="#6B7280">4.5</text>
+<line x1="70" y1="74.0" x2="450" y2="74.0" stroke="#E5E7EB"/>
+<text x="62" y="78.0" text-anchor="end" font-size="11" fill="#6B7280">6.0</text>
+<text x="70.0" y="362" text-anchor="middle" font-size="11" fill="#374151">P0</text>
+<text x="133.3" y="362" text-anchor="middle" font-size="11" fill="#374151">P1</text>
+<text x="196.7" y="362" text-anchor="middle" font-size="11" fill="#374151">P2</text>
+<text x="260.0" y="362" text-anchor="middle" font-size="11" fill="#374151">P3</text>
+<text x="323.3" y="362" text-anchor="middle" font-size="11" fill="#374151">P4</text>
+<text x="386.7" y="362" text-anchor="middle" font-size="11" fill="#374151">P5</text>
+<text x="450.0" y="362" text-anchor="middle" font-size="11" fill="#374151">Test</text>
+<polyline fill="none" stroke="#94A3B8" stroke-width="2.8" stroke-dasharray="5,4" points="70.0,74.1 133.3,86.7 196.7,102.0 260.0,122.9"/>
+<polyline fill="none" stroke="#DC2626" stroke-width="2.8" points="70.0,74.5 133.3,138.2 196.7,166.6 260.0,281.3 323.3,253.4 386.7,311.4 450.0,344.0"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.8" points="70.0,74.5 133.3,99.8 196.7,88.9 260.0,89.8 323.3,83.3 386.7,78.9 450.0,168.3"/>
+<circle cx="70.0" cy="74.5" r="4.5" fill="#059669"/>
+<text x="70.0" y="65.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">5.99</text>
+<circle cx="133.3" cy="99.8" r="4.5" fill="#059669"/>
+<text x="133.3" y="90.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">5.43</text>
+<circle cx="196.7" cy="88.9" r="4.5" fill="#059669"/>
+<text x="196.7" y="79.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">5.67</text>
+<circle cx="260.0" cy="89.8" r="4.5" fill="#059669"/>
+<text x="260.0" y="80.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">5.65</text>
+<circle cx="323.3" cy="83.3" r="4.5" fill="#059669"/>
+<text x="323.3" y="74.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">5.79</text>
+<circle cx="386.7" cy="78.9" r="4.5" fill="#059669"/>
+<text x="386.7" y="69.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">5.89</text>
+<circle cx="450.0" cy="168.3" r="4.5" fill="#059669"/>
+<text x="450.0" y="159.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">3.91</text>
+<circle cx="70.0" cy="74.5" r="4.2" fill="#DC2626"/>
+<text x="70.0" y="89.5" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">5.99</text>
+<circle cx="133.3" cy="138.2" r="4.2" fill="#DC2626"/>
+<text x="133.3" y="153.2" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">4.57</text>
+<circle cx="196.7" cy="166.6" r="4.2" fill="#DC2626"/>
+<text x="196.7" y="181.6" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">3.94</text>
+<circle cx="260.0" cy="281.3" r="4.2" fill="#DC2626"/>
+<text x="260.0" y="296.3" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">1.39</text>
+<circle cx="323.3" cy="253.4" r="4.2" fill="#DC2626"/>
+<text x="323.3" y="268.4" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">2.01</text>
+<circle cx="386.7" cy="311.4" r="4.2" fill="#DC2626"/>
+<text x="386.7" y="326.4" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">0.72</text>
+<circle cx="450.0" cy="344.0" r="4.2" fill="#DC2626"/>
+<text x="450.0" y="359.0" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">0.00</text>
+<text x="722.5" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">Sağ: En Sık Tek Token Payı (%) · Düşük = Sağlıklı</text>
+<line x1="525" y1="344.0" x2="920" y2="344.0" stroke="#E5E7EB"/>
+<text x="517" y="348.0" text-anchor="end" font-size="11" fill="#6B7280">0%</text>
+<line x1="525" y1="276.5" x2="920" y2="276.5" stroke="#E5E7EB"/>
+<text x="517" y="280.5" text-anchor="end" font-size="11" fill="#6B7280">25%</text>
+<line x1="525" y1="209.0" x2="920" y2="209.0" stroke="#E5E7EB"/>
+<text x="517" y="213.0" text-anchor="end" font-size="11" fill="#6B7280">50%</text>
+<line x1="525" y1="141.5" x2="920" y2="141.5" stroke="#E5E7EB"/>
+<text x="517" y="145.5" text-anchor="end" font-size="11" fill="#6B7280">75%</text>
+<line x1="525" y1="74.0" x2="920" y2="74.0" stroke="#E5E7EB"/>
+<text x="517" y="78.0" text-anchor="end" font-size="11" fill="#6B7280">100%</text>
+<rect x="532.2" y="338.4" width="20" height="5.6" rx="3" fill="#EF4444" opacity="0.88"/>
+<text x="542.2" y="333.4" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">2%</text>
+<rect x="554.2" y="338.4" width="20" height="5.6" rx="3" fill="#10B981" opacity="0.88"/>
+<text x="564.2" y="333.4" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">2%</text>
+<text x="553.2" y="362" text-anchor="middle" font-size="11" fill="#374151">P0</text>
+<rect x="588.6" y="304.0" width="20" height="40.0" rx="3" fill="#EF4444" opacity="0.88"/>
+<text x="598.6" y="299.0" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">15%</text>
+<rect x="610.6" y="325.9" width="20" height="18.1" rx="3" fill="#10B981" opacity="0.88"/>
+<text x="620.6" y="320.9" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">7%</text>
+<text x="609.6" y="362" text-anchor="middle" font-size="11" fill="#374151">P1</text>
+<rect x="645.1" y="285.5" width="20" height="58.5" rx="3" fill="#EF4444" opacity="0.88"/>
+<text x="655.1" y="280.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">22%</text>
+<rect x="667.1" y="333.5" width="20" height="10.5" rx="3" fill="#10B981" opacity="0.88"/>
+<text x="677.1" y="328.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">4%</text>
+<text x="666.1" y="362" text-anchor="middle" font-size="11" fill="#374151">P2</text>
+<rect x="701.5" y="126.1" width="20" height="217.9" rx="3" fill="#EF4444" opacity="0.88"/>
+<text x="711.5" y="121.1" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">81%</text>
+<rect x="723.5" y="330.0" width="20" height="14.0" rx="3" fill="#10B981" opacity="0.88"/>
+<text x="733.5" y="325.0" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">5%</text>
+<text x="722.5" y="362" text-anchor="middle" font-size="11" fill="#374151">P3</text>
+<rect x="757.9" y="166.9" width="20" height="177.1" rx="3" fill="#EF4444" opacity="0.88"/>
+<text x="767.9" y="161.9" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">66%</text>
+<rect x="779.9" y="330.2" width="20" height="13.8" rx="3" fill="#10B981" opacity="0.88"/>
+<text x="789.9" y="325.2" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">5%</text>
+<text x="778.9" y="362" text-anchor="middle" font-size="11" fill="#374151">P4</text>
+<rect x="814.4" y="105.9" width="20" height="238.1" rx="3" fill="#EF4444" opacity="0.88"/>
+<text x="824.4" y="100.9" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">88%</text>
+<rect x="836.4" y="335.0" width="20" height="9.0" rx="3" fill="#10B981" opacity="0.88"/>
+<text x="846.4" y="330.0" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">3%</text>
+<text x="835.4" y="362" text-anchor="middle" font-size="11" fill="#374151">P5</text>
+<rect x="870.8" y="74.0" width="20" height="270.0" rx="3" fill="#EF4444" opacity="0.88"/>
+<text x="880.8" y="69.0" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">100%</text>
+<rect x="892.8" y="268.5" width="20" height="75.5" rx="3" fill="#10B981" opacity="0.88"/>
+<text x="902.8" y="263.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#111827">28%</text>
+<text x="891.8" y="362" text-anchor="middle" font-size="11" fill="#374151">Test</text>
+<text x="480.0" y="424" text-anchor="middle" font-size="11.5" fill="#374151">Yeşil: v3 (Sözlük Dengeli + Repetition Penalty) · Kırmızı: v2 (Tek-Kod Çöküşü) · Gri Kesikli: Pilot-002 (P3 sonrası 0 token çöküşü)</text>
+</svg>

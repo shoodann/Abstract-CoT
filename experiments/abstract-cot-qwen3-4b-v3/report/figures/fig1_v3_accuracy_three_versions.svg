@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" style="background:#ffffff;font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+<text x="480.0" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Pilot-002 vs Experiment-v2 vs Experiment-v3: Test Doğruluğu (%95 Wilson GA)</text>
+<text x="480.0" y="52" text-anchor="middle" font-size="12.5" fill="#4B5563">25 MATH Level 4–5 Test Sorusu · Tam Matematiksel Eşdeğerlik (SymPy + GPT-OSS-120B %99 Mutabık)</text>
+<line x1="78" y1="370.0" x2="924" y2="370.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="68" y="374.0" text-anchor="end" font-size="11.5" fill="#6B7280">0%</text>
+<line x1="78" y1="310.8" x2="924" y2="310.8" stroke="#E5E7EB" stroke-width="1"/>
+<text x="68" y="314.8" text-anchor="end" font-size="11.5" fill="#6B7280">20%</text>
+<line x1="78" y1="251.6" x2="924" y2="251.6" stroke="#E5E7EB" stroke-width="1"/>
+<text x="68" y="255.6" text-anchor="end" font-size="11.5" fill="#6B7280">40%</text>
+<line x1="78" y1="192.4" x2="924" y2="192.4" stroke="#E5E7EB" stroke-width="1"/>
+<text x="68" y="196.4" text-anchor="end" font-size="11.5" fill="#6B7280">60%</text>
+<line x1="78" y1="133.2" x2="924" y2="133.2" stroke="#E5E7EB" stroke-width="1"/>
+<text x="68" y="137.2" text-anchor="end" font-size="11.5" fill="#6B7280">80%</text>
+<line x1="78" y1="74.0" x2="924" y2="74.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="68" y="78.0" text-anchor="end" font-size="11.5" fill="#6B7280">100%</text>
+<rect x="109.8" y="133.2" width="44" height="236.8" rx="4" fill="#64748B" opacity="0.92"/>
+<line x1="131.8" y1="100.2" x2="131.8" y2="189.8" stroke="#111827" stroke-width="1.4"/>
+<line x1="127.8" y1="100.2" x2="135.8" y2="100.2" stroke="#111827" stroke-width="1.4"/>
+<line x1="127.8" y1="189.8" x2="135.8" y2="189.8" stroke="#111827" stroke-width="1.4"/>
+<text x="131.8" y="93.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">80%</text>
+<text x="131.8" y="385" text-anchor="middle" font-size="9.5" fill="#4B5563">20/25</text>
+<rect x="161.8" y="133.2" width="44" height="236.8" rx="4" fill="#60A5FA" opacity="0.92"/>
+<line x1="183.8" y1="100.2" x2="183.8" y2="189.8" stroke="#111827" stroke-width="1.4"/>
+<line x1="179.8" y1="100.2" x2="187.8" y2="100.2" stroke="#111827" stroke-width="1.4"/>
+<line x1="179.8" y1="189.8" x2="187.8" y2="189.8" stroke="#111827" stroke-width="1.4"/>
+<text x="183.8" y="93.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">80%</text>
+<text x="183.8" y="385" text-anchor="middle" font-size="9.5" fill="#4B5563">20/25</text>
+<rect x="213.8" y="133.2" width="44" height="236.8" rx="4" fill="#2563EB" opacity="0.92"/>
+<line x1="235.8" y1="100.2" x2="235.8" y2="189.8" stroke="#111827" stroke-width="1.4"/>
+<line x1="231.8" y1="100.2" x2="239.8" y2="100.2" stroke="#111827" stroke-width="1.4"/>
+<line x1="231.8" y1="189.8" x2="239.8" y2="189.8" stroke="#111827" stroke-width="1.4"/>
+<text x="235.8" y="93.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">80%</text>
+<text x="235.8" y="385" text-anchor="middle" font-size="9.5" fill="#4B5563">20/25</text>
+<text x="183.8" y="416" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">Original Text CoT</text>
+<rect x="321.2" y="156.9" width="44" height="213.1" rx="4" fill="#64748B" opacity="0.92"/>
+<line x1="343.2" y1="116.3" x2="343.2" y2="214.8" stroke="#111827" stroke-width="1.4"/>
+<line x1="339.2" y1="116.3" x2="347.2" y2="116.3" stroke="#111827" stroke-width="1.4"/>
+<line x1="339.2" y1="214.8" x2="347.2" y2="214.8" stroke="#111827" stroke-width="1.4"/>
+<text x="343.2" y="109.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">72%</text>
+<text x="343.2" y="385" text-anchor="middle" font-size="9.5" fill="#4B5563">18/25</text>
+<rect x="373.2" y="156.9" width="44" height="213.1" rx="4" fill="#60A5FA" opacity="0.92"/>
+<line x1="395.2" y1="116.3" x2="395.2" y2="214.8" stroke="#111827" stroke-width="1.4"/>
+<line x1="391.2" y1="116.3" x2="399.2" y2="116.3" stroke="#111827" stroke-width="1.4"/>
+<line x1="391.2" y1="214.8" x2="399.2" y2="214.8" stroke="#111827" stroke-width="1.4"/>
+<text x="395.2" y="109.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">72%</text>
+<text x="395.2" y="385" text-anchor="middle" font-size="9.5" fill="#4B5563">18/25</text>
+<rect x="425.2" y="156.9" width="44" height="213.1" rx="4" fill="#2563EB" opacity="0.92"/>
+<line x1="447.2" y1="116.3" x2="447.2" y2="214.8" stroke="#111827" stroke-width="1.4"/>
+<line x1="443.2" y1="116.3" x2="451.2" y2="116.3" stroke="#111827" stroke-width="1.4"/>
+<line x1="443.2" y1="214.8" x2="451.2" y2="214.8" stroke="#111827" stroke-width="1.4"/>
+<text x="447.2" y="109.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">72%</text>
+<text x="447.2" y="385" text-anchor="middle" font-size="9.5" fill="#4B5563">18/25</text>
+<text x="395.2" y="416" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">Original Direct</text>
+<rect x="532.8" y="287.1" width="44" height="82.9" rx="4" fill="#64748B" opacity="0.92"/>
+<line x1="554.8" y1="229.2" x2="554.8" y2="327.7" stroke="#111827" stroke-width="1.4"/>
+<line x1="550.8" y1="229.2" x2="558.8" y2="229.2" stroke="#111827" stroke-width="1.4"/>
+<line x1="550.8" y1="327.7" x2="558.8" y2="327.7" stroke="#111827" stroke-width="1.4"/>
+<text x="554.8" y="222.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">28%</text>
+<text x="554.8" y="385" text-anchor="middle" font-size="9.5" fill="#4B5563">7/25</text>
+<text x="554.8" y="398" text-anchor="middle" font-size="9" font-weight="700" fill="#64748B">0 abs</text>
+<rect x="584.8" y="334.5" width="44" height="35.5" rx="4" fill="#EF4444" opacity="0.92"/>
+<line x1="606.8" y1="281.3" x2="606.8" y2="357.7" stroke="#111827" stroke-width="1.4"/>
+<line x1="602.8" y1="281.3" x2="610.8" y2="281.3" stroke="#111827" stroke-width="1.4"/>
+<line x1="602.8" y1="357.7" x2="610.8" y2="357.7" stroke="#111827" stroke-width="1.4"/>
+<text x="606.8" y="274.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">12%</text>
+<text x="606.8" y="385" text-anchor="middle" font-size="9.5" fill="#4B5563">3/25</text>
+<text x="606.8" y="398" text-anchor="middle" font-size="9" font-weight="700" fill="#EF4444">1 kod</text>
+<rect x="636.8" y="299.0" width="44" height="71.0" rx="4" fill="#059669" opacity="0.92"/>
+<line x1="658.8" y1="241.4" x2="658.8" y2="336.0" stroke="#111827" stroke-width="1.4"/>
+<line x1="654.8" y1="241.4" x2="662.8" y2="241.4" stroke="#111827" stroke-width="1.4"/>
+<line x1="654.8" y1="336.0" x2="662.8" y2="336.0" stroke="#111827" stroke-width="1.4"/>
+<text x="658.8" y="234.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">24%</text>
+<text x="658.8" y="385" text-anchor="middle" font-size="9.5" fill="#4B5563">6/25</text>
+<text x="658.8" y="398" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">53/64 kod</text>
+<text x="606.8" y="416" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">Trained Abstract</text>
+<rect x="744.2" y="334.5" width="44" height="35.5" rx="4" fill="#64748B" opacity="0.92"/>
+<line x1="766.2" y1="281.3" x2="766.2" y2="357.7" stroke="#111827" stroke-width="1.4"/>
+<line x1="762.2" y1="281.3" x2="770.2" y2="281.3" stroke="#111827" stroke-width="1.4"/>
+<line x1="762.2" y1="357.7" x2="770.2" y2="357.7" stroke="#111827" stroke-width="1.4"/>
+<text x="766.2" y="274.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">12%</text>
+<text x="766.2" y="385" text-anchor="middle" font-size="9.5" fill="#4B5563">3/25</text>
+<rect x="796.2" y="322.6" width="44" height="47.4" rx="4" fill="#60A5FA" opacity="0.92"/>
+<line x1="818.2" y1="267.4" x2="818.2" y2="351.0" stroke="#111827" stroke-width="1.4"/>
+<line x1="814.2" y1="267.4" x2="822.2" y2="267.4" stroke="#111827" stroke-width="1.4"/>
+<line x1="814.2" y1="351.0" x2="822.2" y2="351.0" stroke="#111827" stroke-width="1.4"/>
+<text x="818.2" y="260.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">16%</text>
+<text x="818.2" y="385" text-anchor="middle" font-size="9.5" fill="#4B5563">4/25</text>
+<rect x="848.2" y="334.5" width="44" height="35.5" rx="4" fill="#2563EB" opacity="0.92"/>
+<line x1="870.2" y1="281.3" x2="870.2" y2="357.7" stroke="#111827" stroke-width="1.4"/>
+<line x1="866.2" y1="281.3" x2="874.2" y2="281.3" stroke="#111827" stroke-width="1.4"/>
+<line x1="866.2" y1="357.7" x2="874.2" y2="357.7" stroke="#111827" stroke-width="1.4"/>
+<text x="870.2" y="274.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">12%</text>
+<text x="870.2" y="385" text-anchor="middle" font-size="9.5" fill="#4B5563">3/25</text>
+<text x="818.2" y="416" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">Trained Direct</text>
+<rect x="78" y="440" width="13" height="13" rx="3" fill="#64748B"/><text x="96" y="451" font-size="11.5" fill="#374151">Pilot-002 (0 abs token)</text>
+<rect x="263" y="440" width="13" height="13" rx="3" fill="#EF4444"/><text x="281" y="451" font-size="11.5" fill="#374151">v2 Trained Abstract (&lt;token_1&gt; tek kod çöküşü)</text>
+<rect x="583" y="440" width="13" height="13" rx="3" fill="#059669"/><text x="601" y="451" font-size="11.5" fill="#374151">v3 Trained Abstract (%12→%24, 53/64 kod, max_kl=0.28)</text>
+</svg>

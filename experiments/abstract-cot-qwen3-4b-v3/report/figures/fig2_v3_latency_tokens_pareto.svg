@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" style="background:#ffffff;font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+<text x="480.0" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Hız – Token – Doğruluk Ödünleşimi (Pilot-002 vs v2 vs v3)</text>
+<text x="480.0" y="52" text-anchor="middle" font-size="12.5" fill="#4B5563">X: Ortalama Soru Başı Süre (s) · Y: Doğruluk (%) · Balon Alanı: Toplam Token</text>
+<line x1="80.0" y1="70" x2="80.0" y2="365" stroke="#F3F4F6" stroke-width="1"/>
+<text x="80.0" y="385" text-anchor="middle" font-size="11.5" fill="#6B7280">0.0s</text>
+<line x1="203.5" y1="70" x2="203.5" y2="365" stroke="#F3F4F6" stroke-width="1"/>
+<text x="203.5" y="385" text-anchor="middle" font-size="11.5" fill="#6B7280">1.0s</text>
+<line x1="327.1" y1="70" x2="327.1" y2="365" stroke="#F3F4F6" stroke-width="1"/>
+<text x="327.1" y="385" text-anchor="middle" font-size="11.5" fill="#6B7280">2.0s</text>
+<line x1="450.6" y1="70" x2="450.6" y2="365" stroke="#F3F4F6" stroke-width="1"/>
+<text x="450.6" y="385" text-anchor="middle" font-size="11.5" fill="#6B7280">3.0s</text>
+<line x1="574.1" y1="70" x2="574.1" y2="365" stroke="#F3F4F6" stroke-width="1"/>
+<text x="574.1" y="385" text-anchor="middle" font-size="11.5" fill="#6B7280">4.0s</text>
+<line x1="697.6" y1="70" x2="697.6" y2="365" stroke="#F3F4F6" stroke-width="1"/>
+<text x="697.6" y="385" text-anchor="middle" font-size="11.5" fill="#6B7280">5.0s</text>
+<line x1="821.2" y1="70" x2="821.2" y2="365" stroke="#F3F4F6" stroke-width="1"/>
+<text x="821.2" y="385" text-anchor="middle" font-size="11.5" fill="#6B7280">6.0s</text>
+<line x1="80" y1="365.0" x2="920" y2="365.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="70" y="369.0" text-anchor="end" font-size="11.5" fill="#6B7280">0%</text>
+<line x1="80" y1="306.0" x2="920" y2="306.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="70" y="310.0" text-anchor="end" font-size="11.5" fill="#6B7280">20%</text>
+<line x1="80" y1="247.0" x2="920" y2="247.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="70" y="251.0" text-anchor="end" font-size="11.5" fill="#6B7280">40%</text>
+<line x1="80" y1="188.0" x2="920" y2="188.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="70" y="192.0" text-anchor="end" font-size="11.5" fill="#6B7280">60%</text>
+<line x1="80" y1="129.0" x2="920" y2="129.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="70" y="133.0" text-anchor="end" font-size="11.5" fill="#6B7280">80%</text>
+<line x1="80" y1="70.0" x2="920" y2="70.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="70" y="74.0" text-anchor="end" font-size="11.5" fill="#6B7280">100%</text>
+<text x="500.0" y="422" text-anchor="middle" font-size="12.5" font-weight="600" fill="#374151">Ortalama Soru Başı Süre (saniye, vLLM BF16 · API süreleri hariç)</text>
+<rect x="80" y="70" width="222.4" height="88.5" fill="#ECFDF5" stroke="#10B981" stroke-dasharray="5,4" rx="6"/>
+<text x="88" y="88" font-size="11" font-weight="700" fill="#065F46">Hedef Abstract-CoT Bölgesi (&lt;1.8s, &gt;%70 doğruluk)</text>
+<circle cx="811.9" cy="129.0" r="24.0" fill="#047857" opacity="0.82" stroke="#111827" stroke-width="1.2"/>
+<text x="651.9" y="111.0" font-size="11" font-weight="600" fill="#111827">v3 original_text: 80% · 859 tok · 5.92s</text>
+<circle cx="589.1" cy="152.6" r="20.0" fill="#0D9488" opacity="0.82" stroke="#111827" stroke-width="1.2"/>
+<text x="429.1" y="134.6" font-size="11" font-weight="600" fill="#111827">v3 original_direct: 72% · 596 tok · 4.12s</text>
+<circle cx="93.4" cy="282.4" r="6.0" fill="#64748B" opacity="0.82" stroke="#111827" stroke-width="1.2"/>
+<text x="107.4" y="268.4" font-size="11" font-weight="600" fill="#111827">p2 trained_abstract (0 abs): 28% · 6 tok · 0.11s</text>
+<circle cx="188.7" cy="294.2" r="8.9" fill="#059669" opacity="0.82" stroke="#111827" stroke-width="1.2"/>
+<text x="204.7" y="288.2" font-size="11" font-weight="600" fill="#111827">v3 trained_abstract (113 abs): 24% · 118 tok · 0.88s</text>
+<circle cx="199.7" cy="329.6" r="9.4" fill="#DC2626" opacity="0.82" stroke="#111827" stroke-width="1.2"/>
+<text x="215.7" y="341.6" font-size="11" font-weight="600" fill="#111827">v2 trained_abstract (127 abs, 1 kod): 12% · 132 tok · 0.97s</text>
+<circle cx="91.7" cy="329.6" r="6.0" fill="#2563EB" opacity="0.82" stroke="#111827" stroke-width="1.2"/>
+<text x="105.7" y="345.6" font-size="11" font-weight="600" fill="#111827">v3 trained_direct (5.5 tok): 12% · 5 tok · 0.09s</text>
+<circle cx="128.3" cy="317.8" r="6.0" fill="#93C5FD" opacity="0.82" stroke="#111827" stroke-width="1.2"/>
+<text x="142.3" y="309.8" font-size="11" font-weight="600" fill="#111827">v2 trained_direct (48.8 tok): 16% · 49 tok · 0.39s</text>
+<line x1="199.7" y1="329.6" x2="188.7" y2="302.2" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+</svg>

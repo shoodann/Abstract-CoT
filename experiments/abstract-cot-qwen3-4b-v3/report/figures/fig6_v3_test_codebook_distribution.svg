@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" style="background:#ffffff;font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+<text x="480.0" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">v3 Test Sırasında Abstract Kod Kitabı Kullanımı (25 Soru · 2,824 Token · 53/64 Aktif Kod)</text>
+<text x="480.0" y="50" text-anchor="middle" font-size="12.5" fill="#4B5563">İlk %49.2 payı &lt;token_50&gt; (%28.0) ve &lt;token_23&gt; (%21.2) alıyor: Greedy üretim geç adımlarda 2-kod limit döngüsüne giriyor</text>
+<line x1="70" y1="340.0" x2="920" y2="340.0" stroke="#E5E7EB"/>
+<text x="62" y="344.0" text-anchor="end" font-size="11" fill="#6B7280">0</text>
+<line x1="70" y1="277.4" x2="920" y2="277.4" stroke="#E5E7EB"/>
+<text x="62" y="281.4" text-anchor="end" font-size="11" fill="#6B7280">200</text>
+<line x1="70" y1="214.8" x2="920" y2="214.8" stroke="#E5E7EB"/>
+<text x="62" y="218.8" text-anchor="end" font-size="11" fill="#6B7280">400</text>
+<line x1="70" y1="152.2" x2="920" y2="152.2" stroke="#E5E7EB"/>
+<text x="62" y="156.2" text-anchor="end" font-size="11" fill="#6B7280">600</text>
+<line x1="70" y1="89.6" x2="920" y2="89.6" stroke="#E5E7EB"/>
+<text x="62" y="93.6" text-anchor="end" font-size="11" fill="#6B7280">800</text>
+<rect x="71.0" y="333.4" width="11.3" height="6.6" rx="1.5" fill="#10B981"/>
+<text x="76.6" y="356" text-anchor="middle" font-size="9.5" fill="#374151">t1</text>
+<rect x="84.3" y="339.7" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<rect x="97.6" y="316.2" width="11.3" height="23.8" rx="1.5" fill="#10B981"/>
+<rect x="110.8" y="333.1" width="11.3" height="6.9" rx="1.5" fill="#10B981"/>
+<rect x="124.1" y="333.4" width="11.3" height="6.6" rx="1.5" fill="#10B981"/>
+<rect x="137.4" y="336.2" width="11.3" height="3.8" rx="1.5" fill="#10B981"/>
+<rect x="150.7" y="337.2" width="11.3" height="2.8" rx="1.5" fill="#10B981"/>
+<rect x="164.0" y="335.9" width="11.3" height="4.1" rx="1.5" fill="#10B981"/>
+<rect x="177.2" y="320.0" width="11.3" height="20.0" rx="1.5" fill="#10B981"/>
+<rect x="190.5" y="338.1" width="11.3" height="1.9" rx="1.5" fill="#10B981"/>
+<rect x="203.8" y="333.4" width="11.3" height="6.6" rx="1.5" fill="#10B981"/>
+<rect x="217.1" y="339.7" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<rect x="230.4" y="333.1" width="11.3" height="6.9" rx="1.5" fill="#10B981"/>
+<rect x="243.7" y="337.8" width="11.3" height="2.2" rx="1.5" fill="#10B981"/>
+<rect x="256.9" y="336.9" width="11.3" height="3.1" rx="1.5" fill="#10B981"/>
+<rect x="270.2" y="322.8" width="11.3" height="17.2" rx="1.5" fill="#10B981"/>
+<text x="275.9" y="356" text-anchor="middle" font-size="9.5" fill="#374151">t16</text>
+<rect x="283.5" y="327.2" width="11.3" height="12.8" rx="1.5" fill="#10B981"/>
+<rect x="296.8" y="308.1" width="11.3" height="31.9" rx="1.5" fill="#10B981"/>
+<rect x="310.1" y="332.8" width="11.3" height="7.2" rx="1.5" fill="#10B981"/>
+<rect x="323.3" y="340.0" width="11.3" height="1.5" rx="1.5" fill="#E5E7EB"/>
+<rect x="336.6" y="336.2" width="11.3" height="3.8" rx="1.5" fill="#10B981"/>
+<rect x="349.9" y="340.0" width="11.3" height="1.5" rx="1.5" fill="#E5E7EB"/>
+<rect x="363.2" y="152.2" width="11.3" height="187.8" rx="1.5" fill="#F59E0B"/>
+<text x="368.8" y="356" text-anchor="middle" font-size="9.5" fill="#374151">t23</text>
+<text x="368.8" y="146.2" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">t23 (600)</text>
+<rect x="376.5" y="340.0" width="11.3" height="1.5" rx="1.5" fill="#E5E7EB"/>
+<rect x="389.8" y="339.1" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<rect x="403.0" y="339.4" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<rect x="416.3" y="339.1" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<rect x="429.6" y="340.0" width="11.3" height="1.5" rx="1.5" fill="#E5E7EB"/>
+<rect x="442.9" y="339.7" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<rect x="456.2" y="324.4" width="11.3" height="15.6" rx="1.5" fill="#10B981"/>
+<rect x="469.4" y="339.7" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<rect x="482.7" y="338.7" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<text x="488.4" y="356" text-anchor="middle" font-size="9.5" fill="#374151">t32</text>
+<rect x="496.0" y="340.0" width="11.3" height="1.5" rx="1.5" fill="#E5E7EB"/>
+<rect x="509.3" y="340.0" width="11.3" height="1.5" rx="1.5" fill="#E5E7EB"/>
+<rect x="522.6" y="327.2" width="11.3" height="12.8" rx="1.5" fill="#10B981"/>
+<rect x="535.8" y="312.1" width="11.3" height="27.9" rx="1.5" fill="#10B981"/>
+<rect x="549.1" y="339.4" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<rect x="562.4" y="289.3" width="11.3" height="50.7" rx="1.5" fill="#10B981"/>
+<text x="568.0" y="356" text-anchor="middle" font-size="9.5" fill="#374151">t38</text>
+<text x="568.0" y="283.3" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">t38 (162)</text>
+<rect x="575.7" y="319.7" width="11.3" height="20.3" rx="1.5" fill="#10B981"/>
+<rect x="589.0" y="339.4" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<rect x="602.2" y="328.7" width="11.3" height="11.3" rx="1.5" fill="#10B981"/>
+<rect x="615.5" y="339.1" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<rect x="628.8" y="340.0" width="11.3" height="1.5" rx="1.5" fill="#E5E7EB"/>
+<rect x="642.1" y="301.2" width="11.3" height="38.8" rx="1.5" fill="#10B981"/>
+<text x="647.7" y="356" text-anchor="middle" font-size="9.5" fill="#374151">t44</text>
+<rect x="655.4" y="335.3" width="11.3" height="4.7" rx="1.5" fill="#10B981"/>
+<rect x="668.7" y="339.4" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<rect x="681.9" y="323.1" width="11.3" height="16.9" rx="1.5" fill="#10B981"/>
+<rect x="695.2" y="339.7" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<rect x="708.5" y="324.0" width="11.3" height="16.0" rx="1.5" fill="#10B981"/>
+<rect x="721.8" y="92.8" width="11.3" height="247.2" rx="1.5" fill="#F59E0B"/>
+<text x="727.4" y="356" text-anchor="middle" font-size="9.5" fill="#374151">t50</text>
+<text x="727.4" y="86.8" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">t50 (790)</text>
+<rect x="735.1" y="338.1" width="11.3" height="1.9" rx="1.5" fill="#10B981"/>
+<rect x="748.3" y="337.5" width="11.3" height="2.5" rx="1.5" fill="#10B981"/>
+<rect x="761.6" y="340.0" width="11.3" height="1.5" rx="1.5" fill="#E5E7EB"/>
+<rect x="774.9" y="340.0" width="11.3" height="1.5" rx="1.5" fill="#E5E7EB"/>
+<rect x="788.2" y="313.4" width="11.3" height="26.6" rx="1.5" fill="#10B981"/>
+<rect x="801.5" y="340.0" width="11.3" height="1.5" rx="1.5" fill="#E5E7EB"/>
+<rect x="814.8" y="340.0" width="11.3" height="1.5" rx="1.5" fill="#E5E7EB"/>
+<rect x="828.0" y="338.1" width="11.3" height="1.9" rx="1.5" fill="#10B981"/>
+<rect x="841.3" y="337.5" width="11.3" height="2.5" rx="1.5" fill="#10B981"/>
+<rect x="854.6" y="331.6" width="11.3" height="8.4" rx="1.5" fill="#10B981"/>
+<rect x="867.9" y="338.4" width="11.3" height="1.6" rx="1.5" fill="#10B981"/>
+<rect x="881.2" y="336.2" width="11.3" height="3.8" rx="1.5" fill="#10B981"/>
+<rect x="894.4" y="332.5" width="11.3" height="7.5" rx="1.5" fill="#10B981"/>
+<rect x="907.7" y="339.1" width="11.3" height="1.5" rx="1.5" fill="#10B981"/>
+<text x="913.4" y="356" text-anchor="middle" font-size="9.5" fill="#374151">t64</text>
+<text x="480.0" y="404" text-anchor="middle" font-size="11.5" fill="#374151">Sarı: t50–t23 Geç Limit-Döngü Çifti (%49.2) · Yeşil: Diğer 51 Aktif Kod (%50.8) · Gri: Testte Kullanılmayan 11 Kod (Warm-up sonunda pairwise cos = 0.004)</text>
+</svg>

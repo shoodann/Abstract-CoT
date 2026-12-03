@@ -1,0 +1,6 @@
+﻿id,mode,problem,gold,answer,abstract_text,seconds,question_to_first_answer_seconds,generated_tokens,auto_verified,auto_extracted,auto_verify_reason,correct_manual,review_note
+test:2960,trained_direct,Find the product of the positive roots of $\sqrt{1995} \cdot x^{\log_{1995}x}=x^2.$,3980025,1995,,0.10304475800148793,0.0757015430026513,5,False,1995,mismatch,,
+test:4223,trained_direct,"The ratio of the measures of the angles of a triangle is 3:2:1. Given that the shortest side of the triangle is 12 meters long, what is the number of meters in the longest side of the triangle?",24,18,,0.07780924300095649,0.06412923500101897,3,False,18,mismatch,,
+test:81,trained_direct,Solve for $x$: $$(\sqrt{12x}+12)(\sqrt{3x}-6)=4(x+3)+x-34$$,50,"$$
+12
+$$",,0.10766786100066383,0.06503813699964667,7,False,12,mismatch,,

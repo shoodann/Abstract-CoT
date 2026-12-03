@@ -62,3 +62,9 @@ Artefakt yolu:
 - other_question artık sabit test sırasına göre sonraki boş olmayan başka soruyu kullanır; sözlük/cevap tamamlanma sırasından bağımsızdır.
 - Tüm kaynaklar doluyken eşleme öz-donörsüz ve bire birdir; boş kaynaklarda tekrara izin verilir ve donor_id tutulur.
 - CPU 28 test PASS: döngüsel eşleme ve boş/yeniden sıralanmış kaynak kontrolü. GPU deneyi çalıştırılmadı.
+
+## 2026-12-03 — İlk eğitim checkpoint hatası
+
+- Hedef GPU koşusunda ilk 25 update sonrası checkpoint() eksik save_adapter import’u nedeniyle durdu. Önceki smoke yalnız adapter helper’ını sınadığı için wrapper hatasını yakalamamıştı.
+- Import düzeltildi. Smoke artık izole smoke klasöründe aynı optimizer/RNG/latest checkpoint yolunu çalıştırır. Küçük Qwen3 CPU testi gerçek wrapper ve weights_only optimizer/RNG yüklemesini doğrular.
+- CPU 28 test PASS. İlk başarısız kayıttan önceki 200 örneğin güncellemeleri diske ulaşmadı; kaynak veri/trace/loglar korunur. Kod değişikliği nedeniyle smoke yeniden alınmalı.

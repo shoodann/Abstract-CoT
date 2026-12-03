@@ -94,8 +94,13 @@ class QwenIntegrationTests(unittest.TestCase):
                 two, _ = loss_parts(model, shorter, True)
                 combined, _ = loss_many(model, [batch, shorter], True)
             self.assertTrue(torch.allclose(combined, (one+two)/2, atol=1e-5, rtol=1e-5))
-            checkpoint = Path(temporary)/'adapter'
-            save_adapter(model, rows, tokenizer, checkpoint)
+            from abstract_cot_pilot.runner import checkpoint as save_training_checkpoint
+            checkpoint = save_training_checkpoint(model, rows, tokenizer, optimizer,
+                          {'updates': 1, 'phase': 0, 'cursor': 1, 'complete': False}, Path(temporary)/'run')
+            saved_training = torch.load(checkpoint/'training.pt', weights_only=True)
+            self.assertEqual(saved_training['python_rng'], __import__('random').getstate())
+            self.assertTrue(torch.equal(saved_training['torch_rng'], torch.get_rng_state()))
+            self.assertTrue((Path(temporary)/'run/latest.json').exists())
             restored, restored_rows = load_model(cfg, tokenizer, device='cpu', adapter=checkpoint)
             restored.eval()
             with torch.no_grad():

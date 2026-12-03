@@ -230,7 +230,8 @@ def smoke(config, root):
     from .validation import check_actual_mask
     report += check_actual_mask(model)
     path = root/'smoke-checkpoint'
-    save_adapter(model, embedding, tokenizer, path)
+    path = checkpoint(model, embedding, tokenizer, optimizer,
+                      {'updates': 2, 'phase': 0, 'cursor': 0, 'complete': False}, path)
     reference = embedding.rows.detach().cpu().clone()
     del optimizer, model, embedding, loss
     torch.cuda.empty_cache()
@@ -259,6 +260,7 @@ def assert_smoke(config, root):
 
 def checkpoint(model, embedding, tokenizer, optimizer, state, root):
     import torch
+    from .modeling import save_adapter
     path = root/'checkpoints'/f"update-{state['updates']:07d}-phase-{state['phase']:02d}"
     if path.exists():
         path = path.with_name(path.name+f'-{time.time_ns()}')

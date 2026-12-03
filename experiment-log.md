@@ -68,3 +68,9 @@ Artefakt yolu:
 - Hedef GPU koşusunda ilk 25 update sonrası checkpoint() eksik save_adapter import’u nedeniyle durdu. Önceki smoke yalnız adapter helper’ını sınadığı için wrapper hatasını yakalamamıştı.
 - Import düzeltildi. Smoke artık izole smoke klasöründe aynı optimizer/RNG/latest checkpoint yolunu çalıştırır. Küçük Qwen3 CPU testi gerçek wrapper ve weights_only optimizer/RNG yüklemesini doğrular.
 - CPU 28 test PASS. İlk başarısız kayıttan önceki 200 örneğin güncellemeleri diske ulaşmadı; kaynak veri/trace/loglar korunur. Kod değişikliği nedeniyle smoke yeniden alınmalı.
+
+## 2026-12-03 — Eğitim döngüsü uçtan uca denetlendi
+
+- Rastgele küçük Qwen3 üzerinde gerçek LoRA/token ağırlıkları, forward/backward, dört warm-up aşaması, gerçek trace üretimi, validation ve optimizer/RNG checkpoint yükleme CPU’da çalıştırıldı. Ortam kapısı/veri hazırlığı ve modelin CPU seçimi test fixture ile sağlandı; CUDA veya gerçek benchmark eğitimi yapılmadı.
+- İlk checkpoint sonrası bilinçli kesinti oluşturuldu. Resume cursor’dan devam etti; dört aşama ve dört validation tamamlandı. Tamamlanmış eğitim tekrar çağrıldığında model yeniden yüklenmedi.
+- 29 CPU test PASS. Yeni runtime değişikliği yok; mevcut eğitim/checkpoint kod hash’i korunuyor.

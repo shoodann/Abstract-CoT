@@ -1,0 +1,195 @@
+{
+  "time": "2026-12-03T15:02:35.555016+00:00",
+  "checks": [
+    {
+      "name": "66 unique single tokens",
+      "passed": true,
+      "detail": [
+        151669,
+        151670,
+        151671,
+        151672,
+        151673,
+        151674,
+        151675,
+        151676,
+        151677,
+        151678,
+        151679,
+        151680,
+        151681,
+        151682,
+        151683,
+        151684,
+        151685,
+        151686,
+        151687,
+        151688,
+        151689,
+        151690,
+        151691,
+        151692,
+        151693,
+        151694,
+        151695,
+        151696,
+        151697,
+        151698,
+        151699,
+        151700,
+        151701,
+        151702,
+        151703,
+        151704,
+        151705,
+        151706,
+        151707,
+        151708,
+        151709,
+        151710,
+        151711,
+        151712,
+        151713,
+        151714,
+        151715,
+        151716,
+        151717,
+        151718,
+        151719,
+        151720,
+        151721,
+        151722,
+        151723,
+        151724,
+        151725,
+        151726,
+        151727,
+        151728,
+        151729,
+        151730,
+        151731,
+        151732,
+        151733,
+        151734
+      ]
+    },
+    {
+      "name": "bottleneck gradients",
+      "passed": true,
+      "detail": {
+        "loss": 15.36599063873291,
+        "answer_loss": 4.995743751525879,
+        "abstract_loss": 21.588138580322266,
+        "answer_targets": 3,
+        "abstract_targets": 5,
+        "sequence_tokens": 1115,
+        "microbatch_size": 1
+      }
+    },
+    {
+      "name": "distill gradients",
+      "passed": true,
+      "detail": {
+        "loss": 16.483671188354492,
+        "answer_loss": 8.364185333251953,
+        "abstract_loss": 21.355363845825195,
+        "answer_targets": 3,
+        "abstract_targets": 5,
+        "sequence_tokens": 136,
+        "microbatch_size": 1
+      }
+    },
+    {
+      "name": "new rows update",
+      "passed": true,
+      "detail": "Trainable token rows changed."
+    },
+    {
+      "name": "base rows frozen",
+      "passed": true,
+      "detail": "Base tied matrix remained frozen."
+    },
+    {
+      "name": "constrained decoding",
+      "passed": true,
+      "detail": {
+        "seconds": 0.2843295530001342,
+        "ttft_seconds": 0.05795461099978638,
+        "prefill_and_first_token_seconds": 0.05795461099978638,
+        "generated_tokens": 8,
+        "finish_reason": "length",
+        "tokens_per_second": 28.136364706331545,
+        "code_tokens": 8,
+        "unique_codes": 2,
+        "empty_abstract": false,
+        "forced_closure": true,
+        "code_prefill_tokens": 128
+      }
+    },
+    {
+      "name": "answer after abstract prefix",
+      "passed": true,
+      "detail": {
+        "text": "\n\nWe are given",
+        "metrics": {
+          "seconds": 0.12655082399987805,
+          "ttft_seconds": 0.03949900699990394,
+          "prefill_and_first_token_seconds": 0.03949900699990394,
+          "generated_tokens": 4,
+          "finish_reason": "length",
+          "tokens_per_second": 31.607854248375773
+        }
+      }
+    },
+    {
+      "name": "first-answer query cannot directly read CoT",
+      "passed": true,
+      "detail": {
+        "layer1_end_delta": 0.0
+      }
+    },
+    {
+      "name": "abstract query reads CoT",
+      "passed": true,
+      "detail": {
+        "layer1_abstract_delta": 0.3046875
+      }
+    },
+    {
+      "name": "CoT reaches answer boundary indirectly",
+      "passed": true,
+      "detail": {
+        "final_end_delta": 12.0625
+      }
+    },
+    {
+      "name": "future gold does not leak",
+      "passed": true,
+      "detail": {
+        "future_delta": 0.0
+      }
+    },
+    {
+      "name": "checkpoint round-trip",
+      "passed": true,
+      "detail": "Adapter + 66 token rows + tokenizer reloaded."
+    }
+  ],
+  "passed": true,
+  "source_hash": "3909e30340a09755edd2ed2655f7fb054f689a2cad6119d02881d650b2c38de9",
+  "config_hash": "dea2132750397062daf7a13ca9406617857dd0b23f8c1942119fda50eca7a96b",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "datasets": "4.1.1",
+      "safetensors": "0.6.2"
+    }
+  },
+  "peak_allocated_bytes": 12592193024,
+  "warning": "Smoke used two disposable optimizer steps and an eight-code generation limit; not scientific results."
+}

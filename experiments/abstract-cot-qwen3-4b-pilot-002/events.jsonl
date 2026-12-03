@@ -1,0 +1,16 @@
+{"time": "2026-12-03T14:34:44.747340+00:00", "event": "start", "stage": "check", "session": "20261203T143444-784"}
+{"time": "2026-12-03T14:34:52.007565+00:00", "stage": "check", "event": "end", "status": "complete", "session": "20261203T143444-784", "seconds": 7.250042845000053}
+{"time": "2026-12-03T14:34:55.617116+00:00", "event": "start", "stage": "smoke", "session": "20261203T143455-825"}
+{"time": "2026-12-03T14:35:26.162151+00:00", "stage": "smoke", "event": "failed", "error": "ValueError(\"Fast download using 'hf_transfer' is enabled (HF_HUB_ENABLE_HF_TRANSFER=1) but 'hf_transfer' package is not available in your environment. Try `pip install hf_transfer`.\")"}
+{"time": "2026-12-03T14:35:26.179220+00:00", "stage": "smoke", "event": "end", "status": "failed", "session": "20261203T143455-825", "seconds": 30.550811750999856}
+{"time": "2026-12-03T14:36:02.261644+00:00", "event": "start", "stage": "smoke", "session": "20261203T143602-905"}
+{"time": "2026-12-03T14:37:14.574121+00:00", "stage": "smoke", "event": "end", "status": "complete", "session": "20261203T143602-905", "seconds": 72.29962608899996}
+{"time": "2026-12-03T14:39:19.906483+00:00", "event": "start", "stage": "train", "session": "20261203T143919-1093"}
+{"time": "2026-12-03T14:40:42.401673+00:00", "stage": "train", "event": "failed", "error": "NameError(\"name 'save_adapter' is not defined\")"}
+{"time": "2026-12-03T14:40:42.407390+00:00", "stage": "train", "event": "end", "status": "failed", "session": "20261203T143919-1093", "seconds": 82.4930143190004}
+{"time": "2026-12-03T15:01:17.135891+00:00", "event": "start", "stage": "check", "session": "20261203T150117-1373"}
+{"time": "2026-12-03T15:01:24.127956+00:00", "stage": "check", "event": "end", "status": "complete", "session": "20261203T150117-1373", "seconds": 6.97444087599979}
+{"time": "2026-12-03T15:01:31.455091+00:00", "event": "start", "stage": "smoke", "session": "20261203T150131-1412"}
+{"time": "2026-12-03T15:02:35.594372+00:00", "stage": "smoke", "event": "end", "status": "complete", "session": "20261203T150131-1412", "seconds": 64.129117855}
+{"time": "2026-12-03T15:02:51.181395+00:00", "event": "start", "stage": "train", "session": "20261203T150251-1543"}
+{"time": "2026-12-03T15:09:32.043143+00:00", "stage": "train", "event": "end", "status": "complete", "session": "20261203T150251-1543", "seconds": 400.84872781299964}

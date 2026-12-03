@@ -1,0 +1,12 @@
+{
+  "path": "checkpoints/update-0000128-phase-04",
+  "state": {
+    "phase": 4,
+    "cursor": 0,
+    "updates": 128,
+    "complete": true,
+    "config_hash": "dea2132750397062daf7a13ca9406617857dd0b23f8c1942119fda50eca7a96b",
+    "source_hash": "3909e30340a09755edd2ed2655f7fb054f689a2cad6119d02881d650b2c38de9",
+    "microbatch_size": 1
+  }
+}

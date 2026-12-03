@@ -1,0 +1,5149 @@
+[
+  {
+    "id": "train:5019",
+    "codes": [],
+    "info": {
+      "seconds": 0.034623901000031765,
+      "ttft_seconds": 0.031129401000271173,
+      "prefill_and_first_token_seconds": 0.031129401000271173,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 28.881783135848345,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 97
+    }
+  },
+  {
+    "id": "train:7089",
+    "codes": [],
+    "info": {
+      "seconds": 0.05007500200008508,
+      "ttft_seconds": 0.04655800200043814,
+      "prefill_and_first_token_seconds": 0.04655800200043814,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 19.97004413496181,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 466
+    }
+  },
+  {
+    "id": "train:846",
+    "codes": [
+      151712,
+      151709
+    ],
+    "info": {
+      "seconds": 0.08655720400020073,
+      "ttft_seconds": 0.030298400999981823,
+      "prefill_and_first_token_seconds": 0.030298400999981823,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.659160201073995,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 69
+    }
+  },
+  {
+    "id": "train:2323",
+    "codes": [],
+    "info": {
+      "seconds": 0.03358680200017261,
+      "ttft_seconds": 0.030194901999948343,
+      "prefill_and_first_token_seconds": 0.030194901999948343,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.773599760848345,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 69
+    }
+  },
+  {
+    "id": "train:5245",
+    "codes": [],
+    "info": {
+      "seconds": 0.03348100199991677,
+      "ttft_seconds": 0.030145902000185743,
+      "prefill_and_first_token_seconds": 0.030145902000185743,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.867684366270932,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 102
+    }
+  },
+  {
+    "id": "train:2094",
+    "codes": [
+      151684,
+      151715,
+      151702,
+      151712
+    ],
+    "info": {
+      "seconds": 0.13967040699981226,
+      "ttft_seconds": 0.02970230199980506,
+      "prefill_and_first_token_seconds": 0.02970230199980506,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.79856397215711,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 110
+    }
+  },
+  {
+    "id": "train:3485",
+    "codes": [
+      151671,
+      151702,
+      151679,
+      151682,
+      151718,
+      151702,
+      151691
+    ],
+    "info": {
+      "seconds": 0.2212678109999615,
+      "ttft_seconds": 0.02952080199975171,
+      "prefill_and_first_token_seconds": 0.02952080199975171,
+      "generated_tokens": 8,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.155281528958554,
+      "code_tokens": 7,
+      "unique_codes": 6,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 62
+    }
+  },
+  {
+    "id": "train:3010",
+    "codes": [],
+    "info": {
+      "seconds": 0.03528290099984588,
+      "ttft_seconds": 0.03190030099995056,
+      "prefill_and_first_token_seconds": 0.03190030099995056,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 28.342340671034055,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 173
+    }
+  },
+  {
+    "id": "train:2238",
+    "codes": [
+      151709,
+      151700
+    ],
+    "info": {
+      "seconds": 0.08667990399999326,
+      "ttft_seconds": 0.03013000100008867,
+      "prefill_and_first_token_seconds": 0.03013000100008867,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.610098322215876,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 70
+    }
+  },
+  {
+    "id": "train:3383",
+    "codes": [],
+    "info": {
+      "seconds": 0.033407101999728184,
+      "ttft_seconds": 0.030009701999915706,
+      "prefill_and_first_token_seconds": 0.030009701999915706,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.933754804835704,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 68
+    }
+  },
+  {
+    "id": "train:1268",
+    "codes": [
+      151678,
+      151689,
+      151714,
+      151684,
+      151702,
+      151707,
+      151712,
+      151693,
+      151699,
+      151670,
+      151706
+    ],
+    "info": {
+      "seconds": 0.3402115160001813,
+      "ttft_seconds": 0.029919802000222262,
+      "prefill_and_first_token_seconds": 0.029919802000222262,
+      "generated_tokens": 12,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.2721746197257,
+      "code_tokens": 11,
+      "unique_codes": 11,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 64
+    }
+  },
+  {
+    "id": "train:773",
+    "codes": [
+      151723,
+      151712,
+      151709
+    ],
+    "info": {
+      "seconds": 0.11499310499993953,
+      "ttft_seconds": 0.030359600999872782,
+      "prefill_and_first_token_seconds": 0.030359600999872782,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.78469426494835,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 86
+    }
+  },
+  {
+    "id": "train:7095",
+    "codes": [
+      151704,
+      151705,
+      151684
+    ],
+    "info": {
+      "seconds": 0.11804020500039769,
+      "ttft_seconds": 0.033123501000318356,
+      "prefill_and_first_token_seconds": 0.033123501000318356,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.88675917655788,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 129
+    }
+  },
+  {
+    "id": "train:1795",
+    "codes": [],
+    "info": {
+      "seconds": 0.03319650100002036,
+      "ttft_seconds": 0.029803801000070962,
+      "prefill_and_first_token_seconds": 0.029803801000070962,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.123656707054355,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 108
+    }
+  },
+  {
+    "id": "train:6220",
+    "codes": [
+      151719,
+      151723,
+      151685,
+      151712
+    ],
+    "info": {
+      "seconds": 0.14457440700016377,
+      "ttft_seconds": 0.03298570100014331,
+      "prefill_and_first_token_seconds": 0.03298570100014331,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.58426773968601,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 129
+    }
+  },
+  {
+    "id": "train:3060",
+    "codes": [
+      151725,
+      151712,
+      151674
+    ],
+    "info": {
+      "seconds": 0.14913340700013578,
+      "ttft_seconds": 0.05961210299983577,
+      "prefill_and_first_token_seconds": 0.05961210299983577,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 26.82162287083241,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 551
+    }
+  },
+  {
+    "id": "train:6072",
+    "codes": [
+      151684,
+      151717,
+      151684,
+      151708,
+      151709,
+      151718,
+      151674,
+      151701,
+      151702
+    ],
+    "info": {
+      "seconds": 0.2818370129998584,
+      "ttft_seconds": 0.031336700999872846,
+      "prefill_and_first_token_seconds": 0.031336700999872846,
+      "generated_tokens": 10,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.481500082478604,
+      "code_tokens": 9,
+      "unique_codes": 8,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 57
+    }
+  },
+  {
+    "id": "train:3539",
+    "codes": [
+      151708
+    ],
+    "info": {
+      "seconds": 0.06182010199972865,
+      "ttft_seconds": 0.030524800999955914,
+      "prefill_and_first_token_seconds": 0.030524800999955914,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.35193626838045,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 109
+    }
+  },
+  {
+    "id": "train:1629",
+    "codes": [
+      151707,
+      151685
+    ],
+    "info": {
+      "seconds": 0.08759910400021909,
+      "ttft_seconds": 0.029991201000029832,
+      "prefill_and_first_token_seconds": 0.029991201000029832,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.2469256305692,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 74
+    }
+  },
+  {
+    "id": "train:4305",
+    "codes": [
+      151707
+    ],
+    "info": {
+      "seconds": 0.059987202000229445,
+      "ttft_seconds": 0.030103201000201807,
+      "prefill_and_first_token_seconds": 0.030103201000201807,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.34044485009236,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 82
+    }
+  },
+  {
+    "id": "train:5794",
+    "codes": [
+      151726,
+      151707
+    ],
+    "info": {
+      "seconds": 0.08767550399988977,
+      "ttft_seconds": 0.030249201000060566,
+      "prefill_and_first_token_seconds": 0.030249201000060566,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.21708302930054,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 71
+    }
+  },
+  {
+    "id": "train:4281",
+    "codes": [],
+    "info": {
+      "seconds": 0.032836900999882346,
+      "ttft_seconds": 0.02953870100009226,
+      "prefill_and_first_token_seconds": 0.02953870100009226,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.453543713019172,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 124
+    }
+  },
+  {
+    "id": "train:2573",
+    "codes": [
+      151709,
+      151685,
+      151712,
+      151691
+    ],
+    "info": {
+      "seconds": 0.1562703069998861,
+      "ttft_seconds": 0.044246301999919524,
+      "prefill_and_first_token_seconds": 0.044246301999919524,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 31.99584166686026,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 421
+    }
+  },
+  {
+    "id": "train:4759",
+    "codes": [
+      151683,
+      151694,
+      151726,
+      151706,
+      151691
+    ],
+    "info": {
+      "seconds": 0.16679650799960655,
+      "ttft_seconds": 0.02989860099978614,
+      "prefill_and_first_token_seconds": 0.02989860099978614,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.97197610404501,
+      "code_tokens": 5,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 65
+    }
+  },
+  {
+    "id": "train:2931",
+    "codes": [
+      151709,
+      151709,
+      151678
+    ],
+    "info": {
+      "seconds": 0.12541630599980635,
+      "ttft_seconds": 0.0405879019999702,
+      "prefill_and_first_token_seconds": 0.0405879019999702,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 31.893779426147155,
+      "code_tokens": 3,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 309
+    }
+  },
+  {
+    "id": "train:7079",
+    "codes": [
+      151702,
+      151709,
+      151691,
+      151726,
+      151704,
+      151702,
+      151702,
+      151704,
+      151708,
+      151706,
+      151708,
+      151702
+    ],
+    "info": {
+      "seconds": 0.3504801169997336,
+      "ttft_seconds": 0.029721100999722694,
+      "prefill_and_first_token_seconds": 0.029721100999722694,
+      "generated_tokens": 13,
+      "finish_reason": "stop",
+      "tokens_per_second": 37.09197574825588,
+      "code_tokens": 12,
+      "unique_codes": 7,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 64
+    }
+  },
+  {
+    "id": "train:1166",
+    "codes": [
+      151700
+    ],
+    "info": {
+      "seconds": 0.059967402999973274,
+      "ttft_seconds": 0.029749901000286627,
+      "prefill_and_first_token_seconds": 0.029749901000286627,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.35145262170001,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 69
+    }
+  },
+  {
+    "id": "train:2853",
+    "codes": [],
+    "info": {
+      "seconds": 0.04391500200017617,
+      "ttft_seconds": 0.040590202000203135,
+      "prefill_and_first_token_seconds": 0.040590202000203135,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 22.771261629362748,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 311
+    }
+  },
+  {
+    "id": "train:3066",
+    "codes": [
+      151699,
+      151715
+    ],
+    "info": {
+      "seconds": 0.0896498040001461,
+      "ttft_seconds": 0.03240050199974576,
+      "prefill_and_first_token_seconds": 0.03240050199974576,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.463542206908905,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 198
+    }
+  },
+  {
+    "id": "train:2730",
+    "codes": [
+      151685,
+      151725,
+      151685,
+      151683,
+      151682,
+      151718,
+      151702
+    ],
+    "info": {
+      "seconds": 0.22162061099970742,
+      "ttft_seconds": 0.03025880099994538,
+      "prefill_and_first_token_seconds": 0.03025880099994538,
+      "generated_tokens": 8,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.097725585688245,
+      "code_tokens": 7,
+      "unique_codes": 6,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 99
+    }
+  },
+  {
+    "id": "train:4850",
+    "codes": [],
+    "info": {
+      "seconds": 0.03373910100026478,
+      "ttft_seconds": 0.030192701000032685,
+      "prefill_and_first_token_seconds": 0.030192701000032685,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.639201115410636,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 56
+    }
+  },
+  {
+    "id": "train:5061",
+    "codes": [],
+    "info": {
+      "seconds": 0.033264701000007335,
+      "ttft_seconds": 0.029947501000151533,
+      "prefill_and_first_token_seconds": 0.029947501000151533,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.06189654311877,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 80
+    }
+  },
+  {
+    "id": "train:970",
+    "codes": [
+      151706,
+      151709,
+      151715
+    ],
+    "info": {
+      "seconds": 0.11532340599978852,
+      "ttft_seconds": 0.02996540100002676,
+      "prefill_and_first_token_seconds": 0.02996540100002676,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.68506644702581,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 81
+    }
+  },
+  {
+    "id": "train:612",
+    "codes": [
+      151717,
+      151673
+    ],
+    "info": {
+      "seconds": 0.08815820500012705,
+      "ttft_seconds": 0.03114640200010399,
+      "prefill_and_first_token_seconds": 0.03114640200010399,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.029730981882814,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 84
+    }
+  },
+  {
+    "id": "train:3639",
+    "codes": [
+      151707,
+      151684,
+      151707,
+      151701,
+      151672,
+      151685
+    ],
+    "info": {
+      "seconds": 0.1919077100001232,
+      "ttft_seconds": 0.02969850099998439,
+      "prefill_and_first_token_seconds": 0.02969850099998439,
+      "generated_tokens": 7,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.47586644640545,
+      "code_tokens": 6,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 106
+    }
+  },
+  {
+    "id": "train:2758",
+    "codes": [
+      151702,
+      151726,
+      151702,
+      151704,
+      151684,
+      151721,
+      151681,
+      151709,
+      151685,
+      151715,
+      151717,
+      151704,
+      151704,
+      151704,
+      151702,
+      151725,
+      151715,
+      151718,
+      151731,
+      151718,
+      151707
+    ],
+    "info": {
+      "seconds": 0.6060769300001994,
+      "ttft_seconds": 0.04287590200010527,
+      "prefill_and_first_token_seconds": 0.04287590200010527,
+      "generated_tokens": 22,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.29902230397181,
+      "code_tokens": 21,
+      "unique_codes": 14,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 323
+    }
+  },
+  {
+    "id": "train:606",
+    "codes": [
+      151674,
+      151727,
+      151702,
+      151708,
+      151704,
+      151714,
+      151701,
+      151682,
+      151684,
+      151726,
+      151704
+    ],
+    "info": {
+      "seconds": 0.3279863170000681,
+      "ttft_seconds": 0.030206902000372793,
+      "prefill_and_first_token_seconds": 0.030206902000372793,
+      "generated_tokens": 12,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.58689212939791,
+      "code_tokens": 11,
+      "unique_codes": 10,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 108
+    }
+  },
+  {
+    "id": "train:2995",
+    "codes": [
+      151717,
+      151694
+    ],
+    "info": {
+      "seconds": 0.0912909049998234,
+      "ttft_seconds": 0.03305220199990799,
+      "prefill_and_first_token_seconds": 0.03305220199990799,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.86198115798943,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 141
+    }
+  },
+  {
+    "id": "train:3347",
+    "codes": [
+      151684,
+      151717,
+      151712,
+      151702,
+      151712
+    ],
+    "info": {
+      "seconds": 0.16632520899975134,
+      "ttft_seconds": 0.030319601999963197,
+      "prefill_and_first_token_seconds": 0.030319601999963197,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.07390627123138,
+      "code_tokens": 5,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 79
+    }
+  },
+  {
+    "id": "train:2470",
+    "codes": [
+      151726
+    ],
+    "info": {
+      "seconds": 0.0611356029999115,
+      "ttft_seconds": 0.029680701999950543,
+      "prefill_and_first_token_seconds": 0.029680701999950543,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.71416166456876,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 115
+    }
+  },
+  {
+    "id": "train:4981",
+    "codes": [
+      151706,
+      151726,
+      151708,
+      151726,
+      151704,
+      151718
+    ],
+    "info": {
+      "seconds": 0.1917363090001345,
+      "ttft_seconds": 0.02989680100017722,
+      "prefill_and_first_token_seconds": 0.02989680100017722,
+      "generated_tokens": 7,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.50847372886003,
+      "code_tokens": 6,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 68
+    }
+  },
+  {
+    "id": "train:4037",
+    "codes": [],
+    "info": {
+      "seconds": 0.03658850200008601,
+      "ttft_seconds": 0.03331960200011963,
+      "prefill_and_first_token_seconds": 0.03331960200011963,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 27.330990484323443,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 134
+    }
+  },
+  {
+    "id": "train:5297",
+    "codes": [],
+    "info": {
+      "seconds": 0.03351150200023767,
+      "ttft_seconds": 0.030192002000148932,
+      "prefill_and_first_token_seconds": 0.030192002000148932,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.840500732939628,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 83
+    }
+  },
+  {
+    "id": "train:2148",
+    "codes": [
+      151700,
+      151674
+    ],
+    "info": {
+      "seconds": 0.0908224039999368,
+      "ttft_seconds": 0.029954700999951456,
+      "prefill_and_first_token_seconds": 0.029954700999951456,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.03149738254107,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 103
+    }
+  },
+  {
+    "id": "train:6525",
+    "codes": [
+      151679
+    ],
+    "info": {
+      "seconds": 0.06308850300001723,
+      "ttft_seconds": 0.03011780099996031,
+      "prefill_and_first_token_seconds": 0.03011780099996031,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 31.70149718086438,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 79
+    }
+  },
+  {
+    "id": "train:3494",
+    "codes": [
+      151702
+    ],
+    "info": {
+      "seconds": 0.06405130399980408,
+      "ttft_seconds": 0.03314960199986672,
+      "prefill_and_first_token_seconds": 0.03314960199986672,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 31.224969284093227,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 196
+    }
+  },
+  {
+    "id": "train:4055",
+    "codes": [
+      151712,
+      151712,
+      151726,
+      151682,
+      151702,
+      151701,
+      151692,
+      151681,
+      151706,
+      151702,
+      151731,
+      151691,
+      151674,
+      151707,
+      151722,
+      151726,
+      151726,
+      151702,
+      151721,
+      151702,
+      151702,
+      151693,
+      151722,
+      151692,
+      151702,
+      151702
+    ],
+    "info": {
+      "seconds": 0.7375268370001322,
+      "ttft_seconds": 0.03317840200043065,
+      "prefill_and_first_token_seconds": 0.03317840200043065,
+      "generated_tokens": 27,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.60883732695297,
+      "code_tokens": 26,
+      "unique_codes": 15,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 183
+    }
+  },
+  {
+    "id": "train:3419",
+    "codes": [
+      151706,
+      151706,
+      151702,
+      151727
+    ],
+    "info": {
+      "seconds": 0.14037770699997054,
+      "ttft_seconds": 0.030024501999832864,
+      "prefill_and_first_token_seconds": 0.030024501999832864,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.61819114199557,
+      "code_tokens": 4,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 71
+    }
+  },
+  {
+    "id": "train:2566",
+    "codes": [],
+    "info": {
+      "seconds": 0.03254020100030175,
+      "ttft_seconds": 0.029232101000161492,
+      "prefill_and_first_token_seconds": 0.029232101000161492,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.731217671050246,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 116
+    }
+  },
+  {
+    "id": "train:4758",
+    "codes": [
+      151718,
+      151706,
+      151685,
+      151682
+    ],
+    "info": {
+      "seconds": 0.14036430700025448,
+      "ttft_seconds": 0.029846801000076084,
+      "prefill_and_first_token_seconds": 0.029846801000076084,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.62159146335496,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 69
+    }
+  },
+  {
+    "id": "train:5393",
+    "codes": [
+      151707,
+      151712
+    ],
+    "info": {
+      "seconds": 0.08633720399984668,
+      "ttft_seconds": 0.03007200100000773,
+      "prefill_and_first_token_seconds": 0.03007200100000773,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.747476881522914,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 118
+    }
+  },
+  {
+    "id": "train:2307",
+    "codes": [],
+    "info": {
+      "seconds": 0.03721670200002336,
+      "ttft_seconds": 0.03386890100000528,
+      "prefill_and_first_token_seconds": 0.03386890100000528,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 26.869656532149794,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 156
+    }
+  },
+  {
+    "id": "train:1419",
+    "codes": [
+      151694
+    ],
+    "info": {
+      "seconds": 0.06065540300005523,
+      "ttft_seconds": 0.02984470199999123,
+      "prefill_and_first_token_seconds": 0.02984470199999123,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.97315492237647,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 65
+    }
+  },
+  {
+    "id": "train:5965",
+    "codes": [
+      151683,
+      151684,
+      151726,
+      151726,
+      151702
+    ],
+    "info": {
+      "seconds": 0.16811740799994368,
+      "ttft_seconds": 0.030024601000150142,
+      "prefill_and_first_token_seconds": 0.030024601000150142,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.68934396134641,
+      "code_tokens": 5,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 54
+    }
+  },
+  {
+    "id": "train:1815",
+    "codes": [
+      151685,
+      151712
+    ],
+    "info": {
+      "seconds": 0.08673760399960884,
+      "ttft_seconds": 0.029548401999818452,
+      "prefill_and_first_token_seconds": 0.029548401999818452,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.58707482873898,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 111
+    }
+  },
+  {
+    "id": "train:3592",
+    "codes": [
+      151726,
+      151709,
+      151684
+    ],
+    "info": {
+      "seconds": 0.11300340600018899,
+      "ttft_seconds": 0.02999210200005109,
+      "prefill_and_first_token_seconds": 0.02999210200005109,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.39716316155383,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 82
+    }
+  },
+  {
+    "id": "train:6435",
+    "codes": [
+      151707,
+      151730,
+      151694,
+      151681,
+      151706
+    ],
+    "info": {
+      "seconds": 0.16633630900014396,
+      "ttft_seconds": 0.03025640200030466,
+      "prefill_and_first_token_seconds": 0.03025640200030466,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.07149897738086,
+      "code_tokens": 5,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 102
+    }
+  },
+  {
+    "id": "train:5296",
+    "codes": [
+      151678,
+      151706,
+      151702,
+      151726,
+      151684,
+      151726,
+      151694,
+      151718,
+      151682,
+      151702
+    ],
+    "info": {
+      "seconds": 0.3108100170002217,
+      "ttft_seconds": 0.03075540200006799,
+      "prefill_and_first_token_seconds": 0.03075540200006799,
+      "generated_tokens": 11,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.391394737423,
+      "code_tokens": 10,
+      "unique_codes": 8,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 124
+    }
+  },
+  {
+    "id": "train:4891",
+    "codes": [
+      151694,
+      151731,
+      151704,
+      151702,
+      151694,
+      151694
+    ],
+    "info": {
+      "seconds": 0.19484671000009257,
+      "ttft_seconds": 0.02961460200003785,
+      "prefill_and_first_token_seconds": 0.02961460200003785,
+      "generated_tokens": 7,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.925677164354866,
+      "code_tokens": 6,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 56
+    }
+  },
+  {
+    "id": "train:6322",
+    "codes": [
+      151712,
+      151685,
+      151701
+    ],
+    "info": {
+      "seconds": 0.1145000059996164,
+      "ttft_seconds": 0.03128720099994098,
+      "prefill_and_first_token_seconds": 0.03128720099994098,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.93449598608231,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 73
+    }
+  },
+  {
+    "id": "train:693",
+    "codes": [
+      151699,
+      151693
+    ],
+    "info": {
+      "seconds": 0.08669980500008023,
+      "ttft_seconds": 0.030006502000105684,
+      "prefill_and_first_token_seconds": 0.030006502000105684,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.60215394944918,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 83
+    }
+  },
+  {
+    "id": "train:7135",
+    "codes": [
+      151706,
+      151706,
+      151726,
+      151696,
+      151684,
+      151702,
+      151726,
+      151671,
+      151706,
+      151726,
+      151718,
+      151694
+    ],
+    "info": {
+      "seconds": 0.39318902100012565,
+      "ttft_seconds": 0.06862220399989383,
+      "prefill_and_first_token_seconds": 0.06862220399989383,
+      "generated_tokens": 13,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.06297812419296,
+      "code_tokens": 12,
+      "unique_codes": 8,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 781
+    }
+  },
+  {
+    "id": "train:5",
+    "codes": [
+      151695
+    ],
+    "info": {
+      "seconds": 0.06005160299991985,
+      "ttft_seconds": 0.030157701000007364,
+      "prefill_and_first_token_seconds": 0.030157701000007364,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.304689635057194,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 64
+    }
+  },
+  {
+    "id": "train:6667",
+    "codes": [],
+    "info": {
+      "seconds": 0.033436101999996026,
+      "ttft_seconds": 0.030121001999759756,
+      "prefill_and_first_token_seconds": 0.030121001999759756,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.90779248131612,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 76
+    }
+  },
+  {
+    "id": "train:2149",
+    "codes": [
+      151683,
+      151718
+    ],
+    "info": {
+      "seconds": 0.08882590399980472,
+      "ttft_seconds": 0.0316615010001442,
+      "prefill_and_first_token_seconds": 0.0316615010001442,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.77393153247948,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 167
+    }
+  },
+  {
+    "id": "train:389",
+    "codes": [],
+    "info": {
+      "seconds": 0.03322000100024525,
+      "ttft_seconds": 0.029901601000347,
+      "prefill_and_first_token_seconds": 0.029901601000347,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.102347076769128,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 66
+    }
+  },
+  {
+    "id": "train:3604",
+    "codes": [
+      151684,
+      151702,
+      151691,
+      151708
+    ],
+    "info": {
+      "seconds": 0.14066610700001547,
+      "ttft_seconds": 0.029521002000365115,
+      "prefill_and_first_token_seconds": 0.029521002000365115,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.54516511926679,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 118
+    }
+  },
+  {
+    "id": "train:4955",
+    "codes": [
+      151685,
+      151706,
+      151709,
+      151724,
+      151684,
+      151712
+    ],
+    "info": {
+      "seconds": 0.19606870999996318,
+      "ttft_seconds": 0.02962300099989079,
+      "prefill_and_first_token_seconds": 0.02962300099989079,
+      "generated_tokens": 7,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.70177005806441,
+      "code_tokens": 6,
+      "unique_codes": 6,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 117
+    }
+  },
+  {
+    "id": "train:2390",
+    "codes": [
+      151685,
+      151719,
+      151702,
+      151707,
+      151718,
+      151702,
+      151712,
+      151685
+    ],
+    "info": {
+      "seconds": 0.2470073129998127,
+      "ttft_seconds": 0.029916700999820023,
+      "prefill_and_first_token_seconds": 0.029916700999820023,
+      "generated_tokens": 9,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.4361681874853,
+      "code_tokens": 8,
+      "unique_codes": 6,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 94
+    }
+  },
+  {
+    "id": "train:2411",
+    "codes": [
+      151672,
+      151707,
+      151674,
+      151706,
+      151707
+    ],
+    "info": {
+      "seconds": 0.16870500899995022,
+      "ttft_seconds": 0.029549601999860897,
+      "prefill_and_first_token_seconds": 0.029549601999860897,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.565037668809055,
+      "code_tokens": 5,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 104
+    }
+  },
+  {
+    "id": "train:5573",
+    "codes": [],
+    "info": {
+      "seconds": 0.03370790200006013,
+      "ttft_seconds": 0.03028290099973674,
+      "prefill_and_first_token_seconds": 0.03028290099973674,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.666634250871386,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 49
+    }
+  },
+  {
+    "id": "train:4749",
+    "codes": [],
+    "info": {
+      "seconds": 0.03362100200001805,
+      "ttft_seconds": 0.03021390200001406,
+      "prefill_and_first_token_seconds": 0.03021390200001406,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.743313420565606,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 88
+    }
+  },
+  {
+    "id": "train:5662",
+    "codes": [
+      151702
+    ],
+    "info": {
+      "seconds": 0.0746092040003532,
+      "ttft_seconds": 0.04361640300021463,
+      "prefill_and_first_token_seconds": 0.04361640300021463,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 26.806344160842837,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 381
+    }
+  },
+  {
+    "id": "train:446",
+    "codes": [],
+    "info": {
+      "seconds": 0.03330770200000188,
+      "ttft_seconds": 0.029588001999854896,
+      "prefill_and_first_token_seconds": 0.029588001999854896,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.023085951710012,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 63
+    }
+  },
+  {
+    "id": "train:2987",
+    "codes": [
+      151702,
+      151709,
+      151707,
+      151682
+    ],
+    "info": {
+      "seconds": 0.14036740800020198,
+      "ttft_seconds": 0.02972360200010371,
+      "prefill_and_first_token_seconds": 0.02972360200010371,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.6208045103519,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 125
+    }
+  },
+  {
+    "id": "train:6643",
+    "codes": [
+      151704,
+      151731,
+      151731,
+      151702,
+      151704,
+      151707,
+      151706,
+      151706,
+      151726
+    ],
+    "info": {
+      "seconds": 0.275201205999565,
+      "ttft_seconds": 0.029899601999659353,
+      "prefill_and_first_token_seconds": 0.029899601999659353,
+      "generated_tokens": 10,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.337050063711594,
+      "code_tokens": 9,
+      "unique_codes": 6,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 67
+    }
+  },
+  {
+    "id": "train:5484",
+    "codes": [
+      151685,
+      151706,
+      151726,
+      151712,
+      151702,
+      151712,
+      151706,
+      151706,
+      151701,
+      151704,
+      151702
+    ],
+    "info": {
+      "seconds": 0.3279568949997156,
+      "ttft_seconds": 0.030162799999743584,
+      "prefill_and_first_token_seconds": 0.030162799999743584,
+      "generated_tokens": 12,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.590174449634326,
+      "code_tokens": 11,
+      "unique_codes": 7,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 73
+    }
+  },
+  {
+    "id": "train:3767",
+    "codes": [],
+    "info": {
+      "seconds": 0.032865899999706016,
+      "ttft_seconds": 0.029571300000043266,
+      "prefill_and_first_token_seconds": 0.029571300000043266,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.42667323910025,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 128
+    }
+  },
+  {
+    "id": "train:758",
+    "codes": [
+      151704,
+      151717,
+      151704,
+      151707,
+      151685,
+      151702,
+      151712,
+      151676
+    ],
+    "info": {
+      "seconds": 0.2498052959999768,
+      "ttft_seconds": 0.030118198999844026,
+      "prefill_and_first_token_seconds": 0.030118198999844026,
+      "generated_tokens": 9,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.02805922897982,
+      "code_tokens": 8,
+      "unique_codes": 7,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 92
+    }
+  },
+  {
+    "id": "train:6187",
+    "codes": [
+      151723
+    ],
+    "info": {
+      "seconds": 0.06132149900031436,
+      "ttft_seconds": 0.030058299000302213,
+      "prefill_and_first_token_seconds": 0.030058299000302213,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.61498874953705,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 96
+    }
+  },
+  {
+    "id": "train:3062",
+    "codes": [],
+    "info": {
+      "seconds": 0.037847198999770626,
+      "ttft_seconds": 0.034513098999923386,
+      "prefill_and_first_token_seconds": 0.034513098999923386,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 26.422034560762622,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 160
+    }
+  },
+  {
+    "id": "train:4179",
+    "codes": [
+      151731,
+      151702,
+      151702,
+      151694,
+      151702
+    ],
+    "info": {
+      "seconds": 0.1663538980001249,
+      "ttft_seconds": 0.029855900000256952,
+      "prefill_and_first_token_seconds": 0.029855900000256952,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.067685050551056,
+      "code_tokens": 5,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 91
+    }
+  },
+  {
+    "id": "train:2124",
+    "codes": [
+      151726,
+      151726,
+      151702
+    ],
+    "info": {
+      "seconds": 0.1242364979998456,
+      "ttft_seconds": 0.04049599900008616,
+      "prefill_and_first_token_seconds": 0.04049599900008616,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.19665770042046,
+      "code_tokens": 3,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 300
+    }
+  },
+  {
+    "id": "train:2174",
+    "codes": [
+      151717,
+      151691,
+      151702
+    ],
+    "info": {
+      "seconds": 0.11866099799999574,
+      "ttft_seconds": 0.03354699900000924,
+      "prefill_and_first_token_seconds": 0.03354699900000924,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.70947545882046,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 150
+    }
+  },
+  {
+    "id": "train:5883",
+    "codes": [
+      151712,
+      151712,
+      151717,
+      151712
+    ],
+    "info": {
+      "seconds": 0.14527479800017318,
+      "ttft_seconds": 0.03003050000006624,
+      "prefill_and_first_token_seconds": 0.03003050000006624,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.41753193829283,
+      "code_tokens": 4,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 100
+    }
+  },
+  {
+    "id": "train:6053",
+    "codes": [
+      151723,
+      151687,
+      151683,
+      151694
+    ],
+    "info": {
+      "seconds": 0.13880989800009047,
+      "ttft_seconds": 0.029476999000053183,
+      "prefill_and_first_token_seconds": 0.029476999000053183,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.02048608952037,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 58
+    }
+  },
+  {
+    "id": "train:2507",
+    "codes": [],
+    "info": {
+      "seconds": 0.03295789899993906,
+      "ttft_seconds": 0.029693898999994417,
+      "prefill_and_first_token_seconds": 0.029693898999994417,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.34173992710667,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 117
+    }
+  },
+  {
+    "id": "train:1893",
+    "codes": [
+      151712,
+      151700,
+      151726,
+      151706,
+      151702,
+      151718,
+      151694
+    ],
+    "info": {
+      "seconds": 0.2214888969997446,
+      "ttft_seconds": 0.030539299999873037,
+      "prefill_and_first_token_seconds": 0.030539299999873037,
+      "generated_tokens": 8,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.11919201534163,
+      "code_tokens": 7,
+      "unique_codes": 7,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 86
+    }
+  },
+  {
+    "id": "train:7347",
+    "codes": [],
+    "info": {
+      "seconds": 0.03271089899999424,
+      "ttft_seconds": 0.02932329999975991,
+      "prefill_and_first_token_seconds": 0.02932329999975991,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.570850406776533,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 108
+    }
+  },
+  {
+    "id": "train:7342",
+    "codes": [
+      151720
+    ],
+    "info": {
+      "seconds": 0.06019609999975728,
+      "ttft_seconds": 0.029859599999781494,
+      "prefill_and_first_token_seconds": 0.029859599999781494,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.224743795828374,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 88
+    }
+  },
+  {
+    "id": "train:1927",
+    "codes": [
+      151702,
+      151723
+    ],
+    "info": {
+      "seconds": 0.08767249900029128,
+      "ttft_seconds": 0.030227900000227237,
+      "prefill_and_first_token_seconds": 0.030227900000227237,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.21825582945951,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 97
+    }
+  },
+  {
+    "id": "train:4530",
+    "codes": [
+      151712,
+      151683,
+      151704,
+      151726,
+      151715
+    ],
+    "info": {
+      "seconds": 0.1709939980000854,
+      "ttft_seconds": 0.033448199999838835,
+      "prefill_and_first_token_seconds": 0.033448199999838835,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.08895089988482,
+      "code_tokens": 5,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 136
+    }
+  },
+  {
+    "id": "train:749",
+    "codes": [],
+    "info": {
+      "seconds": 0.03293619900023259,
+      "ttft_seconds": 0.02967569900010858,
+      "prefill_and_first_token_seconds": 0.02967569900010858,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.361730568634776,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 79
+    }
+  },
+  {
+    "id": "train:1405",
+    "codes": [
+      151706
+    ],
+    "info": {
+      "seconds": 0.05989069899987953,
+      "ttft_seconds": 0.02984890000016094,
+      "prefill_and_first_token_seconds": 0.02984890000016094,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.394166930728645,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 72
+    }
+  },
+  {
+    "id": "train:317",
+    "codes": [
+      151717
+    ],
+    "info": {
+      "seconds": 0.06359929900008865,
+      "ttft_seconds": 0.0334872000003088,
+      "prefill_and_first_token_seconds": 0.0334872000003088,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 31.44688748844877,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 148
+    }
+  },
+  {
+    "id": "train:6480",
+    "codes": [
+      151685,
+      151729
+    ],
+    "info": {
+      "seconds": 0.08681079899997712,
+      "ttft_seconds": 0.030218500000046333,
+      "prefill_and_first_token_seconds": 0.030218500000046333,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.557912547271805,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 95
+    }
+  },
+  {
+    "id": "train:4552",
+    "codes": [
+      151701,
+      151700,
+      151702,
+      151726,
+      151694,
+      151702,
+      151718,
+      151694
+    ],
+    "info": {
+      "seconds": 0.2509215969998877,
+      "ttft_seconds": 0.033185898999818164,
+      "prefill_and_first_token_seconds": 0.033185898999818164,
+      "generated_tokens": 9,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.86777745561705,
+      "code_tokens": 8,
+      "unique_codes": 6,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 135
+    }
+  },
+  {
+    "id": "train:4612",
+    "codes": [
+      151674
+    ],
+    "info": {
+      "seconds": 0.07426469899974109,
+      "ttft_seconds": 0.04390349999994214,
+      "prefill_and_first_token_seconds": 0.04390349999994214,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 26.93069556515637,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 406
+    }
+  },
+  {
+    "id": "train:7225",
+    "codes": [
+      151715,
+      151717,
+      151679
+    ],
+    "info": {
+      "seconds": 0.1125642990000415,
+      "ttft_seconds": 0.029606600000079197,
+      "prefill_and_first_token_seconds": 0.029606600000079197,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.53524550442521,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 66
+    }
+  },
+  {
+    "id": "train:1828",
+    "codes": [],
+    "info": {
+      "seconds": 0.033053199000278255,
+      "ttft_seconds": 0.029621299000154977,
+      "prefill_and_first_token_seconds": 0.029621299000154977,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.25425768899348,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 60
+    }
+  },
+  {
+    "id": "train:896",
+    "codes": [
+      151726
+    ],
+    "info": {
+      "seconds": 0.06057639899972855,
+      "ttft_seconds": 0.02999709999994593,
+      "prefill_and_first_token_seconds": 0.02999709999994593,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.01615865295925,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 80
+    }
+  },
+  {
+    "id": "train:5216",
+    "codes": [
+      151704
+    ],
+    "info": {
+      "seconds": 0.06055189900007463,
+      "ttft_seconds": 0.029983500000071217,
+      "prefill_and_first_token_seconds": 0.029983500000071217,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.02951737314688,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 76
+    }
+  },
+  {
+    "id": "train:5650",
+    "codes": [
+      151731,
+      151684,
+      151720,
+      151725,
+      151732,
+      151700,
+      151709,
+      151717
+    ],
+    "info": {
+      "seconds": 0.2524548970000069,
+      "ttft_seconds": 0.029398499999842898,
+      "prefill_and_first_token_seconds": 0.029398499999842898,
+      "generated_tokens": 9,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.64993235207378,
+      "code_tokens": 8,
+      "unique_codes": 8,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 60
+    }
+  },
+  {
+    "id": "train:790",
+    "codes": [],
+    "info": {
+      "seconds": 0.033370900000136317,
+      "ttft_seconds": 0.03004910000026939,
+      "prefill_and_first_token_seconds": 0.03004910000026939,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.96622806085287,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 75
+    }
+  },
+  {
+    "id": "train:159",
+    "codes": [
+      151709,
+      151718,
+      151674,
+      151708,
+      151702,
+      151685,
+      151694,
+      151707,
+      151674
+    ],
+    "info": {
+      "seconds": 0.27177379699969606,
+      "ttft_seconds": 0.029909099999713362,
+      "prefill_and_first_token_seconds": 0.029909099999713362,
+      "generated_tokens": 10,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.79530591395161,
+      "code_tokens": 9,
+      "unique_codes": 8,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 59
+    }
+  },
+  {
+    "id": "train:7113",
+    "codes": [
+      151716
+    ],
+    "info": {
+      "seconds": 0.06098419899990404,
+      "ttft_seconds": 0.030524900000273192,
+      "prefill_and_first_token_seconds": 0.030524900000273192,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.7953803247157,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 111
+    }
+  },
+  {
+    "id": "train:4288",
+    "codes": [
+      151702
+    ],
+    "info": {
+      "seconds": 0.06032779899987872,
+      "ttft_seconds": 0.02995420000024751,
+      "prefill_and_first_token_seconds": 0.02995420000024751,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.15221229940811,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 72
+    }
+  },
+  {
+    "id": "train:1288",
+    "codes": [
+      151704,
+      151674,
+      151720,
+      151701
+    ],
+    "info": {
+      "seconds": 0.1390612980003425,
+      "ttft_seconds": 0.029617900000175723,
+      "prefill_and_first_token_seconds": 0.029617900000175723,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.95536696333501,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 72
+    }
+  },
+  {
+    "id": "train:3774",
+    "codes": [
+      151700,
+      151702
+    ],
+    "info": {
+      "seconds": 0.08697309900026085,
+      "ttft_seconds": 0.030059600000186038,
+      "prefill_and_first_token_seconds": 0.030059600000186038,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.493424225242364,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 70
+    }
+  },
+  {
+    "id": "train:5865",
+    "codes": [
+      151685,
+      151694,
+      151723,
+      151701,
+      151677,
+      151691,
+      151702,
+      151701,
+      151699,
+      151701,
+      151701
+    ],
+    "info": {
+      "seconds": 0.35643759599997793,
+      "ttft_seconds": 0.0600316989998646,
+      "prefill_and_first_token_seconds": 0.0600316989998646,
+      "generated_tokens": 12,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.66648225290113,
+      "code_tokens": 11,
+      "unique_codes": 8,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 566
+    }
+  },
+  {
+    "id": "train:525",
+    "codes": [
+      151702,
+      151700
+    ],
+    "info": {
+      "seconds": 0.08726789899992582,
+      "ttft_seconds": 0.030278099000042857,
+      "prefill_and_first_token_seconds": 0.030278099000042857,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.3769018663157,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 73
+    }
+  },
+  {
+    "id": "train:7489",
+    "codes": [
+      151699,
+      151726,
+      151726,
+      151715,
+      151717,
+      151678
+    ],
+    "info": {
+      "seconds": 0.19623329799969724,
+      "ttft_seconds": 0.02942480000001524,
+      "prefill_and_first_token_seconds": 0.02942480000001524,
+      "generated_tokens": 7,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.67182568582626,
+      "code_tokens": 6,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 121
+    }
+  },
+  {
+    "id": "train:3226",
+    "codes": [],
+    "info": {
+      "seconds": 0.03712120000000141,
+      "ttft_seconds": 0.03382680000004257,
+      "prefill_and_first_token_seconds": 0.03382680000004257,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 26.938784306540793,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 129
+    }
+  },
+  {
+    "id": "train:2097",
+    "codes": [],
+    "info": {
+      "seconds": 0.036673699999937526,
+      "ttft_seconds": 0.03337119999969218,
+      "prefill_and_first_token_seconds": 0.03337119999969218,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 27.267496871101184,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 148
+    }
+  },
+  {
+    "id": "train:4112",
+    "codes": [
+      151702,
+      151679
+    ],
+    "info": {
+      "seconds": 0.08725609900011477,
+      "ttft_seconds": 0.03002329999981157,
+      "prefill_and_first_token_seconds": 0.03002329999981157,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.38155079561893,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 66
+    }
+  },
+  {
+    "id": "train:6495",
+    "codes": [
+      151712,
+      151694,
+      151702,
+      151694,
+      151706,
+      151726
+    ],
+    "info": {
+      "seconds": 0.19310359699966284,
+      "ttft_seconds": 0.030073898999944504,
+      "prefill_and_first_token_seconds": 0.030073898999944504,
+      "generated_tokens": 7,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.24997208111158,
+      "code_tokens": 6,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 77
+    }
+  },
+  {
+    "id": "train:3083",
+    "codes": [
+      151691,
+      151685
+    ],
+    "info": {
+      "seconds": 0.08693719900020369,
+      "ttft_seconds": 0.02976230000012947,
+      "prefill_and_first_token_seconds": 0.02976230000012947,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.50766800058708,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 108
+    }
+  },
+  {
+    "id": "train:6300",
+    "codes": [
+      151685,
+      151702,
+      151702,
+      151706,
+      151674,
+      151707,
+      151683,
+      151694,
+      151706,
+      151707
+    ],
+    "info": {
+      "seconds": 0.30253909700013537,
+      "ttft_seconds": 0.030072999999902095,
+      "prefill_and_first_token_seconds": 0.030072999999902095,
+      "generated_tokens": 11,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.3589371062183,
+      "code_tokens": 10,
+      "unique_codes": 7,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 89
+    }
+  },
+  {
+    "id": "train:1532",
+    "codes": [
+      151709
+    ],
+    "info": {
+      "seconds": 0.06011969900009717,
+      "ttft_seconds": 0.029951299000003928,
+      "prefill_and_first_token_seconds": 0.029951299000003928,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.26696628998038,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 88
+    }
+  },
+  {
+    "id": "train:4108",
+    "codes": [
+      151700,
+      151709,
+      151674,
+      151712,
+      151694,
+      151694
+    ],
+    "info": {
+      "seconds": 0.19188409800017325,
+      "ttft_seconds": 0.029505400000289228,
+      "prefill_and_first_token_seconds": 0.029505400000289228,
+      "generated_tokens": 7,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.48035492755465,
+      "code_tokens": 6,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 112
+    }
+  },
+  {
+    "id": "train:3725",
+    "codes": [],
+    "info": {
+      "seconds": 0.033458398999755445,
+      "ttft_seconds": 0.03012119899995014,
+      "prefill_and_first_token_seconds": 0.03012119899995014,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.887861639981914,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 81
+    }
+  },
+  {
+    "id": "train:2459",
+    "codes": [
+      151712,
+      151708,
+      151702,
+      151712,
+      151674,
+      151685,
+      151679
+    ],
+    "info": {
+      "seconds": 0.2212986979998277,
+      "ttft_seconds": 0.03277570000000196,
+      "prefill_and_first_token_seconds": 0.03277570000000196,
+      "generated_tokens": 8,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.150235280671325,
+      "code_tokens": 7,
+      "unique_codes": 6,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 132
+    }
+  },
+  {
+    "id": "train:3405",
+    "codes": [],
+    "info": {
+      "seconds": 0.03329189999976734,
+      "ttft_seconds": 0.029990199999701872,
+      "prefill_and_first_token_seconds": 0.029990199999701872,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.0373364093665,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 90
+    }
+  },
+  {
+    "id": "train:3506",
+    "codes": [
+      151701,
+      151721
+    ],
+    "info": {
+      "seconds": 0.08767899900021803,
+      "ttft_seconds": 0.029717700000219338,
+      "prefill_and_first_token_seconds": 0.029717700000219338,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.21571909132471,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 98
+    }
+  },
+  {
+    "id": "train:1123",
+    "codes": [
+      151702
+    ],
+    "info": {
+      "seconds": 0.060766198999772314,
+      "ttft_seconds": 0.030138699999952223,
+      "prefill_and_first_token_seconds": 0.030138699999952223,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.91303443230823,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 77
+    }
+  },
+  {
+    "id": "train:4481",
+    "codes": [
+      151726,
+      151708,
+      151725,
+      151690
+    ],
+    "info": {
+      "seconds": 0.1386375990000488,
+      "ttft_seconds": 0.029787599999963277,
+      "prefill_and_first_token_seconds": 0.029787599999963277,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.06525239951855,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 78
+    }
+  },
+  {
+    "id": "train:3120",
+    "codes": [
+      151709,
+      151718,
+      151702
+    ],
+    "info": {
+      "seconds": 0.12751649799974984,
+      "ttft_seconds": 0.04228749899994,
+      "prefill_and_first_token_seconds": 0.04228749899994,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 31.368490060069302,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 327
+    }
+  },
+  {
+    "id": "train:7324",
+    "codes": [
+      151679,
+      151702
+    ],
+    "info": {
+      "seconds": 0.08829649900008008,
+      "ttft_seconds": 0.029725300000336574,
+      "prefill_and_first_token_seconds": 0.029725300000336574,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.97643206665849,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 103
+    }
+  },
+  {
+    "id": "train:1718",
+    "codes": [
+      151708
+    ],
+    "info": {
+      "seconds": 0.06061819900014598,
+      "ttft_seconds": 0.03016040000011344,
+      "prefill_and_first_token_seconds": 0.03016040000011344,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.99339196790033,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 92
+    }
+  },
+  {
+    "id": "train:4092",
+    "codes": [
+      151685
+    ],
+    "info": {
+      "seconds": 0.061177000000043336,
+      "ttft_seconds": 0.030130300000109855,
+      "prefill_and_first_token_seconds": 0.030130300000109855,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.692024780531625,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 96
+    }
+  },
+  {
+    "id": "train:1565",
+    "codes": [
+      151704
+    ],
+    "info": {
+      "seconds": 0.05954309899971122,
+      "ttft_seconds": 0.02953779899962683,
+      "prefill_and_first_token_seconds": 0.02953779899962683,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.58911500406957,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 80
+    }
+  },
+  {
+    "id": "train:3615",
+    "codes": [
+      151684,
+      151712
+    ],
+    "info": {
+      "seconds": 0.08640829900014069,
+      "ttft_seconds": 0.0299279989999377,
+      "prefill_and_first_token_seconds": 0.0299279989999377,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.7188873605198,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 81
+    }
+  },
+  {
+    "id": "train:5388",
+    "codes": [
+      151712,
+      151677
+    ],
+    "info": {
+      "seconds": 0.08675939900012963,
+      "ttft_seconds": 0.02987709899980473,
+      "prefill_and_first_token_seconds": 0.02987709899980473,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.57838614114325,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 70
+    }
+  },
+  {
+    "id": "train:421",
+    "codes": [
+      151683,
+      151729
+    ],
+    "info": {
+      "seconds": 0.08631639899977017,
+      "ttft_seconds": 0.029255098999783513,
+      "prefill_and_first_token_seconds": 0.029255098999783513,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.75585212965137,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 117
+    }
+  },
+  {
+    "id": "train:6320",
+    "codes": [
+      151718
+    ],
+    "info": {
+      "seconds": 0.06032479899977261,
+      "ttft_seconds": 0.02979969899979551,
+      "prefill_and_first_token_seconds": 0.02979969899979551,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.15386098522332,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 116
+    }
+  },
+  {
+    "id": "train:2951",
+    "codes": [
+      151688,
+      151671
+    ],
+    "info": {
+      "seconds": 0.09241369900018981,
+      "ttft_seconds": 0.03340460000026724,
+      "prefill_and_first_token_seconds": 0.03340460000026724,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.46271962335193,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 231
+    }
+  },
+  {
+    "id": "train:1748",
+    "codes": [
+      151684,
+      151708
+    ],
+    "info": {
+      "seconds": 0.08853009900030884,
+      "ttft_seconds": 0.03147400000034395,
+      "prefill_and_first_token_seconds": 0.03147400000034395,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.886780133268964,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 63
+    }
+  },
+  {
+    "id": "train:38",
+    "codes": [
+      151708,
+      151704,
+      151731
+    ],
+    "info": {
+      "seconds": 0.11373759900016012,
+      "ttft_seconds": 0.029787899999973888,
+      "prefill_and_first_token_seconds": 0.029787899999973888,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.168669245377416,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 89
+    }
+  },
+  {
+    "id": "train:1184",
+    "codes": [
+      151718,
+      151704
+    ],
+    "info": {
+      "seconds": 0.08745649899992713,
+      "ttft_seconds": 0.02981089900004008,
+      "prefill_and_first_token_seconds": 0.02981089900004008,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.302768053892706,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 68
+    }
+  },
+  {
+    "id": "train:1172",
+    "codes": [
+      151702,
+      151726,
+      151726,
+      151706,
+      151711,
+      151691,
+      151712,
+      151726,
+      151702,
+      151702,
+      151699,
+      151702,
+      151701,
+      151709,
+      151702,
+      151726,
+      151707
+    ],
+    "info": {
+      "seconds": 0.48609681299967633,
+      "ttft_seconds": 0.030731199000001652,
+      "prefill_and_first_token_seconds": 0.030731199000001652,
+      "generated_tokens": 18,
+      "finish_reason": "stop",
+      "tokens_per_second": 37.02966059152497,
+      "code_tokens": 17,
+      "unique_codes": 10,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 78
+    }
+  },
+  {
+    "id": "train:2444",
+    "codes": [],
+    "info": {
+      "seconds": 0.033364800999606814,
+      "ttft_seconds": 0.02999620099990352,
+      "prefill_and_first_token_seconds": 0.02999620099990352,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.971705810916855,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 69
+    }
+  },
+  {
+    "id": "train:3408",
+    "codes": [],
+    "info": {
+      "seconds": 0.033205002000158856,
+      "ttft_seconds": 0.02985960200021509,
+      "prefill_and_first_token_seconds": 0.02985960200021509,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.115944579530996,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 110
+    }
+  },
+  {
+    "id": "train:3923",
+    "codes": [
+      151726,
+      151685,
+      151704,
+      151674
+    ],
+    "info": {
+      "seconds": 0.14292430699970282,
+      "ttft_seconds": 0.03176070199970127,
+      "prefill_and_first_token_seconds": 0.03176070199970127,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.98355251784007,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 162
+    }
+  },
+  {
+    "id": "train:2335",
+    "codes": [
+      151712,
+      151706,
+      151726
+    ],
+    "info": {
+      "seconds": 0.11258500499980073,
+      "ttft_seconds": 0.029751302000022406,
+      "prefill_and_first_token_seconds": 0.029751302000022406,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.52871006229542,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 74
+    }
+  },
+  {
+    "id": "train:3651",
+    "codes": [
+      151722,
+      151726
+    ],
+    "info": {
+      "seconds": 0.08659400399983497,
+      "ttft_seconds": 0.02968600099984542,
+      "prefill_and_first_token_seconds": 0.02968600099984542,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.644431039425285,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 120
+    }
+  },
+  {
+    "id": "train:2187",
+    "codes": [
+      151726,
+      151708,
+      151701,
+      151712
+    ],
+    "info": {
+      "seconds": 0.14335790699988138,
+      "ttft_seconds": 0.03263570199987953,
+      "prefill_and_first_token_seconds": 0.03263570199987953,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.87774134428551,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 130
+    }
+  },
+  {
+    "id": "train:1517",
+    "codes": [],
+    "info": {
+      "seconds": 0.032759101999999984,
+      "ttft_seconds": 0.029464302000178577,
+      "prefill_and_first_token_seconds": 0.029464302000178577,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.525867284152064,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 116
+    }
+  },
+  {
+    "id": "train:4159",
+    "codes": [
+      151708
+    ],
+    "info": {
+      "seconds": 0.06014870300032271,
+      "ttft_seconds": 0.029715701999975863,
+      "prefill_and_first_token_seconds": 0.029715701999975863,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.25092479532384,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 66
+    }
+  },
+  {
+    "id": "train:3452",
+    "codes": [
+      151683
+    ],
+    "info": {
+      "seconds": 0.05967700300016077,
+      "ttft_seconds": 0.029667001999769127,
+      "prefill_and_first_token_seconds": 0.029667001999769127,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.513747330686364,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 80
+    }
+  },
+  {
+    "id": "train:368",
+    "codes": [
+      151702,
+      151717,
+      151708,
+      151692,
+      151718,
+      151702
+    ],
+    "info": {
+      "seconds": 0.19235010800002783,
+      "ttft_seconds": 0.02981170100019881,
+      "prefill_and_first_token_seconds": 0.02981170100019881,
+      "generated_tokens": 7,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.39197332813033,
+      "code_tokens": 6,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 85
+    }
+  },
+  {
+    "id": "train:1550",
+    "codes": [
+      151722,
+      151708,
+      151726
+    ],
+    "info": {
+      "seconds": 0.11525830499977019,
+      "ttft_seconds": 0.03126250099967365,
+      "prefill_and_first_token_seconds": 0.03126250099967365,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.70465750826351,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 80
+    }
+  },
+  {
+    "id": "train:1023",
+    "codes": [],
+    "info": {
+      "seconds": 0.032755500999883225,
+      "ttft_seconds": 0.029458000999966316,
+      "prefill_and_first_token_seconds": 0.029458000999966316,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.529223167844847,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 114
+    }
+  },
+  {
+    "id": "train:22",
+    "codes": [
+      151702
+    ],
+    "info": {
+      "seconds": 0.06154260199991768,
+      "ttft_seconds": 0.030501201000333822,
+      "prefill_and_first_token_seconds": 0.030501201000333822,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.497813465908955,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 69
+    }
+  },
+  {
+    "id": "train:169",
+    "codes": [
+      151715,
+      151720
+    ],
+    "info": {
+      "seconds": 0.08776070400017488,
+      "ttft_seconds": 0.030530201000146917,
+      "prefill_and_first_token_seconds": 0.030530201000146917,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.18386434085604,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 63
+    }
+  },
+  {
+    "id": "train:2184",
+    "codes": [
+      151699,
+      151691
+    ],
+    "info": {
+      "seconds": 0.09179400499988333,
+      "ttft_seconds": 0.03428550199987512,
+      "prefill_and_first_token_seconds": 0.03428550199987512,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.68187285219567,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 157
+    }
+  },
+  {
+    "id": "train:5341",
+    "codes": [
+      151699,
+      151684,
+      151702
+    ],
+    "info": {
+      "seconds": 0.1178104059999896,
+      "ttft_seconds": 0.03345340200030478,
+      "prefill_and_first_token_seconds": 0.03345340200030478,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.95285812019316,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 148
+    }
+  },
+  {
+    "id": "train:3549",
+    "codes": [
+      151706,
+      151718,
+      151671,
+      151684,
+      151720
+    ],
+    "info": {
+      "seconds": 0.16977280800028893,
+      "ttft_seconds": 0.03335780199995497,
+      "prefill_and_first_token_seconds": 0.03335780199995497,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.34134865690499,
+      "code_tokens": 5,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 142
+    }
+  },
+  {
+    "id": "train:3811",
+    "codes": [
+      151674
+    ],
+    "info": {
+      "seconds": 0.05950660300004529,
+      "ttft_seconds": 0.029415502000119886,
+      "prefill_and_first_token_seconds": 0.029415502000119886,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.60971554700372,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 106
+    }
+  },
+  {
+    "id": "train:2028",
+    "codes": [
+      151712
+    ],
+    "info": {
+      "seconds": 0.060171003000050405,
+      "ttft_seconds": 0.02973070200005168,
+      "prefill_and_first_token_seconds": 0.02973070200005168,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.23860165665386,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 104
+    }
+  },
+  {
+    "id": "train:6164",
+    "codes": [
+      151719,
+      151693
+    ],
+    "info": {
+      "seconds": 0.09138120399984473,
+      "ttft_seconds": 0.033018700999946304,
+      "prefill_and_first_token_seconds": 0.033018700999946304,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.829508352780046,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 211
+    }
+  },
+  {
+    "id": "train:5797",
+    "codes": [
+      151694,
+      151718,
+      151726,
+      151702,
+      151694,
+      151704,
+      151702
+    ],
+    "info": {
+      "seconds": 0.21879671099986808,
+      "ttft_seconds": 0.030144001999815373,
+      "prefill_and_first_token_seconds": 0.030144001999815373,
+      "generated_tokens": 8,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.5636209220934,
+      "code_tokens": 7,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 75
+    }
+  },
+  {
+    "id": "train:6990",
+    "codes": [],
+    "info": {
+      "seconds": 0.03584570199973314,
+      "ttft_seconds": 0.032533002000036504,
+      "prefill_and_first_token_seconds": 0.032533002000036504,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 27.897347358616237,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 179
+    }
+  },
+  {
+    "id": "train:2373",
+    "codes": [
+      151694
+    ],
+    "info": {
+      "seconds": 0.05925690300000497,
+      "ttft_seconds": 0.029542802000378288,
+      "prefill_and_first_token_seconds": 0.029542802000378288,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.75134201663952,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 95
+    }
+  },
+  {
+    "id": "train:3406",
+    "codes": [
+      151694,
+      151707
+    ],
+    "info": {
+      "seconds": 0.09086100500007888,
+      "ttft_seconds": 0.03292280200003006,
+      "prefill_and_first_token_seconds": 0.03292280200003006,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.017464422690416,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 129
+    }
+  },
+  {
+    "id": "train:5595",
+    "codes": [
+      151675,
+      151704
+    ],
+    "info": {
+      "seconds": 0.08860810399983166,
+      "ttft_seconds": 0.030723101999683422,
+      "prefill_and_first_token_seconds": 0.030723101999683422,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.85694834420224,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 69
+    }
+  },
+  {
+    "id": "train:1937",
+    "codes": [],
+    "info": {
+      "seconds": 0.03537990099994204,
+      "ttft_seconds": 0.03203860099984013,
+      "prefill_and_first_token_seconds": 0.03203860099984013,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 28.264635336363387,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 162
+    }
+  },
+  {
+    "id": "train:1120",
+    "codes": [
+      151671
+    ],
+    "info": {
+      "seconds": 0.05982560300026307,
+      "ttft_seconds": 0.029653401000359736,
+      "prefill_and_first_token_seconds": 0.029653401000359736,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.43050299035357,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 54
+    }
+  },
+  {
+    "id": "train:1258",
+    "codes": [
+      151712,
+      151715
+    ],
+    "info": {
+      "seconds": 0.0867156040003465,
+      "ttft_seconds": 0.029772401000172977,
+      "prefill_and_first_token_seconds": 0.029772401000172977,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.595849669547505,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 79
+    }
+  },
+  {
+    "id": "train:3837",
+    "codes": [
+      151726
+    ],
+    "info": {
+      "seconds": 0.0596573019997777,
+      "ttft_seconds": 0.029603300999951898,
+      "prefill_and_first_token_seconds": 0.029603300999951898,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.52481478306633,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 106
+    }
+  },
+  {
+    "id": "train:7160",
+    "codes": [],
+    "info": {
+      "seconds": 0.03309090099992318,
+      "ttft_seconds": 0.029759301000012783,
+      "prefill_and_first_token_seconds": 0.029759301000012783,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.21978760875449,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 100
+    }
+  },
+  {
+    "id": "train:665",
+    "codes": [
+      151726,
+      151685,
+      151682,
+      151704
+    ],
+    "info": {
+      "seconds": 0.14134480599977906,
+      "ttft_seconds": 0.0304741009999816,
+      "prefill_and_first_token_seconds": 0.0304741009999816,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.37448698332655,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 66
+    }
+  },
+  {
+    "id": "train:7313",
+    "codes": [],
+    "info": {
+      "seconds": 0.03280200100016373,
+      "ttft_seconds": 0.029463101000146708,
+      "prefill_and_first_token_seconds": 0.029463101000146708,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.485945049358683,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 88
+    }
+  },
+  {
+    "id": "train:2905",
+    "codes": [
+      151691
+    ],
+    "info": {
+      "seconds": 0.060221103000003495,
+      "ttft_seconds": 0.02964240100027382,
+      "prefill_and_first_token_seconds": 0.02964240100027382,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.210949324523064,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 109
+    }
+  },
+  {
+    "id": "train:5763",
+    "codes": [
+      151704,
+      151684,
+      151712
+    ],
+    "info": {
+      "seconds": 0.11211620599988237,
+      "ttft_seconds": 0.029377701999692363,
+      "prefill_and_first_token_seconds": 0.029377701999692363,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.67726863683023,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 69
+    }
+  },
+  {
+    "id": "train:7176",
+    "codes": [
+      151694,
+      151702,
+      151672,
+      151694
+    ],
+    "info": {
+      "seconds": 0.14677580700026738,
+      "ttft_seconds": 0.03378420200033361,
+      "prefill_and_first_token_seconds": 0.03378420200033361,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.065559591785394,
+      "code_tokens": 4,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 223
+    }
+  },
+  {
+    "id": "train:1884",
+    "codes": [
+      151714,
+      151700,
+      151683,
+      151706
+    ],
+    "info": {
+      "seconds": 0.14049560700004804,
+      "ttft_seconds": 0.03070220200015683,
+      "prefill_and_first_token_seconds": 0.03070220200015683,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.58830134808621,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 75
+    }
+  },
+  {
+    "id": "train:4406",
+    "codes": [],
+    "info": {
+      "seconds": 0.033256200999858265,
+      "ttft_seconds": 0.030019701000128407,
+      "prefill_and_first_token_seconds": 0.030019701000128407,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.06958010640668,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 81
+    }
+  },
+  {
+    "id": "train:6207",
+    "codes": [
+      151714,
+      151712,
+      151724,
+      151694
+    ],
+    "info": {
+      "seconds": 0.13814850600010686,
+      "ttft_seconds": 0.02953210100031356,
+      "prefill_and_first_token_seconds": 0.02953210100031356,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.192935738270904,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 85
+    }
+  },
+  {
+    "id": "train:4102",
+    "codes": [],
+    "info": {
+      "seconds": 0.03273310099984883,
+      "ttft_seconds": 0.029444301000239648,
+      "prefill_and_first_token_seconds": 0.029444301000239648,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.550115004521516,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 67
+    }
+  },
+  {
+    "id": "train:585",
+    "codes": [
+      151709
+    ],
+    "info": {
+      "seconds": 0.06000420200007284,
+      "ttft_seconds": 0.029881501000090793,
+      "prefill_and_first_token_seconds": 0.029881501000090793,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.33099905232591,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 87
+    }
+  },
+  {
+    "id": "train:966",
+    "codes": [
+      151713,
+      151702,
+      151681
+    ],
+    "info": {
+      "seconds": 0.11446570499992959,
+      "ttft_seconds": 0.03013050099980319,
+      "prefill_and_first_token_seconds": 0.03013050099980319,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.94496452018061,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 98
+    }
+  },
+  {
+    "id": "train:4185",
+    "codes": [
+      151726
+    ],
+    "info": {
+      "seconds": 0.06609050299994124,
+      "ttft_seconds": 0.03419420099999115,
+      "prefill_and_first_token_seconds": 0.03419420099999115,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.2615339453806,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 157
+    }
+  },
+  {
+    "id": "train:329",
+    "codes": [],
+    "info": {
+      "seconds": 0.033192502000019886,
+      "ttft_seconds": 0.029800602000250365,
+      "prefill_and_first_token_seconds": 0.029800602000250365,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.127285975591743,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 99
+    }
+  },
+  {
+    "id": "train:1745",
+    "codes": [
+      151702
+    ],
+    "info": {
+      "seconds": 0.059872402000110014,
+      "ttft_seconds": 0.029863301000204956,
+      "prefill_and_first_token_seconds": 0.029863301000204956,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.40437218463901,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 68
+    }
+  },
+  {
+    "id": "train:1917",
+    "codes": [
+      151712,
+      151706,
+      151706,
+      151702,
+      151718,
+      151702,
+      151686,
+      151719,
+      151674
+    ],
+    "info": {
+      "seconds": 0.26967211200008023,
+      "ttft_seconds": 0.029740700999809633,
+      "prefill_and_first_token_seconds": 0.029740700999809633,
+      "generated_tokens": 10,
+      "finish_reason": "stop",
+      "tokens_per_second": 37.08206950222952,
+      "code_tokens": 9,
+      "unique_codes": 7,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 59
+    }
+  },
+  {
+    "id": "train:4215",
+    "codes": [],
+    "info": {
+      "seconds": 0.032944702000349935,
+      "ttft_seconds": 0.029617401999985304,
+      "prefill_and_first_token_seconds": 0.029617401999985304,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.353894231290305,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 107
+    }
+  },
+  {
+    "id": "train:4082",
+    "codes": [
+      151673
+    ],
+    "info": {
+      "seconds": 0.06146240299995043,
+      "ttft_seconds": 0.030581502000131877,
+      "prefill_and_first_token_seconds": 0.030581502000131877,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.54021812329097,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 79
+    }
+  },
+  {
+    "id": "train:2190",
+    "codes": [],
+    "info": {
+      "seconds": 0.03278050099970642,
+      "ttft_seconds": 0.029519701000026544,
+      "prefill_and_first_token_seconds": 0.029519701000026544,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.505940101676785,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 97
+    }
+  },
+  {
+    "id": "train:2348",
+    "codes": [
+      151718,
+      151718
+    ],
+    "info": {
+      "seconds": 0.08731330399996295,
+      "ttft_seconds": 0.02999190099990301,
+      "prefill_and_first_token_seconds": 0.02999190099990301,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.35902505763924,
+      "code_tokens": 2,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 74
+    }
+  },
+  {
+    "id": "train:3328",
+    "codes": [
+      151699
+    ],
+    "info": {
+      "seconds": 0.07083860300008382,
+      "ttft_seconds": 0.039926202000060584,
+      "prefill_and_first_token_seconds": 0.039926202000060584,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 28.233193700864394,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 279
+    }
+  },
+  {
+    "id": "train:2549",
+    "codes": [
+      151689
+    ],
+    "info": {
+      "seconds": 0.07083920300010504,
+      "ttft_seconds": 0.04017100200007917,
+      "prefill_and_first_token_seconds": 0.04017100200007917,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 28.232954568913406,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 262
+    }
+  },
+  {
+    "id": "train:532",
+    "codes": [],
+    "info": {
+      "seconds": 0.03348890100005519,
+      "ttft_seconds": 0.030149001000154385,
+      "prefill_and_first_token_seconds": 0.030149001000154385,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.8606394995868,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 68
+    }
+  },
+  {
+    "id": "train:563",
+    "codes": [],
+    "info": {
+      "seconds": 0.03323810100027913,
+      "ttft_seconds": 0.029937200999938796,
+      "prefill_and_first_token_seconds": 0.029937200999938796,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.085954669660644,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 86
+    }
+  },
+  {
+    "id": "train:1941",
+    "codes": [],
+    "info": {
+      "seconds": 0.03346280100004151,
+      "ttft_seconds": 0.030152900999837584,
+      "prefill_and_first_token_seconds": 0.030152900999837584,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.88392991963702,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 58
+    }
+  },
+  {
+    "id": "train:4201",
+    "codes": [],
+    "info": {
+      "seconds": 0.0433035020000716,
+      "ttft_seconds": 0.040007801999763615,
+      "prefill_and_first_token_seconds": 0.040007801999763615,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 23.092820529811803,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 266
+    }
+  },
+  {
+    "id": "train:122",
+    "codes": [
+      151712
+    ],
+    "info": {
+      "seconds": 0.06517190299973663,
+      "ttft_seconds": 0.03342260099998384,
+      "prefill_and_first_token_seconds": 0.03342260099998384,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.68807120774243,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 140
+    }
+  },
+  {
+    "id": "train:2349",
+    "codes": [
+      151702,
+      151712,
+      151685,
+      151718,
+      151702
+    ],
+    "info": {
+      "seconds": 0.16771060800010673,
+      "ttft_seconds": 0.029454901999997674,
+      "prefill_and_first_token_seconds": 0.029454901999997674,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.77591227858515,
+      "code_tokens": 5,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 124
+    }
+  },
+  {
+    "id": "train:2964",
+    "codes": [
+      151712
+    ],
+    "info": {
+      "seconds": 0.06414050300008967,
+      "ttft_seconds": 0.03380430100014564,
+      "prefill_and_first_token_seconds": 0.03380430100014564,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 31.18154530215025,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 250
+    }
+  },
+  {
+    "id": "train:3502",
+    "codes": [
+      151718
+    ],
+    "info": {
+      "seconds": 0.06432720299972061,
+      "ttft_seconds": 0.03295480199994927,
+      "prefill_and_first_token_seconds": 0.03295480199994927,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 31.091045572254814,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 129
+    }
+  },
+  {
+    "id": "train:1",
+    "codes": [
+      151726
+    ],
+    "info": {
+      "seconds": 0.06391380300010496,
+      "ttft_seconds": 0.03340000099979079,
+      "prefill_and_first_token_seconds": 0.03340000099979079,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 31.29214514111632,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 148
+    }
+  },
+  {
+    "id": "train:6528",
+    "codes": [],
+    "info": {
+      "seconds": 0.033740601999852515,
+      "ttft_seconds": 0.030384302000129537,
+      "prefill_and_first_token_seconds": 0.030384302000129537,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.63788257258632,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 95
+    }
+  },
+  {
+    "id": "train:1834",
+    "codes": [],
+    "info": {
+      "seconds": 0.033982402000219736,
+      "ttft_seconds": 0.030652502000066306,
+      "prefill_and_first_token_seconds": 0.030652502000066306,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.42699577250407,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 72
+    }
+  },
+  {
+    "id": "train:6720",
+    "codes": [
+      151702
+    ],
+    "info": {
+      "seconds": 0.05963920300018799,
+      "ttft_seconds": 0.029669702000319376,
+      "prefill_and_first_token_seconds": 0.029669702000319376,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.53498872199375,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 54
+    }
+  },
+  {
+    "id": "train:6836",
+    "codes": [
+      151689,
+      151699,
+      151722,
+      151714,
+      151714,
+      151702,
+      151671,
+      151709,
+      151678,
+      151700,
+      151682,
+      151702
+    ],
+    "info": {
+      "seconds": 0.35407341700010875,
+      "ttft_seconds": 0.029455900999892037,
+      "prefill_and_first_token_seconds": 0.029455900999892037,
+      "generated_tokens": 13,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.71554930653268,
+      "code_tokens": 12,
+      "unique_codes": 10,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 125
+    }
+  },
+  {
+    "id": "train:5157",
+    "codes": [
+      151726
+    ],
+    "info": {
+      "seconds": 0.06047510300004433,
+      "ttft_seconds": 0.02991100200006258,
+      "prefill_and_first_token_seconds": 0.02991100200006258,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.071460829071,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 89
+    }
+  },
+  {
+    "id": "train:1442",
+    "codes": [
+      151709,
+      151731
+    ],
+    "info": {
+      "seconds": 0.0855401039998469,
+      "ttft_seconds": 0.029177300999890576,
+      "prefill_and_first_token_seconds": 0.029177300999890576,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.071269027278355,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 103
+    }
+  },
+  {
+    "id": "train:4140",
+    "codes": [
+      151726
+    ],
+    "info": {
+      "seconds": 0.07645980400002372,
+      "ttft_seconds": 0.04579160299999785,
+      "prefill_and_first_token_seconds": 0.04579160299999785,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 26.157535010152255,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 467
+    }
+  },
+  {
+    "id": "train:2168",
+    "codes": [
+      151715,
+      151712,
+      151691,
+      151684,
+      151702
+    ],
+    "info": {
+      "seconds": 0.1796782080000412,
+      "ttft_seconds": 0.040162901999792666,
+      "prefill_and_first_token_seconds": 0.040162901999792666,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.3930311682462,
+      "code_tokens": 5,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 263
+    }
+  },
+  {
+    "id": "train:3709",
+    "codes": [
+      151702,
+      151694,
+      151702
+    ],
+    "info": {
+      "seconds": 0.1187926059997153,
+      "ttft_seconds": 0.03412600100000418,
+      "prefill_and_first_token_seconds": 0.03412600100000418,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.67212939170293,
+      "code_tokens": 3,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 150
+    }
+  },
+  {
+    "id": "train:2805",
+    "codes": [
+      151699,
+      151722,
+      151706,
+      151714,
+      151702,
+      151702
+    ],
+    "info": {
+      "seconds": 0.20546990999991976,
+      "ttft_seconds": 0.04126160199984952,
+      "prefill_and_first_token_seconds": 0.04126160199984952,
+      "generated_tokens": 7,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.0682487280144,
+      "code_tokens": 6,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 314
+    }
+  },
+  {
+    "id": "train:6813",
+    "codes": [
+      151712,
+      151671,
+      151712,
+      151706,
+      151704
+    ],
+    "info": {
+      "seconds": 0.1674686080000356,
+      "ttft_seconds": 0.03072160100009569,
+      "prefill_and_first_token_seconds": 0.03072160100009569,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.827610151263244,
+      "code_tokens": 5,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 83
+    }
+  },
+  {
+    "id": "train:4416",
+    "codes": [],
+    "info": {
+      "seconds": 0.03409750199989503,
+      "ttft_seconds": 0.030785202000060963,
+      "prefill_and_first_token_seconds": 0.030785202000060963,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.32766159829182,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 89
+    }
+  },
+  {
+    "id": "train:5899",
+    "codes": [
+      151712,
+      151709,
+      151712,
+      151707,
+      151731
+    ],
+    "info": {
+      "seconds": 0.16587260900041656,
+      "ttft_seconds": 0.02967060200035121,
+      "prefill_and_first_token_seconds": 0.02967060200035121,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.17233753153863,
+      "code_tokens": 5,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 78
+    }
+  },
+  {
+    "id": "train:3866",
+    "codes": [
+      151683
+    ],
+    "info": {
+      "seconds": 0.06000600300012593,
+      "ttft_seconds": 0.02962100200011264,
+      "prefill_and_first_token_seconds": 0.02962100200011264,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.329998666896756,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 61
+    }
+  },
+  {
+    "id": "train:3742",
+    "codes": [
+      151702
+    ],
+    "info": {
+      "seconds": 0.06217170299987629,
+      "ttft_seconds": 0.031661901000006765,
+      "prefill_and_first_token_seconds": 0.031661901000006765,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.16897565125375,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 89
+    }
+  },
+  {
+    "id": "train:1151",
+    "codes": [
+      151718,
+      151699,
+      151706
+    ],
+    "info": {
+      "seconds": 0.11780700600002092,
+      "ttft_seconds": 0.03210880200003885,
+      "prefill_and_first_token_seconds": 0.03210880200003885,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.953838025552486,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 188
+    }
+  },
+  {
+    "id": "train:3844",
+    "codes": [
+      151709,
+      151677
+    ],
+    "info": {
+      "seconds": 0.0864208050002162,
+      "ttft_seconds": 0.029518501999973523,
+      "prefill_and_first_token_seconds": 0.029518501999973523,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.71386317209721,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 111
+    }
+  },
+  {
+    "id": "train:6209",
+    "codes": [
+      151707
+    ],
+    "info": {
+      "seconds": 0.05966990299975805,
+      "ttft_seconds": 0.029433201999836456,
+      "prefill_and_first_token_seconds": 0.029433201999836456,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.51773506332178,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 57
+    }
+  },
+  {
+    "id": "train:1512",
+    "codes": [
+      151731
+    ],
+    "info": {
+      "seconds": 0.06026070300003994,
+      "ttft_seconds": 0.030024201000287576,
+      "prefill_and_first_token_seconds": 0.030024201000287576,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.1891249260513,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 59
+    }
+  },
+  {
+    "id": "train:786",
+    "codes": [],
+    "info": {
+      "seconds": 0.036956001999897126,
+      "ttft_seconds": 0.03363240199996653,
+      "prefill_and_first_token_seconds": 0.03363240199996653,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 27.05920407739949,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 139
+    }
+  },
+  {
+    "id": "train:870",
+    "codes": [
+      151723,
+      151726,
+      151709,
+      151704,
+      151691,
+      151706,
+      151712,
+      151707,
+      151704,
+      151708,
+      151717
+    ],
+    "info": {
+      "seconds": 0.3231524160000845,
+      "ttft_seconds": 0.030280201000095985,
+      "prefill_and_first_token_seconds": 0.030280201000095985,
+      "generated_tokens": 12,
+      "finish_reason": "stop",
+      "tokens_per_second": 37.1341800520435,
+      "code_tokens": 11,
+      "unique_codes": 10,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 51
+    }
+  },
+  {
+    "id": "train:5193",
+    "codes": [
+      151712
+    ],
+    "info": {
+      "seconds": 0.061061302999860345,
+      "ttft_seconds": 0.030044101999919803,
+      "prefill_and_first_token_seconds": 0.030044101999919803,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.753968581452874,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 124
+    }
+  },
+  {
+    "id": "train:3305",
+    "codes": [
+      151701,
+      151671,
+      151676,
+      151709,
+      151712
+    ],
+    "info": {
+      "seconds": 0.180959109000014,
+      "ttft_seconds": 0.04372440200040728,
+      "prefill_and_first_token_seconds": 0.04372440200040728,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.15666192852185,
+      "code_tokens": 5,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 364
+    }
+  },
+  {
+    "id": "train:5605",
+    "codes": [],
+    "info": {
+      "seconds": 0.03295450099994923,
+      "ttft_seconds": 0.029700301000048057,
+      "prefill_and_first_token_seconds": 0.029700301000048057,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.344868520434904,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 77
+    }
+  },
+  {
+    "id": "train:2052",
+    "codes": [
+      151706
+    ],
+    "info": {
+      "seconds": 0.06072400300035952,
+      "ttft_seconds": 0.030805901000348968,
+      "prefill_and_first_token_seconds": 0.030805901000348968,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.93590509815631,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 88
+    }
+  },
+  {
+    "id": "train:2784",
+    "codes": [
+      151694,
+      151727
+    ],
+    "info": {
+      "seconds": 0.08925220399987666,
+      "ttft_seconds": 0.030460100999789574,
+      "prefill_and_first_token_seconds": 0.030460100999789574,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.61261532548984,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 100
+    }
+  },
+  {
+    "id": "train:3428",
+    "codes": [],
+    "info": {
+      "seconds": 0.033448901000156184,
+      "ttft_seconds": 0.030187101000137773,
+      "prefill_and_first_token_seconds": 0.030187101000137773,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.89634846284877,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 82
+    }
+  },
+  {
+    "id": "train:6446",
+    "codes": [
+      151704,
+      151699,
+      151700
+    ],
+    "info": {
+      "seconds": 0.14367580699990867,
+      "ttft_seconds": 0.05874790299958477,
+      "prefill_and_first_token_seconds": 0.05874790299958477,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 27.840456118005605,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 542
+    }
+  },
+  {
+    "id": "train:2181",
+    "codes": [
+      151691,
+      151674,
+      151684
+    ],
+    "info": {
+      "seconds": 0.1179375059996346,
+      "ttft_seconds": 0.03330100199991648,
+      "prefill_and_first_token_seconds": 0.03330100199991648,
+      "generated_tokens": 4,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.916267485022054,
+      "code_tokens": 3,
+      "unique_codes": 3,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 160
+    }
+  },
+  {
+    "id": "train:6564",
+    "codes": [],
+    "info": {
+      "seconds": 0.032838001000072836,
+      "ttft_seconds": 0.02952330100015388,
+      "prefill_and_first_token_seconds": 0.02952330100015388,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.45252358685847,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 115
+    }
+  },
+  {
+    "id": "train:3063",
+    "codes": [
+      151682,
+      151694
+    ],
+    "info": {
+      "seconds": 0.0921947049996561,
+      "ttft_seconds": 0.03425140199988164,
+      "prefill_and_first_token_seconds": 0.03425140199988164,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.539829700753316,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 144
+    }
+  },
+  {
+    "id": "train:827",
+    "codes": [
+      151726,
+      151709,
+      151702,
+      151709,
+      151701,
+      151702,
+      151679,
+      151704,
+      151705,
+      151702,
+      151709,
+      151685
+    ],
+    "info": {
+      "seconds": 0.3578070190001199,
+      "ttft_seconds": 0.02994540200006668,
+      "prefill_and_first_token_seconds": 0.02994540200006668,
+      "generated_tokens": 13,
+      "finish_reason": "stop",
+      "tokens_per_second": 36.33243427232947,
+      "code_tokens": 12,
+      "unique_codes": 8,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 77
+    }
+  },
+  {
+    "id": "train:1280",
+    "codes": [],
+    "info": {
+      "seconds": 0.032974200999888126,
+      "ttft_seconds": 0.029729300999861152,
+      "prefill_and_first_token_seconds": 0.029729300999861152,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.32673938038386,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 72
+    }
+  },
+  {
+    "id": "train:4881",
+    "codes": [
+      151731
+    ],
+    "info": {
+      "seconds": 0.060208802999568434,
+      "ttft_seconds": 0.030063600999710616,
+      "prefill_and_first_token_seconds": 0.030063600999710616,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.217733958509946,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 55
+    }
+  },
+  {
+    "id": "train:1842",
+    "codes": [
+      151706,
+      151691,
+      151709,
+      151678
+    ],
+    "info": {
+      "seconds": 0.14067000700015342,
+      "ttft_seconds": 0.02984670100022413,
+      "prefill_and_first_token_seconds": 0.02984670100022413,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.54417964871891,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 100
+    }
+  },
+  {
+    "id": "train:1226",
+    "codes": [],
+    "info": {
+      "seconds": 0.03330720200028736,
+      "ttft_seconds": 0.02998920200025168,
+      "prefill_and_first_token_seconds": 0.02998920200025168,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.023536651063406,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 93
+    }
+  },
+  {
+    "id": "train:3023",
+    "codes": [],
+    "info": {
+      "seconds": 0.0354313020002337,
+      "ttft_seconds": 0.0321306010000626,
+      "prefill_and_first_token_seconds": 0.0321306010000626,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 28.223631183336252,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 172
+    }
+  },
+  {
+    "id": "train:5240",
+    "codes": [],
+    "info": {
+      "seconds": 0.03369830199972057,
+      "ttft_seconds": 0.030337302000134514,
+      "prefill_and_first_token_seconds": 0.030337302000134514,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 29.675085706344852,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 94
+    }
+  },
+  {
+    "id": "train:6281",
+    "codes": [],
+    "info": {
+      "seconds": 0.035773102000348445,
+      "ttft_seconds": 0.03247520200011422,
+      "prefill_and_first_token_seconds": 0.03247520200011422,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 27.95396384664264,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 200
+    }
+  },
+  {
+    "id": "train:59",
+    "codes": [
+      151712,
+      151694
+    ],
+    "info": {
+      "seconds": 0.08859850499993627,
+      "ttft_seconds": 0.02996910100000605,
+      "prefill_and_first_token_seconds": 0.02996910100000605,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.860616496882855,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 99
+    }
+  },
+  {
+    "id": "train:2260",
+    "codes": [
+      151702,
+      151682,
+      151712,
+      151705
+    ],
+    "info": {
+      "seconds": 0.1418732080001064,
+      "ttft_seconds": 0.03010160200028622,
+      "prefill_and_first_token_seconds": 0.03010160200028622,
+      "generated_tokens": 5,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.24273589412492,
+      "code_tokens": 4,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 83
+    }
+  },
+  {
+    "id": "train:500",
+    "codes": [
+      151724
+    ],
+    "info": {
+      "seconds": 0.06246340400002737,
+      "ttft_seconds": 0.03196490199979962,
+      "prefill_and_first_token_seconds": 0.03196490199979962,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 32.01874812969085,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 161
+    }
+  },
+  {
+    "id": "train:5050",
+    "codes": [],
+    "info": {
+      "seconds": 0.03293600200004221,
+      "ttft_seconds": 0.029611101999762468,
+      "prefill_and_first_token_seconds": 0.029611101999762468,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.361912171329067,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 63
+    }
+  },
+  {
+    "id": "train:5621",
+    "codes": [
+      151685,
+      151693,
+      151723,
+      151702,
+      151727,
+      151695,
+      151704,
+      151702,
+      151694,
+      151702,
+      151696,
+      151718,
+      151700
+    ],
+    "info": {
+      "seconds": 0.3735126199999286,
+      "ttft_seconds": 0.02971320200003902,
+      "prefill_and_first_token_seconds": 0.02971320200003902,
+      "generated_tokens": 14,
+      "finish_reason": "stop",
+      "tokens_per_second": 37.48199993885796,
+      "code_tokens": 13,
+      "unique_codes": 11,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 67
+    }
+  },
+  {
+    "id": "train:1714",
+    "codes": [
+      151712
+    ],
+    "info": {
+      "seconds": 0.06051940299994385,
+      "ttft_seconds": 0.029895002000102977,
+      "prefill_and_first_token_seconds": 0.029895002000102977,
+      "generated_tokens": 2,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.04725263072829,
+      "code_tokens": 1,
+      "unique_codes": 1,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 72
+    }
+  },
+  {
+    "id": "train:5678",
+    "codes": [
+      151694,
+      151712,
+      151712,
+      151694,
+      151726,
+      151678
+    ],
+    "info": {
+      "seconds": 0.19710880999991787,
+      "ttft_seconds": 0.033409700999982306,
+      "prefill_and_first_token_seconds": 0.033409700999982306,
+      "generated_tokens": 7,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.51337964042762,
+      "code_tokens": 6,
+      "unique_codes": 4,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 151
+    }
+  },
+  {
+    "id": "train:2855",
+    "codes": [
+      151699,
+      151705,
+      151720,
+      151726,
+      151715
+    ],
+    "info": {
+      "seconds": 0.16778530900000987,
+      "ttft_seconds": 0.029996001000199612,
+      "prefill_and_first_token_seconds": 0.029996001000199612,
+      "generated_tokens": 6,
+      "finish_reason": "stop",
+      "tokens_per_second": 35.75998420695847,
+      "code_tokens": 5,
+      "unique_codes": 5,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 94
+    }
+  },
+  {
+    "id": "train:7299",
+    "codes": [
+      151708,
+      151726
+    ],
+    "info": {
+      "seconds": 0.0870251050000661,
+      "ttft_seconds": 0.029942401999960566,
+      "prefill_and_first_token_seconds": 0.029942401999960566,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 34.47281103536412,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 90
+    }
+  },
+  {
+    "id": "train:4646",
+    "codes": [],
+    "info": {
+      "seconds": 0.03298080100012157,
+      "ttft_seconds": 0.029645700999935798,
+      "prefill_and_first_token_seconds": 0.029645700999935798,
+      "generated_tokens": 1,
+      "finish_reason": "stop",
+      "tokens_per_second": 30.32067050149309,
+      "code_tokens": 0,
+      "unique_codes": 0,
+      "empty_abstract": true,
+      "forced_closure": false,
+      "code_prefill_tokens": 59
+    }
+  },
+  {
+    "id": "train:5428",
+    "codes": [
+      151702,
+      151692
+    ],
+    "info": {
+      "seconds": 0.08977400499998112,
+      "ttft_seconds": 0.03232460199978959,
+      "prefill_and_first_token_seconds": 0.03232460199978959,
+      "generated_tokens": 3,
+      "finish_reason": "stop",
+      "tokens_per_second": 33.41724589429458,
+      "code_tokens": 2,
+      "unique_codes": 2,
+      "empty_abstract": false,
+      "forced_closure": false,
+      "code_prefill_tokens": 181
+    }
+  }
+]

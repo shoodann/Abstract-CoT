@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" style="font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+<rect x="0" y="0" width="920" height="440" fill="#ffffff"/>
+
+<text x="460" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Şekil 1. Dört Koşulda Doğruluk Karşılaştırması: Elle Değerlendirme vs. Regex Eşleşme (N=25)</text>
+<text x="460" y="50" text-anchor="middle" font-size="11.5" fill="#475569">Hata çubukları %95 Wilson güven aralığını gösterir; açık kesikli barlar yalnızca naif \boxed{} + normalize regex skorudur.</text>
+<line x1="85" y1="340.0" x2="880" y2="340.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75" y="344.0" text-anchor="end" font-size="11" fill="#475569">0%</text>
+<line x1="85" y1="289.0" x2="880" y2="289.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75" y="293.0" text-anchor="end" font-size="11" fill="#475569">20%</text>
+<line x1="85" y1="238.0" x2="880" y2="238.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75" y="242.0" text-anchor="end" font-size="11" fill="#475569">40%</text>
+<line x1="85" y1="187.0" x2="880" y2="187.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75" y="191.0" text-anchor="end" font-size="11" fill="#475569">60%</text>
+<line x1="85" y1="136.0" x2="880" y2="136.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75" y="140.0" text-anchor="end" font-size="11" fill="#475569">80%</text>
+<line x1="85" y1="85.0" x2="880" y2="85.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75" y="89.0" text-anchor="end" font-size="11" fill="#475569">100%</text>
+<line x1="85" y1="340" x2="880" y2="340" stroke="#334155" stroke-width="1.5"/>
+<line x1="85" y1="85" x2="85" y2="340" stroke="#334155" stroke-width="1.5"/>
+<rect x="124.4" y="176.8" width="54" height="163.2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2" rx="3"/>
+<text x="151.4" y="170.8" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">64% (16/25)</text>
+<rect x="190.4" y="136.0" width="54" height="204.0" fill="#1b7837" fill-opacity="0.88" stroke="#1b7837" stroke-width="1.5" rx="3"/>
+<line x1="217.4" y1="107.6" x2="217.4" y2="184.8" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="211.4" y1="107.6" x2="223.4" y2="107.6" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="211.4" y1="184.8" x2="223.4" y2="184.8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="217.4" y="99.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b7837">80% (20/25)</text>
+<text x="184.4" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">original_text</text>
+<text x="184.4" y="376" text-anchor="middle" font-size="10.5" fill="#475569">95% GA: [60.9%, 91.1%]</text>
+<rect x="323.1" y="217.6" width="54" height="122.4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2" rx="3"/>
+<text x="350.1" y="211.6" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">48% (12/25)</text>
+<rect x="389.1" y="166.6" width="54" height="173.4" fill="#2166ac" fill-opacity="0.88" stroke="#2166ac" stroke-width="1.5" rx="3"/>
+<rect x="389.1" y="156.4" width="54" height="10.2" fill="#f59e0b" fill-opacity="0.85" stroke="#b45309" stroke-width="1.2" rx="2"/>
+<line x1="416.1" y1="128.9" x2="416.1" y2="216.6" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="410.1" y1="128.9" x2="422.1" y2="128.9" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="410.1" y1="216.6" x2="422.1" y2="216.6" stroke="#0f172a" stroke-width="1.5"/>
+<text x="416.1" y="120.9" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2166ac">68%–72%</text>
+<text x="383.1" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">original_direct</text>
+<text x="383.1" y="376" text-anchor="middle" font-size="10.5" fill="#475569">95% GA: [48.4%, 82.8%] | 5 sınır</text>
+<rect x="521.9" y="268.6" width="54" height="71.4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2" rx="3"/>
+<text x="548.9" y="262.6" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">28% (7/25)</text>
+<rect x="587.9" y="268.6" width="54" height="71.4" fill="#d95f02" fill-opacity="0.88" stroke="#d95f02" stroke-width="1.5" rx="3"/>
+<line x1="614.9" y1="218.7" x2="614.9" y2="303.6" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="608.9" y1="218.7" x2="620.9" y2="218.7" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="608.9" y1="303.6" x2="620.9" y2="303.6" stroke="#0f172a" stroke-width="1.5"/>
+<text x="614.9" y="210.7" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d95f02">28% (7/25)</text>
+<text x="581.9" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">trained_abstract</text>
+<text x="581.9" y="376" text-anchor="middle" font-size="10.5" fill="#475569">95% GA: [14.3%, 47.6%]</text>
+<rect x="720.6" y="309.4" width="54" height="30.6" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2" rx="3"/>
+<text x="747.6" y="303.4" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">12% (3/25)</text>
+<rect x="786.6" y="309.4" width="54" height="30.6" fill="#b2182b" fill-opacity="0.88" stroke="#b2182b" stroke-width="1.5" rx="3"/>
+<line x1="813.6" y1="263.6" x2="813.6" y2="329.4" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="807.6" y1="263.6" x2="819.6" y2="263.6" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="807.6" y1="329.4" x2="819.6" y2="329.4" stroke="#0f172a" stroke-width="1.5"/>
+<text x="813.6" y="255.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b2182b">12% (3/25)</text>
+<text x="780.6" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">trained_direct</text>
+<text x="780.6" y="376" text-anchor="middle" font-size="10.5" fill="#475569">95% GA: [4.2%, 30.0%]</text>
+<rect x="90" y="394" width="790" height="34" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<rect x="104" y="405" width="14" height="12" fill="#cbd5e1" stroke="#64748b" stroke-dasharray="3,2"/>
+<text x="124" y="415" font-size="10.5" fill="#334155">Naif Regex Exact-Match</text>
+<rect x="265" y="405" width="14" height="12" fill="#2166ac"/>
+<text x="285" y="415" font-size="10.5" fill="#334155">Elle Doğrulama (Kesin)</text>
+<rect x="425" y="405" width="14" height="12" fill="#f59e0b"/>
+<text x="445" y="415" font-size="10.5" fill="#334155">Kesilme Öncesi Doğru (Q14: 3.75)</text>
+<text x="650" y="415" font-size="10.5" font-weight="600" fill="#991b1b">McNemar: abs vs text p=0.00098 | abs vs dir p=0.125</text>
+</svg>

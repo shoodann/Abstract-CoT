@@ -1,0 +1,42 @@
+[
+  {
+    "condition": "original_direct",
+    "n": 25,
+    "mean_seconds": 4.1463697690000485,
+    "mean_tokens": 596.28,
+    "mean_shared_preparation_seconds": 0.0,
+    "cost_scope": "whole question generation",
+    "accuracy": null,
+    "review": "original_direct/manual-review.csv"
+  },
+  {
+    "condition": "original_text",
+    "n": 25,
+    "mean_seconds": 5.92310476400009,
+    "mean_tokens": 858.6,
+    "mean_shared_preparation_seconds": 0.0,
+    "cost_scope": "whole question generation",
+    "accuracy": null,
+    "review": "original_text/manual-review.csv"
+  },
+  {
+    "condition": "trained_abstract",
+    "n": 25,
+    "mean_seconds": 0.10855266947997734,
+    "mean_tokens": 5.68,
+    "mean_shared_preparation_seconds": 0.0,
+    "cost_scope": "whole question generation",
+    "accuracy": null,
+    "review": "trained_abstract/manual-review.csv"
+  },
+  {
+    "condition": "trained_direct",
+    "n": 25,
+    "mean_seconds": 0.09172213456018653,
+    "mean_tokens": 4.92,
+    "mean_shared_preparation_seconds": 0.0,
+    "cost_scope": "whole question generation",
+    "accuracy": null,
+    "review": "trained_direct/manual-review.csv"
+  }
+]

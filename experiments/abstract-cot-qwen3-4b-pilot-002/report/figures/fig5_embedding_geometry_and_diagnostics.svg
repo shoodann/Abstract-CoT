@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" style="font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+<rect x="0" y="0" width="920" height="430" fill="#ffffff"/>
+
+<text x="460" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Şekil 5. Sözlük (Vocabulary) Geometrisi ve Pre-LM-Head Aktivasyon Kayması</text>
+<text x="460" y="49" text-anchor="middle" font-size="11.5" fill="#475569">Sol: 66 yeni token normları ve SVD spektrumu (efektif rank=62.18/64). Sağ: Q01–Q03 konum-0 tahmin vektörleri (diagnostics/*.pt).</text>
+<rect x="65" y="80" width="390" height="290" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="260.0" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">A. Yeni Token Embedding Normları ve Altuzay Rankı</text>
+<rect x="337.7" y="127" width="65.4" height="10" fill="#64748b" fill-opacity="0.25" stroke="#64748b" stroke-width="1"/>
+<circle cx="377.8" cy="132" r="5" fill="#64748b"/>
+<text x="227" y="136" text-anchor="end" font-size="10" font-weight="600" fill="#1e293b">Orijinal Sözlük (151,669)</text>
+<text x="409.1" y="136" font-size="9.5" font-weight="700" fill="#64748b">1.099</text>
+<rect x="381.0" y="155" width="14.3" height="10" fill="#d95f02" fill-opacity="0.25" stroke="#d95f02" stroke-width="1"/>
+<circle cx="388.1" cy="160" r="5" fill="#d95f02"/>
+<text x="227" y="164" text-anchor="end" font-size="10" font-weight="600" fill="#1e293b">64 Kod Tokenı (ort.)</text>
+<text x="401.3" y="164" font-size="9.5" font-weight="700" fill="#d95f02">1.178</text>
+<circle cx="392.4" cy="188" r="5" fill="#b2182b"/>
+<text x="227" y="192" text-anchor="end" font-size="10" font-weight="600" fill="#1e293b">&lt;endabstract&gt; (151,734)</text>
+<text x="398.4" y="192" font-size="9.5" font-weight="700" fill="#b2182b">1.210</text>
+<circle cx="399.4" cy="216" r="5" fill="#2166ac"/>
+<text x="227" y="220" text-anchor="end" font-size="10" font-weight="600" fill="#1e293b">&lt;beginabstract&gt; (151,733)</text>
+<text x="405.4" y="220" font-size="9.5" font-weight="700" fill="#2166ac">1.265</text>
+<text x="260.0" y="252" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">64 Kod Embedding İlk-10 Tekil Değer Varyansı (Efektif Rank = 62.18 / 64)</text>
+<rect x="100" y="281.6" width="22" height="50.4" fill="#3b82f6" rx="2"/>
+<text x="111" y="277.6" text-anchor="middle" font-size="8.5" fill="#1e293b">2.16%</text>
+<text x="111" y="346" text-anchor="middle" font-size="9" fill="#475569">PC1</text>
+<rect x="133" y="282.3" width="22" height="49.7" fill="#3b82f6" rx="2"/>
+<text x="144" y="278.3" text-anchor="middle" font-size="8.5" fill="#1e293b">2.13%</text>
+<text x="144" y="346" text-anchor="middle" font-size="9" fill="#475569">PC2</text>
+<rect x="166" y="284.4" width="22" height="47.6" fill="#3b82f6" rx="2"/>
+<text x="177" y="280.4" text-anchor="middle" font-size="8.5" fill="#1e293b">2.04%</text>
+<text x="177" y="346" text-anchor="middle" font-size="9" fill="#475569">PC3</text>
+<rect x="199" y="284.9" width="22" height="47.1" fill="#3b82f6" rx="2"/>
+<text x="210" y="280.9" text-anchor="middle" font-size="8.5" fill="#1e293b">2.02%</text>
+<text x="210" y="346" text-anchor="middle" font-size="9" fill="#475569">PC4</text>
+<rect x="232" y="285.3" width="22" height="46.7" fill="#3b82f6" rx="2"/>
+<text x="243" y="281.3" text-anchor="middle" font-size="8.5" fill="#1e293b">2.00%</text>
+<text x="243" y="346" text-anchor="middle" font-size="9" fill="#475569">PC5</text>
+<rect x="265" y="286.3" width="22" height="45.7" fill="#3b82f6" rx="2"/>
+<text x="276" y="282.3" text-anchor="middle" font-size="8.5" fill="#1e293b">1.96%</text>
+<text x="276" y="346" text-anchor="middle" font-size="9" fill="#475569">PC6</text>
+<rect x="298" y="287.2" width="22" height="44.8" fill="#3b82f6" rx="2"/>
+<text x="309" y="283.2" text-anchor="middle" font-size="8.5" fill="#1e293b">1.92%</text>
+<text x="309" y="346" text-anchor="middle" font-size="9" fill="#475569">PC7</text>
+<rect x="331" y="287.2" width="22" height="44.8" fill="#3b82f6" rx="2"/>
+<text x="342" y="283.2" text-anchor="middle" font-size="8.5" fill="#1e293b">1.92%</text>
+<text x="342" y="346" text-anchor="middle" font-size="9" fill="#475569">PC8</text>
+<rect x="364" y="287.7" width="22" height="44.3" fill="#3b82f6" rx="2"/>
+<text x="375" y="283.7" text-anchor="middle" font-size="8.5" fill="#1e293b">1.90%</text>
+<text x="375" y="346" text-anchor="middle" font-size="9" fill="#475569">PC9</text>
+<rect x="397" y="288.1" width="22" height="43.9" fill="#3b82f6" rx="2"/>
+<text x="408" y="284.1" text-anchor="middle" font-size="8.5" fill="#1e293b">1.88%</text>
+<text x="408" y="346" text-anchor="middle" font-size="9" fill="#475569">PC10</text>
+<text x="260.0" y="362" text-anchor="middle" font-size="9.5" fill="#475569">Orijinal sözlükle maks. kosinüs benzerliği: 0.070–0.110 (tamamen ortogonal/izotropik)</text>
+<rect x="485" y="80" width="405" height="290" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="687.5" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">B. İlk Cevap Tahmin Konumu Vektör Benzerliği (Q01–Q03)</text>
+<line x1="527" y1="295.0" x2="874" y2="295.0" stroke="#e2e8f0"/>
+<text x="521" y="298.0" text-anchor="end" font-size="9.5" fill="#475569">0.00</text>
+<line x1="527" y1="253.8" x2="874" y2="253.8" stroke="#e2e8f0"/>
+<text x="521" y="256.8" text-anchor="end" font-size="9.5" fill="#475569">0.25</text>
+<line x1="527" y1="212.5" x2="874" y2="212.5" stroke="#e2e8f0"/>
+<text x="521" y="215.5" text-anchor="end" font-size="9.5" fill="#475569">0.50</text>
+<line x1="527" y1="171.2" x2="874" y2="171.2" stroke="#e2e8f0"/>
+<text x="521" y="174.2" text-anchor="end" font-size="9.5" fill="#475569">0.75</text>
+<line x1="527" y1="130.0" x2="874" y2="130.0" stroke="#e2e8f0"/>
+<text x="521" y="133.0" text-anchor="end" font-size="9.5" fill="#475569">1.00</text>
+<rect x="539.0" y="141.1" width="18" height="153.9" fill="#d95f02" rx="2"/>
+<text x="548.0" y="137.1" text-anchor="middle" font-size="8" font-weight="700" fill="#d95f02">0.93</text>
+<rect x="561.0" y="148.3" width="18" height="146.7" fill="#1b7837" rx="2"/>
+<text x="570.0" y="144.3" text-anchor="middle" font-size="8" font-weight="700" fill="#1b7837">0.89</text>
+<rect x="583.0" y="236.6" width="18" height="58.4" fill="#2166ac" rx="2"/>
+<text x="592.0" y="232.6" text-anchor="middle" font-size="8" font-weight="700" fill="#2166ac">0.35</text>
+<rect x="605.0" y="251.2" width="18" height="43.8" fill="#b2182b" rx="2"/>
+<text x="614.0" y="247.2" text-anchor="middle" font-size="8" font-weight="700" fill="#b2182b">0.27</text>
+<text x="579.0" y="310" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Q01 (test:2960)</text>
+<text x="579.0" y="323" text-anchor="middle" font-size="8.5" fill="#64748b">L2(abs,dir)=43.7</text>
+<rect x="654.7" y="142.5" width="18" height="152.5" fill="#d95f02" rx="2"/>
+<text x="663.7" y="138.5" text-anchor="middle" font-size="8" font-weight="700" fill="#d95f02">0.92</text>
+<rect x="676.7" y="166.2" width="18" height="128.8" fill="#1b7837" rx="2"/>
+<text x="685.7" y="162.2" text-anchor="middle" font-size="8" font-weight="700" fill="#1b7837">0.78</text>
+<rect x="698.7" y="217.4" width="18" height="77.6" fill="#2166ac" rx="2"/>
+<text x="707.7" y="213.4" text-anchor="middle" font-size="8" font-weight="700" fill="#2166ac">0.47</text>
+<rect x="720.7" y="236.7" width="18" height="58.3" fill="#b2182b" rx="2"/>
+<text x="729.7" y="232.7" text-anchor="middle" font-size="8" font-weight="700" fill="#b2182b">0.35</text>
+<text x="694.7" y="310" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Q02 (test:4223)</text>
+<text x="694.7" y="323" text-anchor="middle" font-size="8.5" fill="#64748b">L2(abs,dir)=41.7</text>
+<rect x="770.3" y="149.6" width="18" height="145.4" fill="#d95f02" rx="2"/>
+<text x="779.3" y="145.6" text-anchor="middle" font-size="8" font-weight="700" fill="#d95f02">0.88</text>
+<rect x="792.3" y="160.6" width="18" height="134.4" fill="#1b7837" rx="2"/>
+<text x="801.3" y="156.6" text-anchor="middle" font-size="8" font-weight="700" fill="#1b7837">0.81</text>
+<rect x="814.3" y="225.2" width="18" height="69.8" fill="#2166ac" rx="2"/>
+<text x="823.3" y="221.2" text-anchor="middle" font-size="8" font-weight="700" fill="#2166ac">0.42</text>
+<rect x="836.3" y="252.4" width="18" height="42.6" fill="#b2182b" rx="2"/>
+<text x="845.3" y="248.4" text-anchor="middle" font-size="8" font-weight="700" fill="#b2182b">0.26</text>
+<text x="810.3" y="310" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Q03 (test:81)</text>
+<text x="810.3" y="323" text-anchor="middle" font-size="8.5" fill="#64748b">L2(abs,dir)=53.8</text>
+<rect x="505" y="334" width="10" height="10" fill="#d95f02" rx="2"/>
+<text x="519" y="343" font-size="9.5" fill="#334155">trained_abs vs trained_dir</text>
+<rect x="700" y="334" width="10" height="10" fill="#1b7837" rx="2"/>
+<text x="714" y="343" font-size="9.5" fill="#334155">orig_dir vs orig_text</text>
+<rect x="505" y="350" width="10" height="10" fill="#2166ac" rx="2"/>
+<text x="519" y="359" font-size="9.5" fill="#334155">trained_dir vs orig_dir</text>
+<rect x="700" y="350" width="10" height="10" fill="#b2182b" rx="2"/>
+<text x="714" y="359" font-size="9.5" fill="#334155">trained_abs vs orig_dir</text>
+<rect x="65" y="384" width="825" height="32" fill="#f1f5f9" stroke="#cbd5e1" rx="4"/>
+<text x="477" y="404" text-anchor="middle" font-size="10.5" fill="#1e293b">Bulgular: 0 abstract kod üretilse bile &lt;beginabstract&gt;&lt;endabstract&gt; ayıracı L2=41.7–53.8 temsil kayması yaratır; LoRA ise orijinal durumdan cos=0.26–0.35'e uzaklaşır.</text>
+</svg>

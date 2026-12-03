@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="380" viewBox="0 0 920 380" style="font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+<rect x="0" y="0" width="920" height="380" fill="#ffffff"/>
+
+<text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Şekil 7. NVIDIA GeForce RTX 5090 Donanım Telemetrisi: Eğitim ve vLLM Değerlendirme</text>
+<text x="460" y="47" text-anchor="middle" font-size="11.5" fill="#475569">Eğitim (HF LoRA + grad checkpointing) vs. vLLM 0.11.2 (gpu_memory_utilization=0.80, BF16, chunked prefill).</text>
+<rect x="65" y="75" width="260" height="250" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="195.0" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Tepe VRAM (MiB / 32,607)</text>
+<text x="174" y="133" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">Eğitim (HF LoRA)</text>
+<rect x="180" y="119" width="67.8" height="20" fill="#7c3aed" fill-opacity="0.88" rx="2"/>
+<text x="242.8" y="133" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">17695</text>
+<text x="174" y="171" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM original_direct</text>
+<rect x="180" y="157" width="110.0" height="20" fill="#2166ac" fill-opacity="0.88" rx="2"/>
+<text x="285.0" y="171" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">28703</text>
+<text x="174" y="209" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM original_text</text>
+<rect x="180" y="195" width="110.2" height="20" fill="#1b7837" fill-opacity="0.88" rx="2"/>
+<text x="285.2" y="209" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">28733</text>
+<text x="174" y="247" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM trained_abstract</text>
+<rect x="180" y="233" width="110.2" height="20" fill="#d95f02" fill-opacity="0.88" rx="2"/>
+<text x="285.2" y="247" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">28733</text>
+<text x="174" y="285" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM trained_direct</text>
+<rect x="180" y="271" width="110.1" height="20" fill="#b2182b" fill-opacity="0.88" rx="2"/>
+<text x="285.1" y="285" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">28713</text>
+<rect x="360" y="75" width="260" height="250" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="490.0" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Tepe Güç Tüketimi (Watt)</text>
+<text x="469" y="133" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">Eğitim (HF LoRA)</text>
+<rect x="475" y="119" width="104.9" height="20" fill="#7c3aed" fill-opacity="0.88" rx="2"/>
+<text x="574.9" y="133" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">503.7</text>
+<text x="469" y="171" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM original_direct</text>
+<rect x="475" y="157" width="99.5" height="20" fill="#2166ac" fill-opacity="0.88" rx="2"/>
+<text x="569.5" y="171" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">477.8</text>
+<text x="469" y="209" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM original_text</text>
+<rect x="475" y="195" width="100.7" height="20" fill="#1b7837" fill-opacity="0.88" rx="2"/>
+<text x="570.7" y="209" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">483.5</text>
+<text x="469" y="247" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM trained_abstract</text>
+<rect x="475" y="233" width="52.5" height="20" fill="#d95f02" fill-opacity="0.88" rx="2"/>
+<text x="522.5" y="247" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">252.1</text>
+<text x="469" y="285" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM trained_direct</text>
+<rect x="475" y="271" width="48.7" height="20" fill="#b2182b" fill-opacity="0.88" rx="2"/>
+<text x="518.7" y="285" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">233.9</text>
+<rect x="655" y="75" width="240" height="250" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="775.0" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Tepe Sıcaklık (°C)</text>
+<text x="764" y="133" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">Eğitim (HF LoRA)</text>
+<rect x="770" y="119" width="79.1" height="20" fill="#7c3aed" fill-opacity="0.88" rx="2"/>
+<text x="844.1" y="133" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">64</text>
+<text x="764" y="171" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM original_direct</text>
+<rect x="770" y="157" width="79.1" height="20" fill="#2166ac" fill-opacity="0.88" rx="2"/>
+<text x="844.1" y="171" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">64</text>
+<text x="764" y="209" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM original_text</text>
+<rect x="770" y="195" width="80.3" height="20" fill="#1b7837" fill-opacity="0.88" rx="2"/>
+<text x="845.3" y="209" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">65</text>
+<text x="764" y="247" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM trained_abstract</text>
+<rect x="770" y="233" width="61.8" height="20" fill="#d95f02" fill-opacity="0.88" rx="2"/>
+<text x="826.8" y="247" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">50</text>
+<text x="764" y="285" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM trained_direct</text>
+<rect x="770" y="271" width="59.3" height="20" fill="#b2182b" fill-opacity="0.88" rx="2"/>
+<text x="824.3" y="285" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">48</text>
+<text x="460" y="358" text-anchor="middle" font-size="10.5" fill="#475569">Not: vLLM motor yükleme (~40–58s) ve post-timing HF tanı replay süreleri (~4–21s) soru üretim gecikmelerinden ayrı kaydedilmiştir.</text>
+</svg>

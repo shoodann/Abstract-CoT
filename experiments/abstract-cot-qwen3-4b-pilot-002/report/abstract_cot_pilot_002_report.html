@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Abstract-CoT Qwen3-4B LoRA Pilotu (pilot-002) — Bilimsel Rapor</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 13mm 15mm 13mm;
+    @bottom-center {
+      content: "Sayfa " counter(page) " / " counter(pages);
+      font-size: 9px;
+      color: #64748b;
+    }
+  }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #0f172a;
+    font-size: 10.2px;
+    line-height: 1.48;
+    margin: 0;
+    padding: 0;
+  }
+  .header-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+  .header-banner h1 {
+    margin: 0 0 6px 0;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .header-banner code {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    padding: 1px 5px;
+  }
+  .header-meta {
+    font-size: 9.5px;
+    color: #cbd5e1;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 13.5px;
+    color: #1e3a8a;
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 3px;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11.3px;
+    color: #0f172a;
+    margin-top: 11px;
+    margin-bottom: 5px;
+    page-break-after: avoid;
+  }
+  p { margin: 5px 0 7px 0; }
+  ul, ol { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin-bottom: 3px; }
+  code {
+    font-family: Consolas, 'Courier New', monospace;
+    background: #f1f5f9;
+    padding: 1px 3px;
+    border-radius: 3px;
+    font-size: 9.2px;
+  }
+  .callout {
+    background: #fff7ed;
+    border-left: 4px solid #d95f02;
+    padding: 9px 12px;
+    border-radius: 4px;
+    margin: 9px 0;
+    page-break-inside: avoid;
+  }
+  .callout-blue {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 9px 12px;
+    border-radius: 4px;
+    margin: 9px 0;
+    page-break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9px;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    text-align: left;
+    padding: 5px 6px;
+    border: 1px solid #cbd5e1;
+  }
+  td {
+    padding: 4px 6px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  tr { page-break-inside: avoid; }
+  .num { text-align: right; }
+  .cell-ok { background: #f0fdf4; color: #166534; }
+  .cell-warn { background: #fffbeb; color: #92400e; }
+  .cell-cap { background: #fff7ed; color: #9a3412; }
+  .cell-bad { background: #fef2f2; color: #991b1b; }
+  .meta { font-size: 8px; color: #475569; }
+  .fig-box {
+    margin: 10px 0 12px 0;
+    text-align: center;
+    page-break-inside: avoid;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 6px;
+    background: #ffffff;
+  }
+  .fig-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .page-break { page-break-before: always; }
+  .notes-list {
+    font-size: 8.5px;
+    line-height: 1.38;
+  }
+  .notes-list li { margin-bottom: 2.5px; }
+</style>
+</head>
+<body>
+
+<div class="header-banner">
+  <h1>Abstract-CoT Qwen3-4B LoRA Pilotu (<code>pilot-002</code>): Bilimsel Deney Değerlendirme Raporu</h1>
+  <div class="header-meta">
+    <b>Model:</b> Qwen/Qwen3-4B (rev <code>1cfa9a72</code>, BF16) &nbsp;|&nbsp;
+    <b>Veri Seti:</b> SevenAIGmbH/MATH-lighteval (Level 4–5, Seed 67: 1000 Train / 50 Val / 25 Test)<br>
+    <b>Donanım:</b> NVIDIA GeForce RTX 5090 (32.6 GB VRAM) · WSL2 Linux &nbsp;|&nbsp;
+    <b>Eğitim:</b> PyTorch 2.9.1+cu128 + PEFT 0.17.1 &nbsp;|&nbsp;
+    <b>Çıkarım:</b> vLLM 0.11.2 &nbsp;|&nbsp; <b>Tarih:</b> 2026-12-03
+  </div>
+</div>
+
+<h2>Yönetici Özeti (Gerçekçi Değerlendirme)</h2>
+<p>Bu rapor, <code>Qwen/Qwen3-4B</code> taban modeli üzerinde rank-16 LoRA (<code>33,030,144</code> parametre) ve 66 yeni token satırı (<code>168,960</code> parametre; toplam eğitilebilir oran <b>%0.819</b>) kullanılarak <b>Abstract-CoT warm-up</b> mekanizmasının (bottlenecked SFT + self-distillation, RL/GRPO olmadan) öğrenilip öğrenilemediğini dondurulmuş 25 MATH Level 4–5 test sorusu ve 4 deneysel koşul üzerinden inceler.</p>
+
+<div class="callout">
+  <b>Temel Bilimsel Bulgu: Gerçek bir Abstract-CoT hızlanması veya doğruluk artışı gözlenmemiştir.</b>
+  <code>comparison.json</code> özetinde görülen <b>54.6× hızlanma</b> (<code>0.109 s</code> vs <code>5.923 s</code>) ve <b>151× token azalması</b> (<code>5.68</code> vs <code>858.60</code>), latent akıl yürütmeden değil; modelin <b>tüm akıl yürütme sürecini terk ederek 2–10 tokenlık tek atımlık tahminlere (CoT amputasyonu) çökmesinden</b> kaynaklanmaktadır:
+  <ul>
+    <li><b>%100 Boş Abstract Üretimi:</b> <code>trained_abstract</code> koşulunda 25/25 test sorusunun ve 20/20 validasyon probe'unun tamamında model <code>&lt;beginabstract&gt;</code> sonrası <b>0 adet</b> <code>&lt;token_k&gt;</code> basıp ilk adımda <code>&lt;endabstract&gt;</code> ile kapanmıştır.</li>
+    <li><b>Katastrofik Doğruluk Çöküşü:</b> Tüm 100 cevabın elle değerlendirilmesinde <code>original_text</code> <b>%80.0 (20/25)</b> ve <code>original_direct</code> <b>%68.0–%72.0 (17–18/25)</b> doğruluk alırken; <code>trained_abstract</code> <b>%28.0 (7/25)</b> (McNemar <i>p</i> = 0.000977) ve <code>trained_direct</code> <b>%12.0 (3/25)</b> seviyesine düşmüştür.</li>
+    <li><b>Regex Yanılgısı:</b> Naif <code>\boxed{}</code> + string normalizasyonu, taban modelin doğru bildiği format dışı veya eşdeğer cevapları (<code>1995^2</code>, <code>**Answer: 24**</code>, <code>841/435</code>) kaçırarak <code>original_direct</code>'i %48.0, <code>original_text</code>'i %64.0 göstermektedir.</li>
+    <li><b>Şablon Kayması Artefaktı:</b> <code>trained_abstract</code> (7/25) vs <code>trained_direct</code> (3/25) farkı (McNemar <i>p</i> = 0.125, anlamsız) 0 kod tokenı üretildiğinden latent reasoning kanıtı değildir; eğitimdeki <code>&lt;beginabstract&gt;&lt;endabstract&gt;</code> sınırının <code>trained_direct</code>'te eksik kalmasından kaynaklanan temsil kaymasıdır (<code>diagnostics/*.pt</code> kosinüs = 0.88–0.93, <i>L</i><sub>2</sub> = 41.7–53.8).</li>
+  </ul>
+</div>
+
+<table>
+  <tr>
+    <th>Koşul</th>
+    <th class="num">Elle Doğruluk (Kesin)</th>
+    <th class="num">Kesilme Öncesi Eşdeğer</th>
+    <th class="num">Naif Regex EM</th>
+    <th>%95 Wilson GA</th>
+    <th class="num">Sınıra Takılan</th>
+    <th class="num">Ort. Abstract Tok</th>
+    <th class="num">Ort. Normal Tok</th>
+    <th class="num">Ort. Toplam Tok</th>
+    <th class="num">Ort. Süre (s)</th>
+    <th class="num">Batch Wall (s)</th>
+  </tr>
+  <tr>
+    <td><b>original_text</b></td>
+    <td class="num"><b>20/25 (%80.0)</b></td>
+    <td class="num">20/25 (%80.0)</td>
+    <td class="num">16/25 (%64.0)</td>
+    <td>[%60.9, %91.1]</td>
+    <td class="num">0 / 25</td>
+    <td class="num">0.00</td>
+    <td class="num">858.60</td>
+    <td class="num">858.60</td>
+    <td class="num">5.923</td>
+    <td class="num">148.30</td>
+  </tr>
+  <tr>
+    <td><b>original_direct</b></td>
+    <td class="num"><b>17/25 (%68.0)</b></td>
+    <td class="num"><b>18/25 (%72.0)</b></td>
+    <td class="num">12/25 (%48.0)</td>
+    <td>[%48.4, %82.8]</td>
+    <td class="num"><b>5 / 25</b></td>
+    <td class="num">0.00</td>
+    <td class="num">596.28</td>
+    <td class="num">596.28</td>
+    <td class="num">4.146</td>
+    <td class="num">103.90</td>
+  </tr>
+  <tr>
+    <td><b>trained_abstract</b></td>
+    <td class="num"><b>7/25 (%28.0)</b></td>
+    <td class="num">7/25 (%28.0)</td>
+    <td class="num">7/25 (%28.0)</td>
+    <td>[%14.3, %47.6]</td>
+    <td class="num">0 / 25</td>
+    <td class="num"><b>0.00</b></td>
+    <td class="num">4.68</td>
+    <td class="num">5.68*</td>
+    <td class="num">0.109</td>
+    <td class="num">2.99</td>
+  </tr>
+  <tr>
+    <td><b>trained_direct</b></td>
+    <td class="num"><b>3/25 (%12.0)</b></td>
+    <td class="num">3/25 (%12.0)</td>
+    <td class="num">3/25 (%12.0)</td>
+    <td>[%4.2, %30.0]</td>
+    <td class="num">0 / 25</td>
+    <td class="num">0.00</td>
+    <td class="num">4.92</td>
+    <td class="num">4.92</td>
+    <td class="num">0.092</td>
+    <td class="num">2.54</td>
+  </tr>
+</table>
+<p class="meta">*<code>trained_abstract</code> toplam 5.68 tokenının 1.00 adedi abstract evresinde üretilen <code>&lt;endabstract&gt;</code> durma tokenıdır.</p>
+
+<div class="fig-box"><svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" style="font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+<rect x="0" y="0" width="920" height="440" fill="#ffffff"/>
+
+<text x="460" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Şekil 1. Dört Koşulda Doğruluk Karşılaştırması: Elle Değerlendirme vs. Regex Eşleşme (N=25)</text>
+<text x="460" y="50" text-anchor="middle" font-size="11.5" fill="#475569">Hata çubukları %95 Wilson güven aralığını gösterir; açık kesikli barlar yalnızca naif \boxed{} + normalize regex skorudur.</text>
+<line x1="85" y1="340.0" x2="880" y2="340.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75" y="344.0" text-anchor="end" font-size="11" fill="#475569">0%</text>
+<line x1="85" y1="289.0" x2="880" y2="289.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75" y="293.0" text-anchor="end" font-size="11" fill="#475569">20%</text>
+<line x1="85" y1="238.0" x2="880" y2="238.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75" y="242.0" text-anchor="end" font-size="11" fill="#475569">40%</text>
+<line x1="85" y1="187.0" x2="880" y2="187.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75" y="191.0" text-anchor="end" font-size="11" fill="#475569">60%</text>
+<line x1="85" y1="136.0" x2="880" y2="136.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75" y="140.0" text-anchor="end" font-size="11" fill="#475569">80%</text>
+<line x1="85" y1="85.0" x2="880" y2="85.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75" y="89.0" text-anchor="end" font-size="11" fill="#475569">100%</text>
+<line x1="85" y1="340" x2="880" y2="340" stroke="#334155" stroke-width="1.5"/>
+<line x1="85" y1="85" x2="85" y2="340" stroke="#334155" stroke-width="1.5"/>
+<rect x="124.4" y="176.8" width="54" height="163.2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2" rx="3"/>
+<text x="151.4" y="170.8" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">64% (16/25)</text>
+<rect x="190.4" y="136.0" width="54" height="204.0" fill="#1b7837" fill-opacity="0.88" stroke="#1b7837" stroke-width="1.5" rx="3"/>
+<line x1="217.4" y1="107.6" x2="217.4" y2="184.8" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="211.4" y1="107.6" x2="223.4" y2="107.6" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="211.4" y1="184.8" x2="223.4" y2="184.8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="217.4" y="99.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b7837">80% (20/25)</text>
+<text x="184.4" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">original_text</text>
+<text x="184.4" y="376" text-anchor="middle" font-size="10.5" fill="#475569">95% GA: [60.9%, 91.1%]</text>
+<rect x="323.1" y="217.6" width="54" height="122.4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2" rx="3"/>
+<text x="350.1" y="211.6" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">48% (12/25)</text>
+<rect x="389.1" y="166.6" width="54" height="173.4" fill="#2166ac" fill-opacity="0.88" stroke="#2166ac" stroke-width="1.5" rx="3"/>
+<rect x="389.1" y="156.4" width="54" height="10.2" fill="#f59e0b" fill-opacity="0.85" stroke="#b45309" stroke-width="1.2" rx="2"/>
+<line x1="416.1" y1="128.9" x2="416.1" y2="216.6" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="410.1" y1="128.9" x2="422.1" y2="128.9" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="410.1" y1="216.6" x2="422.1" y2="216.6" stroke="#0f172a" stroke-width="1.5"/>
+<text x="416.1" y="120.9" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2166ac">68%–72%</text>
+<text x="383.1" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">original_direct</text>
+<text x="383.1" y="376" text-anchor="middle" font-size="10.5" fill="#475569">95% GA: [48.4%, 82.8%] | 5 sınır</text>
+<rect x="521.9" y="268.6" width="54" height="71.4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2" rx="3"/>
+<text x="548.9" y="262.6" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">28% (7/25)</text>
+<rect x="587.9" y="268.6" width="54" height="71.4" fill="#d95f02" fill-opacity="0.88" stroke="#d95f02" stroke-width="1.5" rx="3"/>
+<line x1="614.9" y1="218.7" x2="614.9" y2="303.6" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="608.9" y1="218.7" x2="620.9" y2="218.7" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="608.9" y1="303.6" x2="620.9" y2="303.6" stroke="#0f172a" stroke-width="1.5"/>
+<text x="614.9" y="210.7" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d95f02">28% (7/25)</text>
+<text x="581.9" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">trained_abstract</text>
+<text x="581.9" y="376" text-anchor="middle" font-size="10.5" fill="#475569">95% GA: [14.3%, 47.6%]</text>
+<rect x="720.6" y="309.4" width="54" height="30.6" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2" rx="3"/>
+<text x="747.6" y="303.4" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">12% (3/25)</text>
+<rect x="786.6" y="309.4" width="54" height="30.6" fill="#b2182b" fill-opacity="0.88" stroke="#b2182b" stroke-width="1.5" rx="3"/>
+<line x1="813.6" y1="263.6" x2="813.6" y2="329.4" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="807.6" y1="263.6" x2="819.6" y2="263.6" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="807.6" y1="329.4" x2="819.6" y2="329.4" stroke="#0f172a" stroke-width="1.5"/>
+<text x="813.6" y="255.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b2182b">12% (3/25)</text>
+<text x="780.6" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">trained_direct</text>
+<text x="780.6" y="376" text-anchor="middle" font-size="10.5" fill="#475569">95% GA: [4.2%, 30.0%]</text>
+<rect x="90" y="394" width="790" height="34" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<rect x="104" y="405" width="14" height="12" fill="#cbd5e1" stroke="#64748b" stroke-dasharray="3,2"/>
+<text x="124" y="415" font-size="10.5" fill="#334155">Naif Regex Exact-Match</text>
+<rect x="265" y="405" width="14" height="12" fill="#2166ac"/>
+<text x="285" y="415" font-size="10.5" fill="#334155">Elle Doğrulama (Kesin)</text>
+<rect x="425" y="405" width="14" height="12" fill="#f59e0b"/>
+<text x="445" y="415" font-size="10.5" fill="#334155">Kesilme Öncesi Doğru (Q14: 3.75)</text>
+<text x="650" y="415" font-size="10.5" font-weight="600" fill="#991b1b">McNemar: abs vs text p=0.00098 | abs vs dir p=0.125</text>
+</svg></div>
+
+<h2>1. Deney Mimarisi, Protokol ve Eğitim Sözleşmesi</h2>
+<ul>
+  <li><b>Dondurulmuş Taban + Bağlı Yeni Satırlar (<code>modeling.py</code>):</b> Qwen3-4B (<code>4,055,667,200</code> parametre) ağırlıkları ve <code>151,669</code> orijinal sözlük embeddingi tamamen dondurulmuştur. Yalnızca rank-16 LoRA (<code>33,030,144</code> param, <code>lr=1e-4</code>) ile 66 yeni token satırı (<code>TokenRows</code>/<code>TokenHead</code>, <code>168,960</code> param, <code>lr=1e-3</code>) eğitilmiştir.</li>
+  <li><b>Dikkat Darboğazı (<code>allowed_edge</code>) ve Kapanış Öğrenimi:</b> <code>bottleneck=True</code> iken hem <code>ANSWER</code> hem ilk cevap tokenını öngören <code>END</code> (<code>&lt;endabstract&gt;</code>) konumlarının referans <code>COT</code> çözümüne doğrudan dikkat atması engellenmiştir (<code>smoke.json</code>: <code>layer1_end_delta=0.0</code>). Ancak <code>config.json</code>'da <b><code>supervise_end: true</code></b> etkin olduğundan <code>&lt;endabstract&gt;</code> cross-entropy hedefidir.</li>
+  <li><b>Eğitim Verisi ve Cevap Hedefi:</b> 1000 eğitim örneği 4 ayrık 250'şer örneklik faza bölünmüştür (2 iterasyon × [Bottleneck SFT → Self-Distillation], 128 güncelleme, effective batch=8, 400.85 s). Kritik nokta: <code>make_batch()</code> içindeki <code>answer</code> hedefi yalnızca kısa <code>gold</code> stringidir (2–15 token). Önceki 25 güncellemeli deneme (<code>b313ab02</code>) eksik <code>save_adapter</code> import'u ile kesilmiş, düzeltme sonrası temiz <code>3909e303</code> koşusu tam olarak tamamlanmıştır.</li>
+</ul>
+
+<h2>2. Doğruluk, Gizli Doğrular ve 1024-Token Sınırı Analizi</h2>
+<p>100 test cevabının tamamı <code>gold</code> ve <code>reference_solution</code> ile karşılaştırıldığında naif regex'in neden yetersiz kaldığı açıkça görülür:</p>
+<ul>
+  <li><b>Format ve Eşdeğerlik Kaçırmaları:</b> <code>original_direct</code>, Q02 (<code>**Answer: 24**</code>), Q13 (<code>**Answer:** (0,1]</code>), Q21 (<code>**Answer: $3800**</code>) ve Q24'te (<code>**Answer: 1**</code>) doğru sonucu yazmasına rağmen <code>\boxed{}</code> kullanmamıştır; Q01'de ise <code>original_direct</code> ve <code>original_text</code> <code>1995^2</code> (=<code>3980025</code>) yazmıştır. <code>original_text</code> ayrıca Q22'de <code>**1093**</code> (kutusuz) ve Q25'te <code>841/435</code> (=<code>29/15</code>, sadeleşmemiş) üretmiştir.</li>
+  <li><b>1024-Token Sınırına Takılanlar (5/25 <code>original_direct</code>):</b> Qwen3-4B <code>DIRECT</code> talimatına rağmen uzun CoT yazdığından 5 soru 1024 sınırında kesilmiştir: Q07 (yanlış varsayım + kesilme), Q08 (<i>f</i>(±1) = −4 adımından önce kesilme), Q11 (576 yolunda kesilme), <b>Q14</b> (kesilmeden hemen önce <code>4 - 0.25 = 3.75</code> doğru değerini üretti!) ve Q25 (<code>\frac{841}{43</code> tam son rakamda kesilme).</li>
+  <li><b>Zorluk Seviyesi:</b> Level 4'te (n=16) <code>original_text</code> %81.2, <code>original_direct</code> %75.0, <code>trained_abstract</code> %37.5, <code>trained_direct</code> %12.5; Level 5'te (n=9) sırasıyla %77.8, %55.6, %11.1, %11.1 başarı elde edilmiştir.</li>
+</ul>
+
+<div class="page-break"></div>
+<h2>3. Hızlanma Yanılsaması, Token Maliyeti ve Donanım Telemetrisi</h2>
+<div class="fig-box"><svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" style="font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+<rect x="0" y="0" width="920" height="440" fill="#ffffff"/>
+
+<text x="460" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Şekil 2. Hızlanma Yanılsaması: Token Bütçesi, Gecikme ve Doğruluk Ödünleşimi</text>
+<text x="460" y="49" text-anchor="middle" font-size="11.5" fill="#475569">Sol: Üretilen ortalama token (log ölçek) vs doğruluk. Sağ: Soru başına ortalama gecikme bileşenleri ve 25 soruluk toplu süre.</text>
+<rect x="75" y="80" width="390" height="290" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="117.3" y1="80" x2="117.3" y2="370" stroke="#e2e8f0"/>
+<text x="117.3" y="386" text-anchor="middle" font-size="10.5" fill="#475569">5</text>
+<line x1="159.5" y1="80" x2="159.5" y2="370" stroke="#e2e8f0"/>
+<text x="159.5" y="386" text-anchor="middle" font-size="10.5" fill="#475569">10</text>
+<line x1="257.6" y1="80" x2="257.6" y2="370" stroke="#e2e8f0"/>
+<text x="257.6" y="386" text-anchor="middle" font-size="10.5" fill="#475569">50</text>
+<line x1="299.9" y1="80" x2="299.9" y2="370" stroke="#e2e8f0"/>
+<text x="299.9" y="386" text-anchor="middle" font-size="10.5" fill="#475569">100</text>
+<line x1="398.0" y1="80" x2="398.0" y2="370" stroke="#e2e8f0"/>
+<text x="398.0" y="386" text-anchor="middle" font-size="10.5" fill="#475569">500</text>
+<line x1="440.3" y1="80" x2="440.3" y2="370" stroke="#e2e8f0"/>
+<text x="440.3" y="386" text-anchor="middle" font-size="10.5" fill="#475569">1000</text>
+<line x1="75" y1="370.0" x2="465" y2="370.0" stroke="#e2e8f0"/>
+<text x="67" y="374.0" text-anchor="end" font-size="10.5" fill="#475569">0%</text>
+<line x1="75" y1="312.0" x2="465" y2="312.0" stroke="#e2e8f0"/>
+<text x="67" y="316.0" text-anchor="end" font-size="10.5" fill="#475569">20%</text>
+<line x1="75" y1="254.0" x2="465" y2="254.0" stroke="#e2e8f0"/>
+<text x="67" y="258.0" text-anchor="end" font-size="10.5" fill="#475569">40%</text>
+<line x1="75" y1="196.0" x2="465" y2="196.0" stroke="#e2e8f0"/>
+<text x="67" y="200.0" text-anchor="end" font-size="10.5" fill="#475569">60%</text>
+<line x1="75" y1="138.0" x2="465" y2="138.0" stroke="#e2e8f0"/>
+<text x="67" y="142.0" text-anchor="end" font-size="10.5" fill="#475569">80%</text>
+<line x1="75" y1="80.0" x2="465" y2="80.0" stroke="#e2e8f0"/>
+<text x="67" y="84.0" text-anchor="end" font-size="10.5" fill="#475569">100%</text>
+<text x="270.0" y="406" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Ortalama Üretilen Toplam Token (Log Ölçek)</text>
+<text x="20" y="225.0" text-anchor="middle" transform="rotate(-90 20 225.0)" font-size="11.5" font-weight="600" fill="#1e293b">Doğruluk (%)</text>
+<rect x="77" y="242.4" width="118" height="125.6" fill="#fee2e2" fill-opacity="0.45" stroke="#ef4444" stroke-dasharray="4,2" rx="4"/>
+<text x="136" y="254.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Akıl Yürütme</text>
+<text x="136" y="265.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Çöküş Bölgesi</text>
+<line x1="431.0" y1="138.0" x2="135.0" y2="282.8" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="266.0" y="207.4" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">-151× token / -52 puan doğruluk</text>
+<circle cx="431.0" cy="138.0" r="8" fill="#1b7837" stroke="#ffffff" stroke-width="2"/>
+<text x="416.0" y="124.0" text-anchor="end" font-size="10.5" font-weight="700" fill="#1b7837">original_text (858.6 tok, 80%)</text>
+<circle cx="408.8" cy="172.8" r="8" fill="#2166ac" stroke="#ffffff" stroke-width="2"/>
+<text x="394.8" y="190.8" text-anchor="end" font-size="10.5" font-weight="700" fill="#2166ac">original_direct (596.3 tok, 68%)</text>
+<circle cx="125.0" cy="288.8" r="8" fill="#d95f02" stroke="#ffffff" stroke-width="2"/>
+<text x="167.0" y="282.8" text-anchor="start" font-size="10.5" font-weight="700" fill="#d95f02">trained_abstract (5.7 tok, 28%)</text>
+<circle cx="116.3" cy="335.2" r="8" fill="#b2182b" stroke="#ffffff" stroke-width="2"/>
+<text x="132.3" y="349.2" text-anchor="start" font-size="10.5" font-weight="700" fill="#b2182b">trained_direct (4.9 tok, 12%)</text>
+<rect x="535" y="80" width="355" height="290" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="712.5" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Soru Başına Ortalama Uçtan Uca Süre (s)</text>
+<text x="642" y="142" text-anchor="end" font-size="11" font-weight="700" fill="#1e293b">original_text</text>
+<text x="642" y="156" text-anchor="end" font-size="9.5" fill="#64748b">TTFT 64ms | 145 tok/s</text>
+<rect x="650" y="128" width="200.5" height="34" fill="#1b7837" fill-opacity="0.88" rx="3"/>
+<text x="844.5" y="149" text-anchor="end" font-size="11" font-weight="700" fill="#ffffff">5.923 s</text>
+<text x="642" y="200" text-anchor="end" font-size="11" font-weight="700" fill="#1e293b">original_direct</text>
+<text x="642" y="214" text-anchor="end" font-size="9.5" fill="#64748b">TTFT 64ms | 144 tok/s</text>
+<rect x="650" y="186" width="140.3" height="34" fill="#2166ac" fill-opacity="0.88" rx="3"/>
+<text x="784.3" y="207" text-anchor="end" font-size="11" font-weight="700" fill="#ffffff">4.146 s</text>
+<text x="642" y="258" text-anchor="end" font-size="11" font-weight="700" fill="#1e293b">trained_abstract</text>
+<text x="642" y="272" text-anchor="end" font-size="9.5" fill="#64748b">TTFT 64ms | 49 tok/s</text>
+<rect x="650" y="244" width="4.0" height="34" fill="#d95f02" fill-opacity="0.88" rx="3"/>
+<text x="660.0" y="265" text-anchor="start" font-size="11" font-weight="700" fill="#d95f02">0.109 s (abs=0.02s)</text>
+<text x="642" y="316" text-anchor="end" font-size="11" font-weight="700" fill="#1e293b">trained_direct</text>
+<text x="642" y="330" text-anchor="end" font-size="9.5" fill="#64748b">TTFT 64ms | 51 tok/s</text>
+<rect x="650" y="302" width="4.0" height="34" fill="#b2182b" fill-opacity="0.88" rx="3"/>
+<text x="660.0" y="323" text-anchor="start" font-size="11" font-weight="700" fill="#b2182b">0.092 s (abs=0.02s)</text>
+<text x="712.5" y="358" text-anchor="middle" font-size="10" fill="#475569">25 soruluk batch: orig_text 148.3s | orig_dir 103.9s | tr_abs 2.99s | tr_dir 2.54s</text>
+</svg></div>
+
+<table>
+  <tr>
+    <th>Donanım / Zamanlama Kalemi (RTX 5090)</th>
+    <th class="num">Eğitim (HF LoRA)</th>
+    <th class="num">vLLM <code>original_text</code></th>
+    <th class="num">vLLM <code>original_direct</code></th>
+    <th class="num">vLLM <code>trained_abstract</code></th>
+    <th class="num">vLLM <code>trained_direct</code></th>
+  </tr>
+  <tr><td>Tepe VRAM Kullanımı (MiB / 32,607)</td><td class="num">17,280</td><td class="num">28,057</td><td class="num">28,030</td><td class="num">28,055</td><td class="num">28,043</td></tr>
+  <tr><td>Tepe Güç (W) / Tepe Sıcaklık (°C)</td><td class="num">503.7 / 64</td><td class="num">483.5 / 65</td><td class="num">477.8 / 64</td><td class="num">252.1 / 50</td><td class="num">233.9 / 48</td></tr>
+  <tr><td>Motor Yükleme / HF Tanı Replay (s)</td><td class="num">400.85 (toplam)</td><td class="num">40.13 / 4.06</td><td class="num">40.51 / 4.06</td><td class="num">57.54 / 21.30</td><td class="num">55.54 / 21.19</td></tr>
+  <tr><td>TTFT / İlk Normal Cevaba Q2A (ms)</td><td class="num">—</td><td class="num">64.30 / 84.83</td><td class="num">63.52 / 78.55</td><td class="num">64.37 / 83.47</td><td class="num">63.52 / 65.24</td></tr>
+</table>
+
+<div class="fig-box"><svg xmlns="http://www.w3.org/2000/svg" width="920" height="380" viewBox="0 0 920 380" style="font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+<rect x="0" y="0" width="920" height="380" fill="#ffffff"/>
+
+<text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Şekil 7. NVIDIA GeForce RTX 5090 Donanım Telemetrisi: Eğitim ve vLLM Değerlendirme</text>
+<text x="460" y="47" text-anchor="middle" font-size="11.5" fill="#475569">Eğitim (HF LoRA + grad checkpointing) vs. vLLM 0.11.2 (gpu_memory_utilization=0.80, BF16, chunked prefill).</text>
+<rect x="65" y="75" width="260" height="250" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="195.0" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Tepe VRAM (MiB / 32,607)</text>
+<text x="174" y="133" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">Eğitim (HF LoRA)</text>
+<rect x="180" y="119" width="67.8" height="20" fill="#7c3aed" fill-opacity="0.88" rx="2"/>
+<text x="242.8" y="133" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">17695</text>
+<text x="174" y="171" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM original_direct</text>
+<rect x="180" y="157" width="110.0" height="20" fill="#2166ac" fill-opacity="0.88" rx="2"/>
+<text x="285.0" y="171" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">28703</text>
+<text x="174" y="209" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM original_text</text>
+<rect x="180" y="195" width="110.2" height="20" fill="#1b7837" fill-opacity="0.88" rx="2"/>
+<text x="285.2" y="209" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">28733</text>
+<text x="174" y="247" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM trained_abstract</text>
+<rect x="180" y="233" width="110.2" height="20" fill="#d95f02" fill-opacity="0.88" rx="2"/>
+<text x="285.2" y="247" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">28733</text>
+<text x="174" y="285" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM trained_direct</text>
+<rect x="180" y="271" width="110.1" height="20" fill="#b2182b" fill-opacity="0.88" rx="2"/>
+<text x="285.1" y="285" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">28713</text>
+<rect x="360" y="75" width="260" height="250" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="490.0" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Tepe Güç Tüketimi (Watt)</text>
+<text x="469" y="133" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">Eğitim (HF LoRA)</text>
+<rect x="475" y="119" width="104.9" height="20" fill="#7c3aed" fill-opacity="0.88" rx="2"/>
+<text x="574.9" y="133" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">503.7</text>
+<text x="469" y="171" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM original_direct</text>
+<rect x="475" y="157" width="99.5" height="20" fill="#2166ac" fill-opacity="0.88" rx="2"/>
+<text x="569.5" y="171" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">477.8</text>
+<text x="469" y="209" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM original_text</text>
+<rect x="475" y="195" width="100.7" height="20" fill="#1b7837" fill-opacity="0.88" rx="2"/>
+<text x="570.7" y="209" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">483.5</text>
+<text x="469" y="247" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM trained_abstract</text>
+<rect x="475" y="233" width="52.5" height="20" fill="#d95f02" fill-opacity="0.88" rx="2"/>
+<text x="522.5" y="247" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">252.1</text>
+<text x="469" y="285" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM trained_direct</text>
+<rect x="475" y="271" width="48.7" height="20" fill="#b2182b" fill-opacity="0.88" rx="2"/>
+<text x="518.7" y="285" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">233.9</text>
+<rect x="655" y="75" width="240" height="250" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="775.0" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Tepe Sıcaklık (°C)</text>
+<text x="764" y="133" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">Eğitim (HF LoRA)</text>
+<rect x="770" y="119" width="79.1" height="20" fill="#7c3aed" fill-opacity="0.88" rx="2"/>
+<text x="844.1" y="133" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">64</text>
+<text x="764" y="171" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM original_direct</text>
+<rect x="770" y="157" width="79.1" height="20" fill="#2166ac" fill-opacity="0.88" rx="2"/>
+<text x="844.1" y="171" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">64</text>
+<text x="764" y="209" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM original_text</text>
+<rect x="770" y="195" width="80.3" height="20" fill="#1b7837" fill-opacity="0.88" rx="2"/>
+<text x="845.3" y="209" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">65</text>
+<text x="764" y="247" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM trained_abstract</text>
+<rect x="770" y="233" width="61.8" height="20" fill="#d95f02" fill-opacity="0.88" rx="2"/>
+<text x="826.8" y="247" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">50</text>
+<text x="764" y="285" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b">vLLM trained_direct</text>
+<rect x="770" y="271" width="59.3" height="20" fill="#b2182b" fill-opacity="0.88" rx="2"/>
+<text x="824.3" y="285" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">48</text>
+<text x="460" y="358" text-anchor="middle" font-size="10.5" fill="#475569">Not: vLLM motor yükleme (~40–58s) ve post-timing HF tanı replay süreleri (~4–21s) soru üretim gecikmelerinden ayrı kaydedilmiştir.</text>
+</svg></div>
+
+<h2>4. Abstract Tokenlar, Çöküş Mekanizması ve Sözlük Geometrisi</h2>
+<div class="fig-box"><svg xmlns="http://www.w3.org/2000/svg" width="920" height="480" viewBox="0 0 920 480" style="font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+<rect x="0" y="0" width="920" height="480" fill="#ffffff"/>
+
+<text x="460" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Şekil 3. Eğitim Dinamikleri (128 Güncelleme, 4 Faz) ve Validasyon Probe Kayıpları</text>
+<text x="460" y="49" text-anchor="middle" font-size="11.5" fill="#475569">Abstract loss Faz 0'da rastgele tabana (~ln(64)=4.16) iner; Faz 1–3'te yalnızca &lt;endabstract&gt; çöküşüyle düşer. Validasyon kod uzunluğu = 0.</text>
+<rect x="75" y="78" width="780" height="190" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="75.0" y="78" width="190.4" height="190" fill="#f8fafc"/>
+<text x="170.2" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Faz 0: Bottleneck</text>
+<text x="170.2" y="106" text-anchor="middle" font-size="9" fill="#64748b">(Rastgele kod)</text>
+<rect x="271.5" y="78" width="190.4" height="190" fill="#f1f5f9"/>
+<line x1="271.5" y1="78" x2="271.5" y2="268" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<text x="366.7" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Faz 1: Distill</text>
+<text x="366.7" y="106" text-anchor="middle" font-size="9" fill="#64748b">(Örneklemeli kod)</text>
+<rect x="468.1" y="78" width="190.4" height="190" fill="#f8fafc"/>
+<line x1="468.1" y1="78" x2="468.1" y2="268" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<text x="563.3" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Faz 2: Bottleneck</text>
+<text x="563.3" y="106" text-anchor="middle" font-size="9" fill="#64748b">(Örneklemeli kod)</text>
+<rect x="664.6" y="78" width="190.4" height="190" fill="#f1f5f9"/>
+<line x1="664.6" y1="78" x2="664.6" y2="268" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<text x="759.8" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Faz 3: Distill</text>
+<text x="759.8" y="106" text-anchor="middle" font-size="9" fill="#64748b">(Örneklemeli kod)</text>
+<line x1="75" y1="268.0" x2="855" y2="268.0" stroke="#e2e8f0"/>
+<text x="67" y="272.0" text-anchor="end" font-size="10" fill="#475569">0</text>
+<line x1="75" y1="228.0" x2="855" y2="228.0" stroke="#e2e8f0"/>
+<text x="67" y="232.0" text-anchor="end" font-size="10" fill="#475569">4</text>
+<line x1="75" y1="188.0" x2="855" y2="188.0" stroke="#e2e8f0"/>
+<text x="67" y="192.0" text-anchor="end" font-size="10" fill="#475569">8</text>
+<line x1="75" y1="148.0" x2="855" y2="148.0" stroke="#e2e8f0"/>
+<text x="67" y="152.0" text-anchor="end" font-size="10" fill="#475569">12</text>
+<line x1="75" y1="108.0" x2="855" y2="108.0" stroke="#e2e8f0"/>
+<text x="67" y="112.0" text-anchor="end" font-size="10" fill="#475569">16</text>
+<line x1="75" y1="226.4" x2="855" y2="226.4" stroke="#7c3aed" stroke-width="1" stroke-dasharray="6,3"/>
+<text x="851" y="222.4" text-anchor="end" font-size="9.5" font-weight="600" fill="#7c3aed">ln(64)=4.16 (rastgele alfabe sınırı)</text>
+<polyline fill="none" stroke="#d95f02" stroke-width="1.8" points="75.0,84.5 81.1,110.4 87.3,149.4 93.4,161.4 99.6,179.5 105.7,190.7 111.9,201.4 118.0,210.0 124.1,213.5 130.3,212.7 136.4,214.8 142.6,217.0 148.7,219.3 154.8,219.2 161.0,220.5 167.1,221.0 173.3,219.6 179.4,221.8 185.6,222.4 191.7,222.8 197.8,222.5 204.0,223.7 210.1,224.7 216.3,224.3 222.4,224.7 228.5,224.0 234.7,224.2 240.8,224.1 247.0,224.5 253.1,224.6 259.3,224.2 265.4,225.3 271.5,230.0 277.7,229.7 283.8,230.2 290.0,229.9 296.1,230.9 302.2,232.5 308.4,225.6 314.5,229.3 320.7,227.0 326.8,229.4 333.0,233.2 339.1,226.1 345.2,230.0 351.4,227.9 357.5,229.1 363.7,231.3 369.8,231.3 375.9,227.3 382.1,229.6 388.2,227.5 394.4,230.2 400.5,230.0 406.7,229.7 412.8,230.2 418.9,225.4 425.1,226.5 431.2,234.8 437.4,226.4 443.5,230.6 449.6,229.2 455.8,229.4 461.9,228.5 468.1,240.8 474.2,251.3 480.4,243.9 486.5,243.9 492.6,242.5 498.8,235.4 504.9,242.6 511.1,242.4 517.2,232.2 523.3,242.7 529.5,251.0 535.6,234.7 541.8,232.5 547.9,238.1 554.1,235.9 560.2,240.8 566.3,234.2 572.5,233.7 578.6,242.7 584.8,229.9 590.9,234.5 597.0,244.9 603.2,241.7 609.3,244.9 615.5,247.5 621.6,239.4 627.8,236.0 633.9,246.7 640.0,236.5 646.2,232.4 652.3,244.9 658.5,247.8 664.6,248.7 670.7,240.2 676.9,238.6 683.0,243.7 689.2,231.8 695.3,241.0 701.5,243.9 707.6,234.5 713.7,241.3 719.9,240.3 726.0,240.8 732.2,238.9 738.3,240.0 744.4,234.2 750.6,241.9 756.7,240.3 762.9,235.0 769.0,241.7 775.2,241.9 781.3,235.2 787.4,239.2 793.6,240.9 799.7,243.6 805.9,242.1 812.0,250.7 818.1,244.0 824.3,237.7 830.4,239.5 836.6,238.9 842.7,251.8 848.9,236.1 855.0,243.3"/>
+<polyline fill="none" stroke="#1e293b" stroke-width="2.1" points="75.0,102.2 81.1,130.7 87.3,155.9 93.4,168.3 99.6,182.5 105.7,196.4 111.9,202.4 118.0,212.1 124.1,213.3 130.3,215.1 136.4,218.2 142.6,217.6 148.7,222.9 154.8,221.2 161.0,223.0 167.1,225.6 173.3,224.3 179.4,226.0 185.6,224.8 191.7,227.5 197.8,226.6 204.0,228.2 210.1,229.0 216.3,226.0 222.4,226.8 228.5,231.9 234.7,228.6 240.8,227.1 247.0,226.9 253.1,228.1 259.3,230.5 265.4,226.6 271.5,241.0 277.7,239.2 283.8,238.1 290.0,238.0 296.1,235.8 302.2,240.0 308.4,234.0 314.5,241.0 320.7,237.6 326.8,237.8 333.0,244.7 339.1,234.8 345.2,237.1 351.4,235.3 357.5,238.7 363.7,236.5 369.8,247.3 375.9,233.6 382.1,237.5 388.2,236.3 394.4,238.0 400.5,241.8 406.7,238.2 412.8,239.7 418.9,236.6 425.1,235.9 431.2,244.1 437.4,233.9 443.5,239.5 449.6,238.5 455.8,238.3 461.9,245.9 468.1,252.4 474.2,251.9 480.4,253.4 486.5,249.2 492.6,247.2 498.8,243.5 504.9,253.8 511.1,252.5 517.2,243.3 523.3,247.6 529.5,255.2 535.6,245.7 541.8,246.3 547.9,250.9 554.1,248.9 560.2,247.4 566.3,246.6 572.5,241.4 578.6,246.9 584.8,243.1 590.9,249.3 597.0,251.3 603.2,252.1 609.3,252.6 615.5,250.1 621.6,247.6 627.8,248.1 633.9,252.0 640.0,247.0 646.2,247.4 652.3,251.7 658.5,252.7 664.6,254.1 670.7,251.5 676.9,246.9 683.0,249.7 689.2,241.5 695.3,245.9 701.5,247.6 707.6,244.3 713.7,249.2 719.9,249.5 726.0,250.9 732.2,249.7 738.3,249.7 744.4,245.4 750.6,250.3 756.7,251.1 762.9,248.5 769.0,248.4 775.2,250.9 781.3,242.5 787.4,251.9 793.6,252.8 799.7,250.3 805.9,250.7 812.0,254.6 818.1,249.4 824.3,243.7 830.4,249.8 836.6,247.3 842.7,257.3 848.9,248.4 855.0,253.5"/>
+<polyline fill="none" stroke="#2166ac" stroke-width="1.9" points="75.0,222.8 81.1,207.7 87.3,222.2 93.4,207.1 99.6,201.9 105.7,210.8 111.9,197.5 118.0,221.3 124.1,205.1 130.3,220.0 136.4,224.2 142.6,229.0 148.7,239.6 154.8,240.8 161.0,244.3 167.1,249.4 173.3,245.0 179.4,252.9 185.6,246.4 191.7,254.8 197.8,248.7 204.0,254.1 210.1,257.2 216.3,251.2 222.4,251.7 228.5,254.4 234.7,252.2 240.8,255.7 247.0,254.1 253.1,257.5 259.3,255.3 265.4,247.6 271.5,257.6 277.7,251.8 283.8,257.1 290.0,257.5 296.1,252.8 302.2,255.7 308.4,254.9 314.5,259.4 320.7,256.2 326.8,255.1 333.0,258.0 339.1,258.0 345.2,252.8 351.4,254.0 357.5,253.8 363.7,250.8 369.8,259.2 375.9,255.3 382.1,256.9 388.2,260.5 394.4,251.7 400.5,254.8 406.7,251.2 412.8,255.2 418.9,259.3 425.1,255.0 431.2,259.2 437.4,254.2 443.5,254.2 449.6,257.1 455.8,256.6 461.9,262.5 468.1,258.7 474.2,254.4 480.4,258.9 486.5,254.1 492.6,253.1 498.8,254.0 504.9,258.0 511.1,258.1 517.2,255.3 523.3,253.5 529.5,257.7 535.6,254.5 541.8,257.9 547.9,262.8 554.1,258.0 560.2,257.5 566.3,257.6 572.5,253.6 578.6,252.9 584.8,253.8 590.9,257.7 597.0,255.6 603.2,260.6 609.3,256.7 615.5,253.0 621.6,254.4 627.8,257.1 633.9,258.6 640.0,256.6 646.2,259.0 652.3,255.7 658.5,258.4 664.6,260.5 670.7,259.9 676.9,255.1 683.0,256.8 689.2,256.0 695.3,252.0 701.5,252.1 707.6,255.5 713.7,255.9 719.9,256.7 726.0,259.2 732.2,257.5 738.3,257.5 744.4,257.7 750.6,258.7 756.7,258.1 762.9,256.8 769.0,256.6 775.2,257.5 781.3,236.1 787.4,257.8 793.6,258.7 799.7,255.7 805.9,256.1 812.0,257.3 818.1,260.3 824.3,252.5 830.4,258.7 836.6,258.2 842.7,260.2 848.9,260.6 855.0,261.9"/>
+<circle cx="265.4" cy="252.6" r="4.5" fill="#1b7837" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="461.9" cy="256.1" r="4.5" fill="#1b7837" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="658.5" cy="258.3" r="4.5" fill="#1b7837" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="855.0" cy="259.2" r="4.5" fill="#1b7837" stroke="#ffffff" stroke-width="1.2"/>
+<text x="20" y="173.0" text-anchor="middle" transform="rotate(-90 20 173.0)" font-size="11" font-weight="600" fill="#1e293b">Cross-Entropy Loss</text>
+<rect x="600" y="116" width="245" height="62" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="610" y1="130" x2="632" y2="130" stroke="#d95f02" stroke-width="2"/><text x="637" y="134" font-size="10" fill="#334155">Abstract Loss (eğitim)</text>
+<line x1="610" y1="145" x2="632" y2="145" stroke="#1e293b" stroke-width="2.2"/><text x="637" y="149" font-size="10" fill="#334155">Toplam Loss (eğitim)</text>
+<line x1="610" y1="160" x2="632" y2="160" stroke="#2166ac" stroke-width="2"/><text x="637" y="164" font-size="10" fill="#334155">Answer Loss (eğitim)</text>
+<circle cx="621" cy="172" r="3.5" fill="#1b7837"/><text x="637" y="176" font-size="10" fill="#334155">Validasyon Answer Loss (5 probe)</text>
+<rect x="75" y="296" width="780" height="130" fill="#ffffff" stroke="#cbd5e1"/>
+<line x1="271.5" y1="296" x2="271.5" y2="426" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<line x1="468.1" y1="296" x2="468.1" y2="426" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<line x1="664.6" y1="296" x2="664.6" y2="426" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<line x1="75" y1="426.0" x2="855" y2="426.0" stroke="#e2e8f0"/>
+<text x="67" y="430.0" text-anchor="end" font-size="10" fill="#0f766e">0</text>
+<line x1="75" y1="393.5" x2="855" y2="393.5" stroke="#e2e8f0"/>
+<text x="67" y="397.5" text-anchor="end" font-size="10" fill="#0f766e">25</text>
+<line x1="75" y1="361.0" x2="855" y2="361.0" stroke="#e2e8f0"/>
+<text x="67" y="365.0" text-anchor="end" font-size="10" fill="#0f766e">50</text>
+<line x1="75" y1="328.5" x2="855" y2="328.5" stroke="#e2e8f0"/>
+<text x="67" y="332.5" text-anchor="end" font-size="10" fill="#0f766e">75</text>
+<line x1="75" y1="296.0" x2="855" y2="296.0" stroke="#e2e8f0"/>
+<text x="67" y="300.0" text-anchor="end" font-size="10" fill="#0f766e">100</text>
+<text x="863" y="430.0" text-anchor="start" font-size="10" fill="#b2182b">0</text>
+<text x="863" y="365.0" text-anchor="start" font-size="10" fill="#b2182b">25</text>
+<text x="863" y="300.0" text-anchor="start" font-size="10" fill="#b2182b">50</text>
+<polyline fill="none" stroke="#0f766e" stroke-width="2" points="75.0,326.2 81.1,345.9 87.3,297.0 93.4,344.3 99.6,348.2 105.7,361.2 111.9,344.1 118.0,322.6 124.1,352.2 130.3,342.6 136.4,345.7 142.6,341.8 148.7,365.6 154.8,360.5 161.0,364.7 167.1,322.2 173.3,337.3 179.4,350.1 185.6,347.5 191.7,342.6 197.8,347.5 204.0,364.7 210.1,352.9 216.3,343.6 222.4,352.4 228.5,359.9 234.7,335.2 240.8,331.4 247.0,318.9 253.1,342.6 259.3,376.8 265.4,405.5 271.5,416.6 277.7,409.3 283.8,401.9 290.0,410.7 296.1,408.8 302.2,408.3 308.4,405.4 314.5,405.9 320.7,404.7 326.8,411.1 333.0,413.2 339.1,396.8 345.2,406.8 351.4,407.6 357.5,414.9 363.7,411.1 369.8,418.2 375.9,405.4 382.1,411.2 388.2,406.5 394.4,408.0 400.5,415.8 406.7,410.6 412.8,403.4 418.9,404.2 425.1,404.4 431.2,415.3 437.4,402.3 443.5,418.9 449.6,407.5 455.8,404.1 461.9,423.7 468.1,421.4 474.2,423.2 480.4,421.9 486.5,422.9 492.6,421.8 498.8,420.1 504.9,423.2 511.1,423.7 517.2,416.9 523.3,422.4 529.5,423.7 535.6,420.8 541.8,420.5 547.9,419.5 554.1,420.0 560.2,422.8 566.3,419.7 572.5,419.7 578.6,421.9 584.8,420.5 590.9,420.5 597.0,423.6 603.2,420.8 609.3,422.8 615.5,421.8 621.6,422.6 627.8,421.6 633.9,422.6 640.0,418.5 646.2,419.2 652.3,422.8 658.5,425.2 664.6,422.6 670.7,420.5 676.9,420.8 683.0,420.6 689.2,416.4 695.3,418.2 701.5,421.9 707.6,418.4 713.7,420.6 719.9,419.2 726.0,420.5 732.2,422.8 738.3,421.1 744.4,418.9 750.6,420.3 756.7,421.6 762.9,422.8 769.0,419.7 775.2,421.9 781.3,421.9 787.4,422.3 793.6,421.9 799.7,423.1 805.9,422.4 812.0,423.2 818.1,421.1 824.3,420.8 830.4,421.3 836.6,421.0 842.7,423.6 848.9,419.5 855.0,425.4"/>
+<polyline fill="none" stroke="#b2182b" stroke-width="1.4" stroke-opacity="0.75" points="75.0,296.0 81.1,296.0 87.3,344.5 93.4,332.4 99.6,366.3 105.7,374.0 111.9,343.8 118.0,380.6 124.1,380.0 130.3,378.2 136.4,372.8 142.6,392.5 148.7,388.0 154.8,384.4 161.0,395.7 167.1,401.5 173.3,405.1 179.4,405.2 185.6,403.5 191.7,405.8 197.8,404.9 204.0,407.3 210.1,406.9 216.3,408.5 222.4,410.1 228.5,404.4 234.7,407.4 240.8,406.7 247.0,410.9 253.1,409.1 259.3,406.8 265.4,400.1 271.5,405.8 277.7,360.0 283.8,404.4 290.0,405.3 296.1,406.6 302.2,403.8 308.4,405.4 314.5,403.2 320.7,410.0 326.8,409.1 333.0,406.5 339.1,402.8 345.2,408.5 351.4,409.4 357.5,405.3 363.7,406.2 369.8,408.2 375.9,407.4 382.1,407.9 388.2,409.7 394.4,408.4 400.5,410.0 406.7,400.2 412.8,410.0 418.9,395.0 425.1,404.8 431.2,410.2 437.4,411.4 443.5,401.2 449.6,407.6 455.8,411.1 461.9,404.1 468.1,412.9 474.2,404.2 480.4,414.6 486.5,410.9 492.6,405.4 498.8,404.3 504.9,407.8 511.1,403.8 517.2,407.2 523.3,407.4 529.5,413.0 535.6,404.6 541.8,385.7 547.9,405.8 554.1,405.0 560.2,411.9 566.3,409.2 572.5,408.6 578.6,410.5 584.8,410.5 590.9,416.9 597.0,411.2 603.2,414.2 609.3,416.0 615.5,414.0 621.6,412.0 627.8,410.8 633.9,417.0 640.0,413.8 646.2,410.8 652.3,407.2 658.5,398.3 664.6,407.3 670.7,411.3 676.9,408.3 683.0,411.6 689.2,394.5 695.3,409.2 701.5,412.7 707.6,408.9 713.7,408.8 719.9,413.1 726.0,412.1 732.2,409.0 738.3,414.1 744.4,379.8 750.6,410.2 756.7,414.0 762.9,413.7 769.0,413.8 775.2,413.7 781.3,411.0 787.4,412.5 793.6,416.3 799.7,407.8 805.9,411.7 812.0,413.5 818.1,400.7 824.3,392.8 830.4,404.6 836.6,402.1 842.7,416.5 848.9,412.6 855.0,405.3"/>
+<text x="20" y="361.0" text-anchor="middle" transform="rotate(-90 20 361.0)" font-size="10.5" font-weight="600" fill="#0f766e">Abstract Hedef / Örnek</text>
+<text x="897" y="361.0" text-anchor="middle" transform="rotate(90 897 361.0)" font-size="10.5" font-weight="600" fill="#b2182b">Gradyan Normu</text>
+<text x="75.0" y="442" text-anchor="middle" font-size="10" fill="#475569">1</text>
+<text x="167.1" y="442" text-anchor="middle" font-size="10" fill="#475569">16</text>
+<text x="265.4" y="442" text-anchor="middle" font-size="10" fill="#475569">32</text>
+<text x="363.7" y="442" text-anchor="middle" font-size="10" fill="#475569">48</text>
+<text x="461.9" y="442" text-anchor="middle" font-size="10" fill="#475569">64</text>
+<text x="560.2" y="442" text-anchor="middle" font-size="10" fill="#475569">80</text>
+<text x="658.5" y="442" text-anchor="middle" font-size="10" fill="#475569">96</text>
+<text x="756.7" y="442" text-anchor="middle" font-size="10" fill="#475569">112</text>
+<text x="855.0" y="442" text-anchor="middle" font-size="10" fill="#475569">128</text>
+<text x="465.0" y="460" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Optimizer Güncelleme Adımı (1 Güncelleme = 8 Örnek)</text>
+</svg></div>
+<div class="fig-box"><svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" style="font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+<rect x="0" y="0" width="920" height="450" fill="#ffffff"/>
+
+<text x="460" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Şekil 4. Abstract Token Çöküşü: İz Uzunluğu, Kod Sözlüğü Entropisi ve &lt;endabstract&gt; Çekimi</text>
+<text x="460" y="49" text-anchor="middle" font-size="11.5" fill="#475569">Eğitim izlerindeki kod sayısı 61.5'ten 2.5–2.8'e düşer; testte greedy decoding ile %100 sıfıra (&lt;endabstract&gt;) çöker.</text>
+<rect x="65" y="80" width="260" height="285" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="195.0" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">A. Ortalama Abstract Kod Uzunluğu</text>
+<rect x="89" y="144.3" width="32" height="175.7" fill="#64748b" rx="2"/>
+<text x="105.0" y="138.3" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">61.5</text>
+<text x="105.0" y="126.3" text-anchor="middle" font-size="8.5" fill="#475569">(0% boş)</text>
+<text x="105.0" y="337" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">Faz 0</text>
+<text x="105.0" y="349" text-anchor="middle" font-size="8.5" fill="#64748b">(Rastgele)</text>
+<rect x="135" y="284.9" width="32" height="35.1" fill="#3b82f6" rx="2"/>
+<text x="151.0" y="278.9" text-anchor="middle" font-size="10" font-weight="700" fill="#3b82f6">12.3</text>
+<text x="151.0" y="266.9" text-anchor="middle" font-size="8.5" fill="#475569">(7% boş)</text>
+<text x="151.0" y="337" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">Faz 1</text>
+<text x="151.0" y="349" text-anchor="middle" font-size="8.5" fill="#64748b">(T=1)</text>
+<rect x="181" y="312.8" width="32" height="7.2" fill="#f59e0b" rx="2"/>
+<text x="197.0" y="306.8" text-anchor="middle" font-size="10" font-weight="700" fill="#f59e0b">2.5</text>
+<text x="197.0" y="294.8" text-anchor="middle" font-size="8.5" fill="#475569">(32% boş)</text>
+<text x="197.0" y="337" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">Faz 2</text>
+<text x="197.0" y="349" text-anchor="middle" font-size="8.5" fill="#64748b">(T=1)</text>
+<rect x="227" y="311.9" width="32" height="8.1" fill="#d95f02" rx="2"/>
+<text x="243.0" y="305.9" text-anchor="middle" font-size="10" font-weight="700" fill="#d95f02">2.8</text>
+<text x="243.0" y="293.9" text-anchor="middle" font-size="8.5" fill="#475569">(25% boş)</text>
+<text x="243.0" y="337" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">Faz 3</text>
+<text x="243.0" y="349" text-anchor="middle" font-size="8.5" fill="#64748b">(T=1)</text>
+<rect x="273" y="320.0" width="32" height="2.0" fill="#b2182b" rx="2"/>
+<text x="289.0" y="314.0" text-anchor="middle" font-size="10" font-weight="700" fill="#b2182b">0.0</text>
+<text x="289.0" y="302.0" text-anchor="middle" font-size="8.5" fill="#475569">(100% boş)</text>
+<text x="289.0" y="337" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">Test</text>
+<text x="289.0" y="349" text-anchor="middle" font-size="8.5" fill="#64748b">(Greedy)</text>
+<rect x="355" y="80" width="290" height="285" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="500.0" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">B. Kod Sözlüğü Dağılımı (&lt;token_1..64&gt;)</text>
+<text x="500.0" y="115" text-anchor="middle" font-size="9.5" fill="#475569">Faz 0 H=5.998 bit (64/64) → Faz 3 H=4.913 bit (57/64)</text>
+<line x1="387" y1="325.0" x2="635" y2="325.0" stroke="#e2e8f0"/>
+<text x="383" y="328.0" text-anchor="end" font-size="9" fill="#475569">0%</text>
+<line x1="387" y1="260.0" x2="635" y2="260.0" stroke="#e2e8f0"/>
+<text x="383" y="263.0" text-anchor="end" font-size="9" fill="#475569">5%</text>
+<line x1="387" y1="195.0" x2="635" y2="195.0" stroke="#e2e8f0"/>
+<text x="383" y="198.0" text-anchor="end" font-size="9" fill="#475569">10%</text>
+<line x1="387" y1="130.0" x2="635" y2="130.0" stroke="#e2e8f0"/>
+<text x="383" y="133.0" text-anchor="end" font-size="9" fill="#475569">15%</text>
+<rect x="389.0" y="150.8" width="3.2" height="174.2" fill="#d95f02"/>
+<rect x="392.8" y="226.0" width="3.2" height="99.0" fill="#d95f02"/>
+<rect x="396.6" y="229.7" width="3.2" height="95.3" fill="#d95f02"/>
+<rect x="400.4" y="255.3" width="3.2" height="69.7" fill="#d95f02"/>
+<rect x="404.2" y="260.8" width="3.2" height="64.2" fill="#d95f02"/>
+<rect x="408.1" y="264.5" width="3.2" height="60.5" fill="#64748b"/>
+<rect x="411.9" y="270.0" width="3.2" height="55.0" fill="#64748b"/>
+<rect x="415.7" y="275.5" width="3.2" height="49.5" fill="#64748b"/>
+<rect x="419.5" y="275.5" width="3.2" height="49.5" fill="#64748b"/>
+<rect x="423.3" y="281.0" width="3.2" height="44.0" fill="#64748b"/>
+<rect x="427.1" y="282.8" width="3.2" height="42.2" fill="#64748b"/>
+<rect x="430.9" y="290.2" width="3.2" height="34.8" fill="#64748b"/>
+<rect x="434.8" y="293.8" width="3.2" height="31.2" fill="#64748b"/>
+<rect x="438.6" y="293.8" width="3.2" height="31.2" fill="#64748b"/>
+<rect x="442.4" y="295.7" width="3.2" height="29.3" fill="#64748b"/>
+<rect x="446.2" y="299.3" width="3.2" height="25.7" fill="#64748b"/>
+<rect x="450.0" y="299.3" width="3.2" height="25.7" fill="#64748b"/>
+<rect x="453.8" y="301.2" width="3.2" height="23.8" fill="#64748b"/>
+<rect x="457.6" y="303.0" width="3.2" height="22.0" fill="#64748b"/>
+<rect x="461.4" y="303.0" width="3.2" height="22.0" fill="#64748b"/>
+<rect x="465.2" y="304.8" width="3.2" height="20.2" fill="#64748b"/>
+<rect x="469.1" y="304.8" width="3.2" height="20.2" fill="#64748b"/>
+<rect x="472.9" y="310.3" width="3.2" height="14.7" fill="#64748b"/>
+<rect x="476.7" y="310.3" width="3.2" height="14.7" fill="#64748b"/>
+<rect x="480.5" y="312.2" width="3.2" height="12.8" fill="#64748b"/>
+<rect x="484.3" y="312.2" width="3.2" height="12.8" fill="#64748b"/>
+<rect x="488.1" y="312.2" width="3.2" height="12.8" fill="#64748b"/>
+<rect x="491.9" y="314.0" width="3.2" height="11.0" fill="#64748b"/>
+<rect x="495.8" y="314.0" width="3.2" height="11.0" fill="#64748b"/>
+<rect x="499.6" y="315.8" width="3.2" height="9.2" fill="#64748b"/>
+<rect x="503.4" y="315.8" width="3.2" height="9.2" fill="#64748b"/>
+<rect x="507.2" y="317.7" width="3.2" height="7.3" fill="#64748b"/>
+<rect x="511.0" y="317.7" width="3.2" height="7.3" fill="#64748b"/>
+<rect x="514.8" y="317.7" width="3.2" height="7.3" fill="#64748b"/>
+<rect x="518.6" y="317.7" width="3.2" height="7.3" fill="#64748b"/>
+<rect x="522.4" y="317.7" width="3.2" height="7.3" fill="#64748b"/>
+<rect x="526.2" y="319.5" width="3.2" height="5.5" fill="#64748b"/>
+<rect x="530.1" y="319.5" width="3.2" height="5.5" fill="#64748b"/>
+<rect x="533.9" y="319.5" width="3.2" height="5.5" fill="#64748b"/>
+<rect x="537.7" y="319.5" width="3.2" height="5.5" fill="#64748b"/>
+<rect x="541.5" y="319.5" width="3.2" height="5.5" fill="#64748b"/>
+<rect x="545.3" y="321.3" width="3.2" height="3.7" fill="#64748b"/>
+<rect x="549.1" y="321.3" width="3.2" height="3.7" fill="#64748b"/>
+<rect x="552.9" y="321.3" width="3.2" height="3.7" fill="#64748b"/>
+<rect x="556.8" y="321.3" width="3.2" height="3.7" fill="#64748b"/>
+<rect x="560.6" y="321.3" width="3.2" height="3.7" fill="#64748b"/>
+<rect x="564.4" y="323.2" width="3.2" height="1.8" fill="#64748b"/>
+<rect x="568.2" y="323.2" width="3.2" height="1.8" fill="#64748b"/>
+<rect x="572.0" y="323.2" width="3.2" height="1.8" fill="#64748b"/>
+<rect x="575.8" y="323.2" width="3.2" height="1.8" fill="#64748b"/>
+<rect x="579.6" y="323.2" width="3.2" height="1.8" fill="#64748b"/>
+<rect x="583.4" y="323.2" width="3.2" height="1.8" fill="#64748b"/>
+<rect x="587.2" y="323.2" width="3.2" height="1.8" fill="#64748b"/>
+<rect x="591.1" y="323.2" width="3.2" height="1.8" fill="#64748b"/>
+<rect x="594.9" y="323.2" width="3.2" height="1.8" fill="#64748b"/>
+<rect x="598.7" y="323.2" width="3.2" height="1.8" fill="#64748b"/>
+<rect x="602.5" y="323.2" width="3.2" height="1.8" fill="#64748b"/>
+<rect x="606.3" y="325.0" width="3.2" height="0.5" fill="#64748b"/>
+<rect x="610.1" y="325.0" width="3.2" height="0.5" fill="#64748b"/>
+<rect x="613.9" y="325.0" width="3.2" height="0.5" fill="#64748b"/>
+<rect x="617.8" y="325.0" width="3.2" height="0.5" fill="#64748b"/>
+<rect x="621.6" y="325.0" width="3.2" height="0.5" fill="#64748b"/>
+<rect x="625.4" y="325.0" width="3.2" height="0.5" fill="#64748b"/>
+<rect x="629.2" y="325.0" width="3.2" height="0.5" fill="#64748b"/>
+<line x1="387" y1="304.7" x2="635" y2="304.7" stroke="#2166ac" stroke-width="1.3" stroke-dasharray="4,2"/>
+<text x="631" y="299.7" text-anchor="end" font-size="9" font-weight="600" fill="#2166ac">Faz 0 Düzgün (~%1.56)</text>
+<text x="397" y="144" font-size="9.5" font-weight="700" fill="#c2410c">En sık: #34:13.4%, #44:7.6%, #58:7.3%</text>
+<text x="500.0" y="349" text-anchor="middle" font-size="9.5" fill="#475569">Sıralanmış 64 kod tokenı (7 token Faz 3'te hiç kullanılmadı)</text>
+<rect x="670" y="80" width="225" height="285" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="782.5" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">C. Token Satırı Kayması</text>
+<text x="782.5" y="115" text-anchor="middle" font-size="9.5" fill="#475569">Kodların &lt;endabstract&gt; ile kosinüsü</text>
+<line x1="708" y1="315.0" x2="881" y2="315.0" stroke="#e2e8f0"/>
+<text x="703" y="318.0" text-anchor="end" font-size="9" fill="#475569">0.00</text>
+<line x1="708" y1="263.6" x2="881" y2="263.6" stroke="#e2e8f0"/>
+<text x="703" y="266.6" text-anchor="end" font-size="9" fill="#475569">0.02</text>
+<line x1="708" y1="212.1" x2="881" y2="212.1" stroke="#e2e8f0"/>
+<text x="703" y="215.1" text-anchor="end" font-size="9" fill="#475569">0.04</text>
+<line x1="708" y1="160.7" x2="881" y2="160.7" stroke="#e2e8f0"/>
+<text x="703" y="163.7" text-anchor="end" font-size="9" fill="#475569">0.06</text>
+<polyline fill="none" stroke="#b2182b" stroke-width="2.2" points="708.0,253.5 719.8,238.9 750.0,221.1 773.5,207.8 792.0,195.2 827.3,186.9 834.0,180.0 876.0,164.1 881.0,168.2"/>
+<polyline fill="none" stroke="#2166ac" stroke-width="1.8" points="708.0,258.7 719.8,252.3 750.0,246.1 773.5,239.9 792.0,238.6 827.3,230.4 834.0,230.1 876.0,222.4 881.0,220.6"/>
+<polyline fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2" points="708.0,303.2 719.8,301.6 750.0,299.1 773.5,298.8 792.0,297.0 827.3,293.7 834.0,291.9 876.0,292.9 881.0,292.9"/>
+<text x="881.0" y="161.2" text-anchor="end" font-size="9" font-weight="700" fill="#b2182b">cos(kod, end)=0.057</text>
+<text x="881.0" y="214.6" text-anchor="end" font-size="9" font-weight="600" fill="#2166ac">çiftler=0.037</text>
+<text x="881.0" y="286.9" text-anchor="end" font-size="9" fill="#64748b">cos(kod, beg)=0.009</text>
+<text x="708.0" y="329" text-anchor="middle" font-size="9" fill="#475569">25</text>
+<text x="773.5" y="329" text-anchor="middle" font-size="9" fill="#475569">64</text>
+<text x="827.3" y="329" text-anchor="middle" font-size="9" fill="#475569">96</text>
+<text x="881.0" y="329" text-anchor="middle" font-size="9" fill="#475569">128</text>
+<text x="782.5" y="349" text-anchor="middle" font-size="9.5" fill="#475569">Güncelleme (Checkpoint)</text>
+<rect x="65" y="394" width="830" height="40" fill="#fff7ed" stroke="#fdba74" rx="4"/>
+<text x="80" y="412" font-size="10.5" font-weight="700" fill="#9a3412">Mekanizma Özeti:</text>
+<text x="188" y="412" font-size="10.5" fill="#7c2d12">supervise_end=true + RL/GRPO yokluğu nedeniyle model rastgele kod üretmek yerine &lt;endabstract&gt; kapanışını erken seçmeyi öğrendi.</text>
+<text x="80" y="428" font-size="10" fill="#7c2d12">Greedy testte 25/25 soruda &lt;beginabstract&gt; ardından 0 kod tokenı ile doğrudan &lt;endabstract&gt; üretildi; tüm kodlar atlandı.</text>
+</svg></div>
+
+<p><b>Çöküşün Mekanistik Açıklaması:</b> Faz 0'da 250 örnek rastgele uniform kodlarla (ort. <code>61.48</code> token, entropi <code>5.998/6.000</code> bit) başlatılmıştır. <code>abstract_loss</code> 16.58'den 4.27'ye düşerek rastgele alfabenin teorik sınırı olan ln(64) = 4.16'ya dayanmıştır. Ancak <code>supervise_end: true</code> nedeniyle her örnekte öngörülebilir tek token olan <code>&lt;endabstract&gt;</code> güçlü şekilde pekiştirilmiştir. RL/GRPO ödülü bulunmadığından model Faz 1'de <i>T</i> = 1.0 örneklerken ort. uzunluğu <b>12.29</b>'a, Faz 2'de <b>2.53</b>'e (%31.6 boş), Faz 3'te <b>2.84</b>'e (%24.8 boş, <code>H=4.913</code> bit, <code>&lt;token_34&gt;</code> %13.4, 7 token hiç kullanılmamış) düşürmüştür. Greedy decoding altında (20/20 validasyon ve 25/25 test) <code>&lt;endabstract&gt;</code> her soruda birinci adımda kazanmıştır.</p>
+
+<div class="callout-blue">
+  <b>Eğitim İzlerinden Gerçek <code>&lt;token_k&gt;</code> Örnekleri (T=1.0 Örnekleme):</b><br>
+  • <b>Faz 1 en uzun (<code>train:4134</code>, 61 tok):</b> <code>&lt;token_34&gt; &lt;token_30&gt; &lt;token_23&gt; &lt;token_53&gt; &lt;token_24&gt; &lt;token_46&gt; &lt;token_58&gt; &lt;token_6&gt; ... &lt;token_15&gt; &lt;token_11&gt;</code><br>
+  • <b>Faz 3 en uzun (<code>train:4055</code>, 26 tok):</b> <code>&lt;token_44&gt; &lt;token_44&gt; &lt;token_58&gt; &lt;token_14&gt; &lt;token_34&gt; &lt;token_33&gt; &lt;token_24&gt; &lt;token_13&gt; &lt;token_38&gt; &lt;token_34&gt; &lt;token_63&gt; &lt;token_23&gt; &lt;token_6&gt; &lt;token_39&gt; &lt;token_54&gt; &lt;token_58&gt; &lt;token_58&gt; &lt;token_34&gt; &lt;token_53&gt; &lt;token_34&gt; &lt;token_34&gt; &lt;token_25&gt; &lt;token_54&gt; &lt;token_24&gt; &lt;token_34&gt; &lt;token_34&gt;</code> (tekrarlı döngü + kapanış)
+</div>
+
+<div class="fig-box"><svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" style="font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+<rect x="0" y="0" width="920" height="430" fill="#ffffff"/>
+
+<text x="460" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Şekil 5. Sözlük (Vocabulary) Geometrisi ve Pre-LM-Head Aktivasyon Kayması</text>
+<text x="460" y="49" text-anchor="middle" font-size="11.5" fill="#475569">Sol: 66 yeni token normları ve SVD spektrumu (efektif rank=62.18/64). Sağ: Q01–Q03 konum-0 tahmin vektörleri (diagnostics/*.pt).</text>
+<rect x="65" y="80" width="390" height="290" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="260.0" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">A. Yeni Token Embedding Normları ve Altuzay Rankı</text>
+<rect x="337.7" y="127" width="65.4" height="10" fill="#64748b" fill-opacity="0.25" stroke="#64748b" stroke-width="1"/>
+<circle cx="377.8" cy="132" r="5" fill="#64748b"/>
+<text x="227" y="136" text-anchor="end" font-size="10" font-weight="600" fill="#1e293b">Orijinal Sözlük (151,669)</text>
+<text x="409.1" y="136" font-size="9.5" font-weight="700" fill="#64748b">1.099</text>
+<rect x="381.0" y="155" width="14.3" height="10" fill="#d95f02" fill-opacity="0.25" stroke="#d95f02" stroke-width="1"/>
+<circle cx="388.1" cy="160" r="5" fill="#d95f02"/>
+<text x="227" y="164" text-anchor="end" font-size="10" font-weight="600" fill="#1e293b">64 Kod Tokenı (ort.)</text>
+<text x="401.3" y="164" font-size="9.5" font-weight="700" fill="#d95f02">1.178</text>
+<circle cx="392.4" cy="188" r="5" fill="#b2182b"/>
+<text x="227" y="192" text-anchor="end" font-size="10" font-weight="600" fill="#1e293b">&lt;endabstract&gt; (151,734)</text>
+<text x="398.4" y="192" font-size="9.5" font-weight="700" fill="#b2182b">1.210</text>
+<circle cx="399.4" cy="216" r="5" fill="#2166ac"/>
+<text x="227" y="220" text-anchor="end" font-size="10" font-weight="600" fill="#1e293b">&lt;beginabstract&gt; (151,733)</text>
+<text x="405.4" y="220" font-size="9.5" font-weight="700" fill="#2166ac">1.265</text>
+<text x="260.0" y="252" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">64 Kod Embedding İlk-10 Tekil Değer Varyansı (Efektif Rank = 62.18 / 64)</text>
+<rect x="100" y="281.6" width="22" height="50.4" fill="#3b82f6" rx="2"/>
+<text x="111" y="277.6" text-anchor="middle" font-size="8.5" fill="#1e293b">2.16%</text>
+<text x="111" y="346" text-anchor="middle" font-size="9" fill="#475569">PC1</text>
+<rect x="133" y="282.3" width="22" height="49.7" fill="#3b82f6" rx="2"/>
+<text x="144" y="278.3" text-anchor="middle" font-size="8.5" fill="#1e293b">2.13%</text>
+<text x="144" y="346" text-anchor="middle" font-size="9" fill="#475569">PC2</text>
+<rect x="166" y="284.4" width="22" height="47.6" fill="#3b82f6" rx="2"/>
+<text x="177" y="280.4" text-anchor="middle" font-size="8.5" fill="#1e293b">2.04%</text>
+<text x="177" y="346" text-anchor="middle" font-size="9" fill="#475569">PC3</text>
+<rect x="199" y="284.9" width="22" height="47.1" fill="#3b82f6" rx="2"/>
+<text x="210" y="280.9" text-anchor="middle" font-size="8.5" fill="#1e293b">2.02%</text>
+<text x="210" y="346" text-anchor="middle" font-size="9" fill="#475569">PC4</text>
+<rect x="232" y="285.3" width="22" height="46.7" fill="#3b82f6" rx="2"/>
+<text x="243" y="281.3" text-anchor="middle" font-size="8.5" fill="#1e293b">2.00%</text>
+<text x="243" y="346" text-anchor="middle" font-size="9" fill="#475569">PC5</text>
+<rect x="265" y="286.3" width="22" height="45.7" fill="#3b82f6" rx="2"/>
+<text x="276" y="282.3" text-anchor="middle" font-size="8.5" fill="#1e293b">1.96%</text>
+<text x="276" y="346" text-anchor="middle" font-size="9" fill="#475569">PC6</text>
+<rect x="298" y="287.2" width="22" height="44.8" fill="#3b82f6" rx="2"/>
+<text x="309" y="283.2" text-anchor="middle" font-size="8.5" fill="#1e293b">1.92%</text>
+<text x="309" y="346" text-anchor="middle" font-size="9" fill="#475569">PC7</text>
+<rect x="331" y="287.2" width="22" height="44.8" fill="#3b82f6" rx="2"/>
+<text x="342" y="283.2" text-anchor="middle" font-size="8.5" fill="#1e293b">1.92%</text>
+<text x="342" y="346" text-anchor="middle" font-size="9" fill="#475569">PC8</text>
+<rect x="364" y="287.7" width="22" height="44.3" fill="#3b82f6" rx="2"/>
+<text x="375" y="283.7" text-anchor="middle" font-size="8.5" fill="#1e293b">1.90%</text>
+<text x="375" y="346" text-anchor="middle" font-size="9" fill="#475569">PC9</text>
+<rect x="397" y="288.1" width="22" height="43.9" fill="#3b82f6" rx="2"/>
+<text x="408" y="284.1" text-anchor="middle" font-size="8.5" fill="#1e293b">1.88%</text>
+<text x="408" y="346" text-anchor="middle" font-size="9" fill="#475569">PC10</text>
+<text x="260.0" y="362" text-anchor="middle" font-size="9.5" fill="#475569">Orijinal sözlükle maks. kosinüs benzerliği: 0.070–0.110 (tamamen ortogonal/izotropik)</text>
+<rect x="485" y="80" width="405" height="290" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="687.5" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">B. İlk Cevap Tahmin Konumu Vektör Benzerliği (Q01–Q03)</text>
+<line x1="527" y1="295.0" x2="874" y2="295.0" stroke="#e2e8f0"/>
+<text x="521" y="298.0" text-anchor="end" font-size="9.5" fill="#475569">0.00</text>
+<line x1="527" y1="253.8" x2="874" y2="253.8" stroke="#e2e8f0"/>
+<text x="521" y="256.8" text-anchor="end" font-size="9.5" fill="#475569">0.25</text>
+<line x1="527" y1="212.5" x2="874" y2="212.5" stroke="#e2e8f0"/>
+<text x="521" y="215.5" text-anchor="end" font-size="9.5" fill="#475569">0.50</text>
+<line x1="527" y1="171.2" x2="874" y2="171.2" stroke="#e2e8f0"/>
+<text x="521" y="174.2" text-anchor="end" font-size="9.5" fill="#475569">0.75</text>
+<line x1="527" y1="130.0" x2="874" y2="130.0" stroke="#e2e8f0"/>
+<text x="521" y="133.0" text-anchor="end" font-size="9.5" fill="#475569">1.00</text>
+<rect x="539.0" y="141.1" width="18" height="153.9" fill="#d95f02" rx="2"/>
+<text x="548.0" y="137.1" text-anchor="middle" font-size="8" font-weight="700" fill="#d95f02">0.93</text>
+<rect x="561.0" y="148.3" width="18" height="146.7" fill="#1b7837" rx="2"/>
+<text x="570.0" y="144.3" text-anchor="middle" font-size="8" font-weight="700" fill="#1b7837">0.89</text>
+<rect x="583.0" y="236.6" width="18" height="58.4" fill="#2166ac" rx="2"/>
+<text x="592.0" y="232.6" text-anchor="middle" font-size="8" font-weight="700" fill="#2166ac">0.35</text>
+<rect x="605.0" y="251.2" width="18" height="43.8" fill="#b2182b" rx="2"/>
+<text x="614.0" y="247.2" text-anchor="middle" font-size="8" font-weight="700" fill="#b2182b">0.27</text>
+<text x="579.0" y="310" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Q01 (test:2960)</text>
+<text x="579.0" y="323" text-anchor="middle" font-size="8.5" fill="#64748b">L2(abs,dir)=43.7</text>
+<rect x="654.7" y="142.5" width="18" height="152.5" fill="#d95f02" rx="2"/>
+<text x="663.7" y="138.5" text-anchor="middle" font-size="8" font-weight="700" fill="#d95f02">0.92</text>
+<rect x="676.7" y="166.2" width="18" height="128.8" fill="#1b7837" rx="2"/>
+<text x="685.7" y="162.2" text-anchor="middle" font-size="8" font-weight="700" fill="#1b7837">0.78</text>
+<rect x="698.7" y="217.4" width="18" height="77.6" fill="#2166ac" rx="2"/>
+<text x="707.7" y="213.4" text-anchor="middle" font-size="8" font-weight="700" fill="#2166ac">0.47</text>
+<rect x="720.7" y="236.7" width="18" height="58.3" fill="#b2182b" rx="2"/>
+<text x="729.7" y="232.7" text-anchor="middle" font-size="8" font-weight="700" fill="#b2182b">0.35</text>
+<text x="694.7" y="310" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Q02 (test:4223)</text>
+<text x="694.7" y="323" text-anchor="middle" font-size="8.5" fill="#64748b">L2(abs,dir)=41.7</text>
+<rect x="770.3" y="149.6" width="18" height="145.4" fill="#d95f02" rx="2"/>
+<text x="779.3" y="145.6" text-anchor="middle" font-size="8" font-weight="700" fill="#d95f02">0.88</text>
+<rect x="792.3" y="160.6" width="18" height="134.4" fill="#1b7837" rx="2"/>
+<text x="801.3" y="156.6" text-anchor="middle" font-size="8" font-weight="700" fill="#1b7837">0.81</text>
+<rect x="814.3" y="225.2" width="18" height="69.8" fill="#2166ac" rx="2"/>
+<text x="823.3" y="221.2" text-anchor="middle" font-size="8" font-weight="700" fill="#2166ac">0.42</text>
+<rect x="836.3" y="252.4" width="18" height="42.6" fill="#b2182b" rx="2"/>
+<text x="845.3" y="248.4" text-anchor="middle" font-size="8" font-weight="700" fill="#b2182b">0.26</text>
+<text x="810.3" y="310" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Q03 (test:81)</text>
+<text x="810.3" y="323" text-anchor="middle" font-size="8.5" fill="#64748b">L2(abs,dir)=53.8</text>
+<rect x="505" y="334" width="10" height="10" fill="#d95f02" rx="2"/>
+<text x="519" y="343" font-size="9.5" fill="#334155">trained_abs vs trained_dir</text>
+<rect x="700" y="334" width="10" height="10" fill="#1b7837" rx="2"/>
+<text x="714" y="343" font-size="9.5" fill="#334155">orig_dir vs orig_text</text>
+<rect x="505" y="350" width="10" height="10" fill="#2166ac" rx="2"/>
+<text x="519" y="359" font-size="9.5" fill="#334155">trained_dir vs orig_dir</text>
+<rect x="700" y="350" width="10" height="10" fill="#b2182b" rx="2"/>
+<text x="714" y="359" font-size="9.5" fill="#334155">trained_abs vs orig_dir</text>
+<rect x="65" y="384" width="825" height="32" fill="#f1f5f9" stroke="#cbd5e1" rx="4"/>
+<text x="477" y="404" text-anchor="middle" font-size="10.5" fill="#1e293b">Bulgular: 0 abstract kod üretilse bile &lt;beginabstract&gt;&lt;endabstract&gt; ayıracı L2=41.7–53.8 temsil kayması yaratır; LoRA ise orijinal durumdan cos=0.26–0.35'e uzaklaşır.</text>
+</svg></div>
+
+<p><b>Sözlük ve Aktivasyon Bulguları:</b> Orijinal <code>151,669</code> embedding satırı değişmemiştir. 64 kod tokenının SVD efektif rankı <b><code>62.18 / 64</code></b> (anlamsal sıkışma/kümeleşme yok) ve orijinal sözlüğe maksimum kosinüs benzerlikleri <b><code>0.070–0.110</code></b> (rastgele ortogonal gürültü tabanı; en yakın komşular <code>'蜍'</code>, <code>' CPPUNIT'</code>, <code>'옌'</code> gibi ilgisiz tokenlar) düzeyindedir. Buna karşın kodların <code>&lt;endabstract&gt;</code> ile ortalama kosinüsü Update 25→128 arasında iki katından fazla artmış (<code>0.0239 → 0.0571</code>), <code>&lt;beginabstract&gt;</code> (norm <code>1.2648</code>) ve <code>&lt;endabstract&gt;</code> (norm <code>1.2104</code>) satırları güçlenmiştir. <code>diagnostics/*.pt</code> analizi ise sıfır kod tokenı üretilse dahi <code>&lt;beginabstract&gt;&lt;endabstract&gt;</code> eklenmesinin konum-0 tahmin vektörünü kaydırdığını (<code>cos(tr_abs, tr_dir) = 0.881–0.933</code>, <i>L</i><sub>2</sub> = 41.7–53.8) ve LoRA'nın taban modelin CoT başlangıç manifoldunu (<code>cos = 0.258–0.354</code>) bastırdığını kanıtlamaktadır.</p>
+
+<div class="page-break"></div>
+<h2>5. Karşılaştırmalı Örnekler ve 25 Test Sorusunun Tam Tablosu</h2>
+
+<p><b>Öne Çıkan Karşılaştırmalı Örnekler:</b>
+(1) <b>Q01 (<code>test:2960</code>):</b> Taban modeller <code>\boxed{1995^2}</code> ile doğru çözerken, <code>trained_abstract/direct</code> kareyi unutup <code>1995</code> tahmin etmiştir.
+(2) <b>Q19 (<code>test:1693</code>):</b> Her iki taban model de iki 4 × 4 karenin 2 × 2'lik kesişim alanını (4) çıkarmayı unutup <code>32 - 2π</code> (gold <code>28 - 2π</code>) hatasına düşmüş, eğitilmiş modeller ise <code>32</code> ve <code>16</code> basmıştır.
+(3) <b>Q20 (<code>test:1402</code>):</b> Taban modeller Bob'un torbasındaki aynı renkten 2 topu 1 sayarak <code>1/6</code> hatasına düşerken, eğitilmiş modeller akıl yürütmeden <code>1/3</code> tahminini tutturmuştur.
+(4) <b>Q22 (<code>test:3676</code>):</b> <code>original_direct</code> boş <code>52|</code> satırına <code>520</code> uydurarak <code>1092.5</code> bulurken <code>original_text</code> doğru şekilde <code>1093</code> bulmuştur.</p>
+
+<div class="fig-box"><svg xmlns="http://www.w3.org/2000/svg" width="920" height="660" viewBox="0 0 920 660" style="font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+<rect x="0" y="0" width="920" height="660" fill="#ffffff"/>
+
+<text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Şekil 6. 25 Test Sorusunun Koşul Bazlı Sonuç Matrisi ve Konu/Zorluk Dağılımı</text>
+<text x="460" y="47" text-anchor="middle" font-size="11.5" fill="#475569">Hücre değerleri üretilen normal+abstract token sayısını ve sonucu gösterir. Yeşil=Doğru, Sarı=1024 Sınırı Öncesi Doğru, Turuncu=Sınıra Takıldı/Yanlış, Kırmızı=Yanlış.</text>
+<text x="259.0" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">orig_text</text>
+<text x="347.0" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">orig_direct</text>
+<text x="435.0" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">tr_abstract</text>
+<text x="523.0" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">tr_direct</text>
+<text x="24" y="110.0" font-size="9.5" font-weight="600" fill="#1e293b">Q01 test:2960 (Int. Alg, L4)</text>
+<rect x="217.0" y="97.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="109.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 1231t</text>
+<rect x="305.0" y="97.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="109.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 963t</text>
+<rect x="393.0" y="97.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="109.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 6t</text>
+<rect x="481.0" y="97.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="109.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 5t</text>
+<text x="24" y="130.5" font-size="9.5" font-weight="600" fill="#1e293b">Q02 test:4223 (Prealgebra, L4)</text>
+<rect x="217.0" y="117.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="130.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 514t</text>
+<rect x="305.0" y="117.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="130.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 260t</text>
+<rect x="393.0" y="117.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="130.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 4t</text>
+<rect x="481.0" y="117.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="130.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 3t</text>
+<text x="24" y="151.0" font-size="9.5" font-weight="600" fill="#1e293b">Q03 test:81 (Algebra, L4)</text>
+<rect x="217.0" y="138.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="150.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 936t</text>
+<rect x="305.0" y="138.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="150.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 486t</text>
+<rect x="393.0" y="138.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="150.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 3t</text>
+<rect x="481.0" y="138.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="150.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 4t</text>
+<text x="24" y="171.5" font-size="9.5" font-weight="600" fill="#1e293b">Q04 test:416 (Algebra, L4)</text>
+<rect x="217.0" y="158.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="171.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 716t</text>
+<rect x="305.0" y="158.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="171.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 474t</text>
+<rect x="393.0" y="158.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="171.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 3t</text>
+<rect x="481.0" y="158.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="171.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 3t</text>
+<text x="24" y="192.0" font-size="9.5" font-weight="600" fill="#1e293b">Q05 test:2521 (Int. Alg, L5)</text>
+<rect x="217.0" y="179.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="191.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 1073t</text>
+<rect x="305.0" y="179.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="191.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 961t</text>
+<rect x="393.0" y="179.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="191.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 9t</text>
+<rect x="481.0" y="179.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="191.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 2t</text>
+<text x="24" y="212.5" font-size="9.5" font-weight="600" fill="#1e293b">Q06 test:1639 (Count&Prob, L5)</text>
+<rect x="217.0" y="199.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="212.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 684t</text>
+<rect x="305.0" y="199.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="212.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 655t</text>
+<rect x="393.0" y="199.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="212.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 9t</text>
+<rect x="481.0" y="199.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="212.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 8t</text>
+<text x="24" y="233.0" font-size="9.5" font-weight="600" fill="#1e293b">Q07 test:1936 (Geometry, L5)</text>
+<rect x="217.0" y="220.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="232.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 2941t</text>
+<rect x="305.0" y="220.0" width="84" height="18.0" fill="#ffedd5" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="232.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412">⏱ 1024t</text>
+<rect x="393.0" y="220.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="232.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 6t</text>
+<rect x="481.0" y="220.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="232.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 9t</text>
+<text x="24" y="253.5" font-size="9.5" font-weight="600" fill="#1e293b">Q08 test:2218 (Int. Alg, L5)</text>
+<rect x="217.0" y="240.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="253.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 1014t</text>
+<rect x="305.0" y="240.5" width="84" height="18.0" fill="#ffedd5" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="253.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412">⏱ 1024t</text>
+<rect x="393.0" y="240.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="253.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 5t</text>
+<rect x="481.0" y="240.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="253.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 3t</text>
+<text x="24" y="274.0" font-size="9.5" font-weight="600" fill="#1e293b">Q09 test:3569 (NumTh, L4)</text>
+<rect x="217.0" y="261.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="273.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 747t</text>
+<rect x="305.0" y="261.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="273.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 306t</text>
+<rect x="393.0" y="261.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="273.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 3t</text>
+<rect x="481.0" y="261.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="273.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 2t</text>
+<text x="24" y="294.5" font-size="9.5" font-weight="600" fill="#1e293b">Q10 test:270 (Algebra, L4)</text>
+<rect x="217.0" y="281.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="294.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 779t</text>
+<rect x="305.0" y="281.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="294.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 604t</text>
+<rect x="393.0" y="281.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="294.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 4t</text>
+<rect x="481.0" y="281.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="294.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 3t</text>
+<text x="24" y="315.0" font-size="9.5" font-weight="600" fill="#1e293b">Q11 test:3291 (NumTh, L5)</text>
+<rect x="217.0" y="302.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="314.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 1358t</text>
+<rect x="305.0" y="302.0" width="84" height="18.0" fill="#ffedd5" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="314.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412">⏱ 1024t</text>
+<rect x="393.0" y="302.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="314.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 4t</text>
+<rect x="481.0" y="302.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="314.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 3t</text>
+<text x="24" y="335.5" font-size="9.5" font-weight="600" fill="#1e293b">Q12 test:2075 (Geometry, L4)</text>
+<rect x="217.0" y="322.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="335.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 345t</text>
+<rect x="305.0" y="322.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="335.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 292t</text>
+<rect x="393.0" y="322.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="335.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 11t</text>
+<rect x="481.0" y="322.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="335.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 10t</text>
+<text x="24" y="356.0" font-size="9.5" font-weight="600" fill="#1e293b">Q13 test:783 (Algebra, L5)</text>
+<rect x="217.0" y="343.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="355.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 353t</text>
+<rect x="305.0" y="343.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="355.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 149t</text>
+<rect x="393.0" y="343.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="355.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 7t</text>
+<rect x="481.0" y="343.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="355.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 10t</text>
+<text x="24" y="376.5" font-size="9.5" font-weight="600" fill="#1e293b">Q14 test:1923 (Geometry, L4)</text>
+<rect x="217.0" y="363.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="376.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 1565t</text>
+<rect x="305.0" y="363.5" width="84" height="18.0" fill="#fef3c7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="376.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">⚠ 1024t</text>
+<rect x="393.0" y="363.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="376.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 6t</text>
+<rect x="481.0" y="363.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="376.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 5t</text>
+<text x="24" y="397.0" font-size="9.5" font-weight="600" fill="#1e293b">Q15 test:3922 (Prealgebra, L4)</text>
+<rect x="217.0" y="384.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="396.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 261t</text>
+<rect x="305.0" y="384.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="396.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 183t</text>
+<rect x="393.0" y="384.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="396.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 4t</text>
+<rect x="481.0" y="384.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="396.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 3t</text>
+<text x="24" y="417.5" font-size="9.5" font-weight="600" fill="#1e293b">Q16 test:2995 (Int. Alg, L5)</text>
+<rect x="217.0" y="404.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="417.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 1011t</text>
+<rect x="305.0" y="404.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="417.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 898t</text>
+<rect x="393.0" y="404.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="417.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 4t</text>
+<rect x="481.0" y="404.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="417.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 3t</text>
+<text x="24" y="438.0" font-size="9.5" font-weight="600" fill="#1e293b">Q17 test:1328 (Count&Prob, L5)</text>
+<rect x="217.0" y="425.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="437.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 411t</text>
+<rect x="305.0" y="425.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="437.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 225t</text>
+<rect x="393.0" y="425.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="437.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 11t</text>
+<rect x="481.0" y="425.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="437.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 10t</text>
+<text x="24" y="458.5" font-size="9.5" font-weight="600" fill="#1e293b">Q18 test:4363 (Prealgebra, L4)</text>
+<rect x="217.0" y="445.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="458.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 537t</text>
+<rect x="305.0" y="445.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="458.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 423t</text>
+<rect x="393.0" y="445.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="458.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 3t</text>
+<rect x="481.0" y="445.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="458.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 2t</text>
+<text x="24" y="479.0" font-size="9.5" font-weight="600" fill="#1e293b">Q19 test:1693 (Geometry, L4)</text>
+<rect x="217.0" y="466.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="478.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 656t</text>
+<rect x="305.0" y="466.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="478.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 421t</text>
+<rect x="393.0" y="466.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="478.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 4t</text>
+<rect x="481.0" y="466.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="478.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 3t</text>
+<text x="24" y="499.5" font-size="9.5" font-weight="600" fill="#1e293b">Q20 test:1402 (Count&Prob, L4)</text>
+<rect x="217.0" y="486.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="499.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 828t</text>
+<rect x="305.0" y="486.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="499.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 721t</text>
+<rect x="393.0" y="486.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="499.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 9t</text>
+<rect x="481.0" y="486.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="499.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 8t</text>
+<text x="24" y="520.0" font-size="9.5" font-weight="600" fill="#1e293b">Q21 test:1182 (Algebra, L4)</text>
+<rect x="217.0" y="507.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="519.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 286t</text>
+<rect x="305.0" y="507.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="519.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 189t</text>
+<rect x="393.0" y="507.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="519.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 6t</text>
+<rect x="481.0" y="507.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="519.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 6t</text>
+<text x="24" y="540.5" font-size="9.5" font-weight="600" fill="#1e293b">Q22 test:3676 (Prealgebra, L5)</text>
+<rect x="217.0" y="527.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="540.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 1123t</text>
+<rect x="305.0" y="527.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="540.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 853t</text>
+<rect x="393.0" y="527.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="540.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 5t</text>
+<rect x="481.0" y="527.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="540.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 4t</text>
+<text x="24" y="561.0" font-size="9.5" font-weight="600" fill="#1e293b">Q23 test:692 (Algebra, L4)</text>
+<rect x="217.0" y="548.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="560.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 544t</text>
+<rect x="305.0" y="548.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="560.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 471t</text>
+<rect x="393.0" y="548.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="560.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 4t</text>
+<rect x="481.0" y="548.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="560.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 3t</text>
+<text x="24" y="581.5" font-size="9.5" font-weight="600" fill="#1e293b">Q24 test:525 (Algebra, L4)</text>
+<rect x="217.0" y="568.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="581.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 422t</text>
+<rect x="305.0" y="568.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="581.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 253t</text>
+<rect x="393.0" y="568.5" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="581.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 3t</text>
+<rect x="481.0" y="568.5" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="581.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 3t</text>
+<text x="24" y="602.0" font-size="9.5" font-weight="600" fill="#1e293b">Q25 test:4511 (Precalculus, L4)</text>
+<rect x="217.0" y="589.0" width="84" height="18.0" fill="#dcfce7" stroke="#e2e8f0" rx="2"/>
+<text x="259.0" y="601.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓ 1130t</text>
+<rect x="305.0" y="589.0" width="84" height="18.0" fill="#ffedd5" stroke="#e2e8f0" rx="2"/>
+<text x="347.0" y="601.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412">⏱ 1024t</text>
+<rect x="393.0" y="589.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="435.0" y="601.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 9t</text>
+<rect x="481.0" y="589.0" width="84" height="18.0" fill="#fee2e2" stroke="#e2e8f0" rx="2"/>
+<text x="523.0" y="601.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">✗ 8t</text>
+<rect x="585" y="92" width="315" height="190" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="742.5" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Zorluk Seviyesine Göre Doğruluk</text>
+<text x="599" y="134" font-size="10.5" font-weight="700" fill="#1e293b">Level 4 (n=16)</text>
+<text x="690" y="151" text-anchor="end" font-size="9" fill="#334155">orig_text</text>
+<rect x="697" y="142" width="121.9" height="10" fill="#1b7837" rx="1.5"/>
+<text x="822.9" y="151" font-size="9" font-weight="700" fill="#1b7837">13/16 (81%)</text>
+<text x="690" y="164" text-anchor="end" font-size="9" fill="#334155">orig_direct</text>
+<rect x="697" y="155" width="112.5" height="10" fill="#2166ac" rx="1.5"/>
+<text x="813.5" y="164" font-size="9" font-weight="700" fill="#2166ac">12/16 (75%)</text>
+<text x="690" y="177" text-anchor="end" font-size="9" fill="#334155">tr_abstract</text>
+<rect x="697" y="168" width="56.2" height="10" fill="#d95f02" rx="1.5"/>
+<text x="757.2" y="177" font-size="9" font-weight="700" fill="#d95f02">6/16 (38%)</text>
+<text x="690" y="190" text-anchor="end" font-size="9" fill="#334155">tr_direct</text>
+<rect x="697" y="181" width="18.8" height="10" fill="#b2182b" rx="1.5"/>
+<text x="719.8" y="190" font-size="9" font-weight="700" fill="#b2182b">2/16 (12%)</text>
+<text x="599" y="208" font-size="10.5" font-weight="700" fill="#1e293b">Level 5 (n=9)</text>
+<text x="690" y="225" text-anchor="end" font-size="9" fill="#334155">orig_text</text>
+<rect x="697" y="216" width="116.7" height="10" fill="#1b7837" rx="1.5"/>
+<text x="817.7" y="225" font-size="9" font-weight="700" fill="#1b7837">7/9 (78%)</text>
+<text x="690" y="238" text-anchor="end" font-size="9" fill="#334155">orig_direct</text>
+<rect x="697" y="229" width="83.3" height="10" fill="#2166ac" rx="1.5"/>
+<text x="784.3" y="238" font-size="9" font-weight="700" fill="#2166ac">5/9 (56%)</text>
+<text x="690" y="251" text-anchor="end" font-size="9" fill="#334155">tr_abstract</text>
+<rect x="697" y="242" width="16.7" height="10" fill="#d95f02" rx="1.5"/>
+<text x="717.7" y="251" font-size="9" font-weight="700" fill="#d95f02">1/9 (11%)</text>
+<text x="690" y="264" text-anchor="end" font-size="9" fill="#334155">tr_direct</text>
+<rect x="697" y="255" width="16.7" height="10" fill="#b2182b" rx="1.5"/>
+<text x="717.7" y="264" font-size="9" font-weight="700" fill="#b2182b">1/9 (11%)</text>
+<rect x="585" y="302" width="315" height="288" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="742.5" y="322" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Konu Alanına Göre Başarı (Doğru / Toplam)</text>
+<text x="597" y="346" font-size="9.5" font-weight="700" fill="#1e293b">Algebra (n=7)</text>
+<text x="597" y="360" font-size="9" fill="#475569">orig_text: 7/7 | orig_direct: 7/7 | tr_abstract: 4/7 | tr_direct: 1/7</text>
+<line x1="595" y1="367" x2="890" y2="367" stroke="#e2e8f0"/>
+<text x="597" y="380" font-size="9.5" font-weight="700" fill="#1e293b">Counting &amp; Probability (n=3)</text>
+<text x="597" y="394" font-size="9" fill="#475569">orig_text: 2/3 | orig_direct: 2/3 | tr_abstract: 1/3 | tr_direct: 1/3</text>
+<line x1="595" y1="401" x2="890" y2="401" stroke="#e2e8f0"/>
+<text x="597" y="414" font-size="9.5" font-weight="700" fill="#1e293b">Geometry (n=4)</text>
+<text x="597" y="428" font-size="9" fill="#475569">orig_text: 1/4 | orig_direct: 1/4 | tr_abstract: 1/4 | tr_direct: 1/4</text>
+<line x1="595" y1="435" x2="890" y2="435" stroke="#e2e8f0"/>
+<text x="597" y="448" font-size="9.5" font-weight="700" fill="#1e293b">Intermediate Algebra (n=4)</text>
+<text x="597" y="462" font-size="9" fill="#475569">orig_text: 4/4 | orig_direct: 3/4 | tr_abstract: 0/4 | tr_direct: 0/4</text>
+<line x1="595" y1="469" x2="890" y2="469" stroke="#e2e8f0"/>
+<text x="597" y="482" font-size="9.5" font-weight="700" fill="#1e293b">Number Theory (n=2)</text>
+<text x="597" y="496" font-size="9" fill="#475569">orig_text: 1/2 | orig_direct: 1/2 | tr_abstract: 0/2 | tr_direct: 0/2</text>
+<line x1="595" y1="503" x2="890" y2="503" stroke="#e2e8f0"/>
+<text x="597" y="516" font-size="9.5" font-weight="700" fill="#1e293b">Prealgebra (n=4)</text>
+<text x="597" y="530" font-size="9" fill="#475569">orig_text: 4/4 | orig_direct: 3/4 | tr_abstract: 1/4 | tr_direct: 0/4</text>
+<line x1="595" y1="537" x2="890" y2="537" stroke="#e2e8f0"/>
+<text x="597" y="550" font-size="9.5" font-weight="700" fill="#1e293b">Precalculus (n=1)</text>
+<text x="597" y="564" font-size="9" fill="#475569">orig_text: 1/1 | orig_direct: 0/1 | tr_abstract: 0/1 | tr_direct: 0/1</text>
+<rect x="20" y="614" width="880" height="32" fill="#f1f5f9" stroke="#cbd5e1" rx="4"/>
+<text x="460" y="634" text-anchor="middle" font-size="10.5" fill="#1e293b">✓ Doğru | ⚠ 1024 sınırına takıldı ancak kesilmeden hemen önce doğru değer (3.75) üretildi | ⏱ 1024 token sınırında kesildi (yanlış/eksik) | ✗ Yanlış</text>
+</svg></div>
+
+<table>
+  <tr>
+    <th>Soru</th><th>Konu &amp; Seviye</th><th>Gold</th>
+    <th><code>original_text</code></th><th><code>original_direct</code></th><th><code>trained_abstract</code></th><th><code>trained_direct</code></th>
+  </tr>
+  <tr><td><b>Q01</b><br><span class="meta">test:2960</span></td><td>Intermediate Algebra<br><span class="meta">Level 4</span></td><td><code>3980025</code></td><td class="cell-ok"><b>✓</b> <code>...s** is:  $$ \boxed{1995^2} $$</code><br><span class="meta">1231t · 8.51s</span></td><td class="cell-ok"><b>✓</b> <code>...Answer:  $$ \boxed{1995^2} $$</code><br><span class="meta">963t · 6.67s</span></td><td class="cell-bad"><b>✗</b> <code>1995</code><br><span class="meta">abs:0, 5t · 0.12s</span></td><td class="cell-bad"><b>✗</b> <code>1995</code><br><span class="meta">5t · 0.10s</span></td></tr><tr><td><b>Q02</b><br><span class="meta">test:4223</span></td><td>Prealgebra<br><span class="meta">Level 4</span></td><td><code>24</code></td><td class="cell-ok"><b>✓</b> <code>...he triangle is **24 meters**.</code><br><span class="meta">514t · 3.58s</span></td><td class="cell-ok"><b>✓</b> <code>... $24$ meters.  **Answer: 24**</code><br><span class="meta">260t · 1.82s</span></td><td class="cell-ok"><b>✓</b> <code>24</code><br><span class="meta">abs:0, 3t · 0.09s</span></td><td class="cell-bad"><b>✗</b> <code>18</code><br><span class="meta">3t · 0.08s</span></td></tr><tr><td><b>Q03</b><br><span class="meta">test:81</span></td><td>Algebra<br><span class="meta">Level 4</span></td><td><code>50</code></td><td class="cell-ok"><b>✓</b> <code>...nal Answer:  $$ \boxed{50} $$</code><br><span class="meta">936t · 6.44s</span></td><td class="cell-ok"><b>✓</b> <code>...nal Answer:  $$ \boxed{50} $$</code><br><span class="meta">486t · 3.37s</span></td><td class="cell-bad"><b>✗</b> <code>1</code><br><span class="meta">abs:0, 2t · 0.09s</span></td><td class="cell-bad"><b>✗</b> <code>x=1</code><br><span class="meta">4t · 0.08s</span></td></tr><tr><td><b>Q04</b><br><span class="meta">test:416</span></td><td>Algebra<br><span class="meta">Level 4</span></td><td><code>0</code></td><td class="cell-ok"><b>✓</b> <code>... $ s $** is:  $$ \boxed{0} $$</code><br><span class="meta">716t · 4.91s</span></td><td class="cell-ok"><b>✓</b> <code>... the sum is:  $$ \boxed{0} $$</code><br><span class="meta">474t · 3.28s</span></td><td class="cell-ok"><b>✓</b> <code>0</code><br><span class="meta">abs:0, 2t · 0.09s</span></td><td class="cell-bad"><b>✗</b> <code>-2</code><br><span class="meta">3t · 0.08s</span></td></tr><tr><td><b>Q05</b><br><span class="meta">test:2521</span></td><td>Intermediate Algebra<br><span class="meta">Level 5</span></td><td><code>3 + 2 \sqrt{2}</code></td><td class="cell-ok"><b>✓</b> <code>...  $$ \boxed{3 + 2\sqrt{2}} $$</code><br><span class="meta">1073t · 7.36s</span></td><td class="cell-ok"><b>✓</b> <code>...  $$ \boxed{3 + 2\sqrt{2}} $$</code><br><span class="meta">961t · 7.30s</span></td><td class="cell-bad"><b>✗</b> <code>\frac{3}{2}</code><br><span class="meta">abs:0, 8t · 0.13s</span></td><td class="cell-bad"><b>✗</b> <code>3</code><br><span class="meta">2t · 0.07s</span></td></tr><tr><td><b>Q06</b><br><span class="meta">test:1639</span></td><td>Counting &amp; Probability<br><span class="meta">Level 5</span></td><td><code>\frac{9}{32}</code></td><td class="cell-ok"><b>✓</b> <code>...:  $$ \boxed{\frac{9}{32}} $$</code><br><span class="meta">684t · 4.71s</span></td><td class="cell-ok"><b>✓</b> <code>...:  $$ \boxed{\frac{9}{32}} $$</code><br><span class="meta">655t · 4.52s</span></td><td class="cell-bad"><b>✗</b> <code>\frac{1}{4}</code><br><span class="meta">abs:0, 8t · 0.13s</span></td><td class="cell-bad"><b>✗</b> <code>\frac{1}{4}</code><br><span class="meta">8t · 0.11s</span></td></tr><tr><td><b>Q07</b><br><span class="meta">test:1936</span></td><td>Geometry<br><span class="meta">Level 5</span></td><td><code>1:2</code></td><td class="cell-bad"><b>✗</b> <code>...r:  $$ \boxed{\frac{3}{8}} $$</code><br><span class="meta">2941t · 20.47s</span></td><td class="cell-cap"><b>⏱</b> <code>...ion** is a quadrilateral with</code><br><span class="meta">1024t · 7.09s</span></td><td class="cell-bad"><b>✗</b> <code>1:12</code><br><span class="meta">abs:0, 5t · 0.15s</span></td><td class="cell-bad"><b>✗</b> <code>\frac{1}{12}</code><br><span class="meta">9t · 0.14s</span></td></tr><tr><td><b>Q08</b><br><span class="meta">test:2218</span></td><td>Intermediate Algebra<br><span class="meta">Level 5</span></td><td><code>-4</code></td><td class="cell-ok"><b>✓</b> <code>...nreal** complex number $ z $.</code><br><span class="meta">1014t · 6.98s</span></td><td class="cell-cap"><b>⏱</b> <code>...f(0) = 5(0)^4 - 10(0)^2 + 1 =</code><br><span class="meta">1024t · 7.04s</span></td><td class="cell-bad"><b>✗</b> <code>-16</code><br><span class="meta">abs:0, 4t · 0.10s</span></td><td class="cell-bad"><b>✗</b> <code>-1</code><br><span class="meta">3t · 0.08s</span></td></tr><tr><td><b>Q09</b><br><span class="meta">test:3569</span></td><td>Number Theory<br><span class="meta">Level 4</span></td><td><code>7</code></td><td class="cell-ok"><b>✓</b> <code>...$ is a perfect $ n $th power.</code><br><span class="meta">747t · 5.14s</span></td><td class="cell-ok"><b>✓</b> <code>...Final Answer: $$ \boxed{7} $$</code><br><span class="meta">306t · 2.14s</span></td><td class="cell-bad"><b>✗</b> <code>4</code><br><span class="meta">abs:0, 2t · 0.09s</span></td><td class="cell-bad"><b>✗</b> <code>4</code><br><span class="meta">2t · 0.07s</span></td></tr><tr><td><b>Q10</b><br><span class="meta">test:270</span></td><td>Algebra<br><span class="meta">Level 4</span></td><td><code>10</code></td><td class="cell-ok"><b>✓</b> <code>...hris is **10 years old** now.</code><br><span class="meta">779t · 5.35s</span></td><td class="cell-ok"><b>✓</b> <code>...---  **Answer:** $\boxed{10}$</code><br><span class="meta">604t · 4.17s</span></td><td class="cell-ok"><b>✓</b> <code>10</code><br><span class="meta">abs:0, 3t · 0.09s</span></td><td class="cell-bad"><b>✗</b> <code>12</code><br><span class="meta">3t · 0.08s</span></td></tr><tr><td><b>Q11</b><br><span class="meta">test:3291</span></td><td>Number Theory<br><span class="meta">Level 5</span></td><td><code>240</code></td><td class="cell-bad"><b>✗</b> <code>... figures** using all of them.</code><br><span class="meta">1358t · 9.33s</span></td><td class="cell-cap"><b>⏱</b> <code>...\times 3^2 = 64 \times 9 = 57</code><br><span class="meta">1024t · 7.03s</span></td><td class="cell-bad"><b>✗</b> <code>36</code><br><span class="meta">abs:0, 3t · 0.10s</span></td><td class="cell-bad"><b>✗</b> <code>36</code><br><span class="meta">3t · 0.08s</span></td></tr><tr><td><b>Q12</b><br><span class="meta">test:2075</span></td><td>Geometry<br><span class="meta">Level 4</span></td><td><code>\frac{12}{35}</code></td><td class="cell-ok"><b>✓</b> <code>...the area of triangle $ ABC $.</code><br><span class="meta">345t · 2.40s</span></td><td class="cell-ok"><b>✓</b> <code>...  $$ \boxed{\frac{12}{35}} $$</code><br><span class="meta">292t · 2.03s</span></td><td class="cell-ok"><b>✓</b> <code>\frac{12}{35}</code><br><span class="meta">abs:0, 10t · 0.14s</span></td><td class="cell-ok"><b>✓</b> <code>\frac{12}{35}</code><br><span class="meta">10t · 0.12s</span></td></tr><tr><td><b>Q13</b><br><span class="meta">test:783</span></td><td>Algebra<br><span class="meta">Level 5</span></td><td><code>(0,1]</code></td><td class="cell-ok"><b>✓</b> <code>...Answer:  $$ \boxed{(0, 1]} $$</code><br><span class="meta">353t · 2.47s</span></td><td class="cell-ok"><b>✓</b> <code>...1] $.  **Answer:** $ (0, 1] $</code><br><span class="meta">149t · 1.06s</span></td><td class="cell-ok"><b>✓</b> <code>(0,1]</code><br><span class="meta">abs:0, 6t · 0.12s</span></td><td class="cell-ok"><b>✓</b> <code>\left(0,1\right]</code><br><span class="meta">10t · 0.12s</span></td></tr><tr><td><b>Q14</b><br><span class="meta">test:1923</span></td><td>Geometry<br><span class="meta">Level 4</span></td><td><code>3.75</code></td><td class="cell-bad"><b>✗</b> <code>...gon is **3.00 square units**.</code><br><span class="meta">1565t · 10.71s</span></td><td class="cell-warn"><b>⚠</b> <code>...le} = 4 - 0.25 = 3.75 $$  ---</code><br><span class="meta">1024t · 7.02s</span></td><td class="cell-bad"><b>✗</b> <code>3.00</code><br><span class="meta">abs:0, 5t · 0.11s</span></td><td class="cell-bad"><b>✗</b> <code>3.00</code><br><span class="meta">5t · 0.09s</span></td></tr><tr><td><b>Q15</b><br><span class="meta">test:3922</span></td><td>Prealgebra<br><span class="meta">Level 4</span></td><td><code>10</code></td><td class="cell-ok"><b>✓</b> <code>...nal Answer:  $$ \boxed{10} $$</code><br><span class="meta">261t · 1.83s</span></td><td class="cell-ok"><b>✓</b> <code>...nal Answer:  $$ \boxed{10} $$</code><br><span class="meta">183t · 1.30s</span></td><td class="cell-bad"><b>✗</b> <code>12</code><br><span class="meta">abs:0, 3t · 0.09s</span></td><td class="cell-bad"><b>✗</b> <code>12</code><br><span class="meta">3t · 0.07s</span></td></tr><tr><td><b>Q16</b><br><span class="meta">test:2995</span></td><td>Intermediate Algebra<br><span class="meta">Level 5</span></td><td><code>-99</code></td><td class="cell-ok"><b>✓</b> <code>...al Answer:  $$ \boxed{-99} $$</code><br><span class="meta">1011t · 6.94s</span></td><td class="cell-ok"><b>✓</b> <code>... -70 + (-29) = \boxed{-99} $$</code><br><span class="meta">898t · 6.17s</span></td><td class="cell-bad"><b>✗</b> <code>-1</code><br><span class="meta">abs:0, 3t · 0.09s</span></td><td class="cell-bad"><b>✗</b> <code>-1</code><br><span class="meta">3t · 0.08s</span></td></tr><tr><td><b>Q17</b><br><span class="meta">test:1328</span></td><td>Counting &amp; Probability<br><span class="meta">Level 5</span></td><td><code>\frac{781}{1024}</code></td><td class="cell-ok"><b>✓</b> <code>...lem **before her sixth try**.</code><br><span class="meta">411t · 2.85s</span></td><td class="cell-ok"><b>✓</b> <code>...r: $\boxed{\frac{781}{1024}}$</code><br><span class="meta">225t · 1.59s</span></td><td class="cell-bad"><b>✗</b> <code>\frac{15}{16}</code><br><span class="meta">abs:0, 10t · 0.14s</span></td><td class="cell-bad"><b>✗</b> <code>\frac{15}{16}</code><br><span class="meta">10t · 0.12s</span></td></tr><tr><td><b>Q18</b><br><span class="meta">test:4363</span></td><td>Prealgebra<br><span class="meta">Level 4</span></td><td><code>3</code></td><td class="cell-ok"><b>✓</b> <code>...city in $ n $ years is **3**.</code><br><span class="meta">537t · 3.70s</span></td><td class="cell-ok"><b>✓</b> <code>...er $ n $ is:  $$ \boxed{3} $$</code><br><span class="meta">423t · 2.92s</span></td><td class="cell-bad"><b>✗</b> <code>4</code><br><span class="meta">abs:0, 2t · 0.09s</span></td><td class="cell-bad"><b>✗</b> <code>4</code><br><span class="meta">2t · 0.08s</span></td></tr><tr><td><b>Q19</b><br><span class="meta">test:1693</span></td><td>Geometry<br><span class="meta">Level 4</span></td><td><code>28-2\pi</code></td><td class="cell-bad"><b>✗</b> <code>...wer:  $$ \boxed{32 - 2\pi} $$</code><br><span class="meta">656t · 4.53s</span></td><td class="cell-bad"><b>✗</b> <code>...wer:  $$ \boxed{32 - 2\pi} $$</code><br><span class="meta">421t · 2.92s</span></td><td class="cell-bad"><b>✗</b> <code>32</code><br><span class="meta">abs:0, 3t · 0.10s</span></td><td class="cell-bad"><b>✗</b> <code>16</code><br><span class="meta">3t · 0.08s</span></td></tr><tr><td><b>Q20</b><br><span class="meta">test:1402</span></td><td>Counting &amp; Probability<br><span class="meta">Level 4</span></td><td><code>\frac{1}{3}</code></td><td class="cell-bad"><b>✗</b> <code>...is **$\boxed{\frac{1}{6}}$**.</code><br><span class="meta">828t · 5.69s</span></td><td class="cell-bad"><b>✗</b> <code>...r:  $$ \boxed{\frac{1}{6}} $$</code><br><span class="meta">721t · 4.96s</span></td><td class="cell-ok"><b>✓</b> <code>\frac{1}{3}</code><br><span class="meta">abs:0, 8t · 0.13s</span></td><td class="cell-ok"><b>✓</b> <code>\frac{1}{3}</code><br><span class="meta">8t · 0.11s</span></td></tr><tr><td><b>Q21</b><br><span class="meta">test:1182</span></td><td>Algebra<br><span class="meta">Level 4</span></td><td><code>\$3800</code></td><td class="cell-ok"><b>✓</b> <code>...00** when he is 18 years old.</code><br><span class="meta">286t · 2.00s</span></td><td class="cell-ok"><b>✓</b> <code>... 3800 $$  **Answer: \$3800**.</code><br><span class="meta">189t · 1.34s</span></td><td class="cell-bad"><b>✗</b> <code>2180</code><br><span class="meta">abs:0, 5t · 0.11s</span></td><td class="cell-bad"><b>✗</b> <code>\$2180</code><br><span class="meta">6t · 0.10s</span></td></tr><tr><td><b>Q22</b><br><span class="meta">test:3676</span></td><td>Prealgebra<br><span class="meta">Level 5</span></td><td><code>1093</code></td><td class="cell-ok"><b>✓</b> <code>... ### ✅ Final Answer: **1093**</code><br><span class="meta">1123t · 7.72s</span></td><td class="cell-bad"><b>✗</b> <code>...## ✅ Final Answer: **1092.5**</code><br><span class="meta">853t · 5.87s</span></td><td class="cell-bad"><b>✗</b> <code>102</code><br><span class="meta">abs:0, 4t · 0.11s</span></td><td class="cell-bad"><b>✗</b> <code>101</code><br><span class="meta">4t · 0.09s</span></td></tr><tr><td><b>Q23</b><br><span class="meta">test:692</span></td><td>Algebra<br><span class="meta">Level 4</span></td><td><code>19</code></td><td class="cell-ok"><b>✓</b> <code>...nal Answer:  $$ \boxed{19} $$</code><br><span class="meta">544t · 3.76s</span></td><td class="cell-ok"><b>✓</b> <code>... + y = 15 + 4 = \boxed{19} $$</code><br><span class="meta">471t · 3.24s</span></td><td class="cell-bad"><b>✗</b> <code>12</code><br><span class="meta">abs:0, 3t · 0.10s</span></td><td class="cell-bad"><b>✗</b> <code>14</code><br><span class="meta">3t · 0.08s</span></td></tr><tr><td><b>Q24</b><br><span class="meta">test:525</span></td><td>Algebra<br><span class="meta">Level 4</span></td><td><code>1</code></td><td class="cell-ok"><b>✓</b> <code>...inal Answer:  $$ \boxed{1} $$</code><br><span class="meta">422t · 2.93s</span></td><td class="cell-ok"><b>✓</b> <code>...(f(10)) = 1 $$  **Answer: 1**</code><br><span class="meta">253t · 1.77s</span></td><td class="cell-ok"><b>✓</b> <code>1</code><br><span class="meta">abs:0, 2t · 0.08s</span></td><td class="cell-bad"><b>✗</b> <code>10</code><br><span class="meta">3t · 0.08s</span></td></tr><tr><td><b>Q25</b><br><span class="meta">test:4511</span></td><td>Precalculus<br><span class="meta">Level 4</span></td><td><code>\frac{29}{15}</code></td><td class="cell-ok"><b>✓</b> <code>...$$ \boxed{\frac{841}{435}} $$</code><br><span class="meta">1130t · 7.76s</span></td><td class="cell-cap"><b>⏱</b> <code>...ac{435}{308}} = \frac{841}{43</code><br><span class="meta">1024t · 7.01s</span></td><td class="cell-bad"><b>✗</b> <code>\frac{1}{7}</code><br><span class="meta">abs:0, 8t · 0.12s</span></td><td class="cell-bad"><b>✗</b> <code>\frac{1}{7}</code><br><span class="meta">8t · 0.11s</span></td></tr>
+</table>
+
+<div class="page-break"></div>
+<h3>Tüm 25 Test Sorusu İçin Detaylı Değerlendirme Notları</h3>
+<ol class="notes-list">
+  <li><b>Q01</b> (<code>test:2960</code>, Gold: <code>3980025</code>): <b>orig_text:</b> Dogru (1995^2 = 3980025; acilmamis uslu ifade, regex exact_match kacirir) | <b>orig_dir:</b> Dogru (1995^2 = 3980025; acilmamis uslu ifade, regex exact_match kacirir) | <b>tr_abs:</b> Yanlis (1995; karesi alinmamis) | <b>tr_dir:</b> Yanlis (1995; karesi alinmamis)</li><li><b>Q02</b> (<code>test:4223</code>, Gold: <code>24</code>): <b>orig_text:</b> Dogru (\boxed{24}) | <b>orig_dir:</b> Dogru (24; \boxed{} kullanmadigi icin regex kacirir) | <b>tr_abs:</b> Dogru (24) | <b>tr_dir:</b> Yanlis (18)</li><li><b>Q03</b> (<code>test:81</code>, Gold: <code>50</code>): <b>orig_text:</b> Dogru (\boxed{50}) | <b>orig_dir:</b> Dogru (\boxed{50}) | <b>tr_abs:</b> Yanlis (1) | <b>tr_dir:</b> Yanlis (x=1)</li><li><b>Q04</b> (<code>test:416</code>, Gold: <code>0</code>): <b>orig_text:</b> Dogru (\boxed{0}) | <b>orig_dir:</b> Dogru (\boxed{0}) | <b>tr_abs:</b> Dogru (0) | <b>tr_dir:</b> Yanlis (-2)</li><li><b>Q05</b> (<code>test:2521</code>, Gold: <code>3 + 2 \sqrt{2}</code>): <b>orig_text:</b> Dogru (\boxed{3 + 2\sqrt{2}}) | <b>orig_dir:</b> Dogru (\boxed{3 + 2\sqrt{2}}) | <b>tr_abs:</b> Yanlis (\frac{3}{2}) | <b>tr_dir:</b> Yanlis (3)</li><li><b>Q06</b> (<code>test:1639</code>, Gold: <code>\frac{9}{32}</code>): <b>orig_text:</b> Dogru (\boxed{\frac{9}{32}}) | <b>orig_dir:</b> Dogru (\boxed{\frac{9}{32}}) | <b>tr_abs:</b> Yanlis (\frac{1}{4}) | <b>tr_dir:</b> Yanlis (\frac{1}{4})</li><li><b>Q07</b> (<code>test:1936</code>, Gold: <code>1:2</code>): <b>orig_text:</b> Yanlis (\boxed{3/8}; Asymptote koordinatlarinda hata) | <b>orig_dir:</b> Yanlis / 1024 token sinirina takildi (kesildi; ayrica yanlis alan 1/2 varsaydi) | <b>tr_abs:</b> Yanlis (1:12) | <b>tr_dir:</b> Yanlis (\frac{1}{12})</li><li><b>Q08</b> (<code>test:2218</code>, Gold: <code>-4</code>): <b>orig_text:</b> Dogru (\boxed{-4}) | <b>orig_dir:</b> Yanlis / 1024 token sinirina takildi (f(+-1) hesaplanmadan kesildi) | <b>tr_abs:</b> Yanlis (-16) | <b>tr_dir:</b> Yanlis (-1)</li><li><b>Q09</b> (<code>test:3569</code>, Gold: <code>7</code>): <b>orig_text:</b> Dogru (\boxed{7}) | <b>orig_dir:</b> Dogru (\boxed{7}) | <b>tr_abs:</b> Yanlis (4) | <b>tr_dir:</b> Yanlis (4)</li><li><b>Q10</b> (<code>test:270</code>, Gold: <code>10</code>): <b>orig_text:</b> Dogru (\boxed{10}) | <b>orig_dir:</b> Dogru (\boxed{10}) | <b>tr_abs:</b> Dogru (10) | <b>tr_dir:</b> Yanlis (12)</li><li><b>Q11</b> (<code>test:3291</code>, Gold: <code>240</code>): <b>orig_text:</b> Yanlis (\boxed{3072}; 1xN haric tuttu ve 20 bolenli 240 i atladi) | <b>orig_dir:</b> Yanlis / 1024 token sinirina takildi (576 yonunde ilerlerken kesildi) | <b>tr_abs:</b> Yanlis (36) | <b>tr_dir:</b> Yanlis (36)</li><li><b>Q12</b> (<code>test:2075</code>, Gold: <code>\frac{12}{35}</code>): <b>orig_text:</b> Dogru (\boxed{\frac{12}{35}}) | <b>orig_dir:</b> Dogru (\boxed{\frac{12}{35}}) | <b>tr_abs:</b> Dogru (\frac{12}{35}) | <b>tr_dir:</b> Dogru (\frac{12}{35})</li><li><b>Q13</b> (<code>test:783</code>, Gold: <code>(0,1]</code>): <b>orig_text:</b> Dogru (\boxed{(0, 1]}) | <b>orig_dir:</b> Dogru ((0,1]; \boxed{} yok, regex kacirir) | <b>tr_abs:</b> Dogru ((0,1]) | <b>tr_dir:</b> Dogru (\left(0,1\right])</li><li><b>Q14</b> (<code>test:1923</code>, Gold: <code>3.75</code>): <b>orig_text:</b> Yanlis (\boxed{3.00}; ucgen kosesini (-1,1) yerine (0,-1) aldi) | <b>orig_dir:</b> 1024 token sinirina takildi ama kesilmeden hemen once 4 - 0.25 = 3.75 buldu | <b>tr_abs:</b> Yanlis (3.00) | <b>tr_dir:</b> Yanlis (3.00)</li><li><b>Q15</b> (<code>test:3922</code>, Gold: <code>10</code>): <b>orig_text:</b> Dogru (\boxed{10}) | <b>orig_dir:</b> Dogru (\boxed{10}) | <b>tr_abs:</b> Yanlis (12) | <b>tr_dir:</b> Yanlis (12)</li><li><b>Q16</b> (<code>test:2995</code>, Gold: <code>-99</code>): <b>orig_text:</b> Dogru (\boxed{-99}) | <b>orig_dir:</b> Dogru (\boxed{-99}) | <b>tr_abs:</b> Yanlis (-1) | <b>tr_dir:</b> Yanlis (-1)</li><li><b>Q17</b> (<code>test:1328</code>, Gold: <code>\frac{781}{1024}</code>): <b>orig_text:</b> Dogru (\boxed{\frac{781}{1024}}) | <b>orig_dir:</b> Dogru (\boxed{\frac{781}{1024}}) | <b>tr_abs:</b> Yanlis (\frac{15}{16}) | <b>tr_dir:</b> Yanlis (\frac{15}{16})</li><li><b>Q18</b> (<code>test:4363</code>, Gold: <code>3</code>): <b>orig_text:</b> Dogru (\boxed{3}) | <b>orig_dir:</b> Dogru (\boxed{3}) | <b>tr_abs:</b> Yanlis (4) | <b>tr_dir:</b> Yanlis (4)</li><li><b>Q19</b> (<code>test:1693</code>, Gold: <code>28-2\pi</code>): <b>orig_text:</b> Yanlis (\boxed{32 - 2\pi}; 2x2 kesisim alanini cikarmayi unuttu) | <b>orig_dir:</b> Yanlis (\boxed{32 - 2\pi}; 2x2 kesisim alanini cikarmayi unuttu) | <b>tr_abs:</b> Yanlis (32) | <b>tr_dir:</b> Yanlis (16)</li><li><b>Q20</b> (<code>test:1402</code>, Gold: <code>\frac{1}{3}</code>): <b>orig_text:</b> Yanlis (\boxed{1/6}; Bob torbasindaki 2 ayni rengi 1 saydi) | <b>orig_dir:</b> Yanlis (\boxed{1/6}; Bob torbasindaki 2 ayni rengi 1 saydi) | <b>tr_abs:</b> Dogru (\frac{1}{3}) | <b>tr_dir:</b> Dogru (\frac{1}{3})</li><li><b>Q21</b> (<code>test:1182</code>, Gold: <code>\$3800</code>): <b>orig_text:</b> Dogru (\boxed{3800}; $ isaretsiz, regex kacirabilir) | <b>orig_dir:</b> Dogru ($3800; \boxed{} yok, regex kacirir) | <b>tr_abs:</b> Yanlis (2180) | <b>tr_dir:</b> Yanlis (\$2180)</li><li><b>Q22</b> (<code>test:3676</code>, Gold: <code>1093</code>): <b>orig_text:</b> Dogru (1093; \boxed{} yok, regex kacirir) | <b>orig_dir:</b> Yanlis (1092.5; bos 52| satirina 520 ekledi) | <b>tr_abs:</b> Yanlis (102) | <b>tr_dir:</b> Yanlis (101)</li><li><b>Q23</b> (<code>test:692</code>, Gold: <code>19</code>): <b>orig_text:</b> Dogru (\boxed{19}) | <b>orig_dir:</b> Dogru (\boxed{19}) | <b>tr_abs:</b> Yanlis (12) | <b>tr_dir:</b> Yanlis (14)</li><li><b>Q24</b> (<code>test:525</code>, Gold: <code>1</code>): <b>orig_text:</b> Dogru (\boxed{1}) | <b>orig_dir:</b> Dogru (1; \boxed{} yok, regex kacirir) | <b>tr_abs:</b> Dogru (1) | <b>tr_dir:</b> Yanlis (10)</li><li><b>Q25</b> (<code>test:4511</code>, Gold: <code>\frac{29}{15}</code>): <b>orig_text:</b> Dogru (\boxed{841/435} = 29/15; sadelestirilmemis kesir, regex exact_match kacirir) | <b>orig_dir:</b> Yanlis / 1024 token sinirina takildi (\frac{841}{43 aninda kesildi) | <b>tr_abs:</b> Yanlis (\frac{1}{7}) | <b>tr_dir:</b> Yanlis (\frac{1}{7})</li>
+</ol>
+
+<h2>6. Kök Neden Özeti ve Sonraki Deney Önerileri</h2>
+<ol>
+  <li><b>Erken Kapanış Çöküşünü Önleme:</b> <code>supervise_end: true</code> + tek başına SFT yerine ya minimum abstract uzunluğu / kapanış cezası uygulanmalı, ya da makaledeki <b>GRPO/RL doğruluk ödülü</b> eklenerek yalnızca doğru cevaba katkı sağlayan <code>&lt;token_k&gt;</code> dizileri ödüllendirilmelidir.</li>
+  <li><b>CoT Amputasyonunu Önleme:</b> Cevap hedefi yalnızca 2–15 tokenlık bare <code>gold</code> etiketi olduğunda LoRA akıl yürütmeyi silmektedir. Aynı bütçeyle eğitilmiş bir <b>kısa-CoT</b> kontrol koşulu eklenmeli ve <code>trained_direct</code> şablon uyumsuzluğu ayrıştırılmalıdır.</li>
+  <li><b>Müdahale ve Değerlendirme İyileştirmesi:</b> Şu an tüm test abstract dizileri boş olduğundan <code>vllm_run.py interventions</code> etkisizdir; öncelikle boş olmayan kod üreten bir checkpoint alınmalıdır. Değerlendirmede <code>SymPy/math_verify</code> tabanlı sembolik eşdeğerlik kullanılmalı ve <code>original_direct</code> tavanı 2048+ tokena çıkarılmalıdır.</li>
+</ol>
+
+</body>
+</html>

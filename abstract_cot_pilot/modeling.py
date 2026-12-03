@@ -1,0 +1,202 @@
+"""Build LoRA plus tied trainable token rows, single-pass bottleneck losses and cached autoregressive decoding for Qwen3."""
+
+import time
+import torch
+from torch import nn
+from torch.nn import functional as F
+from .protocol import ANSWER, COT, END, layout, code_names
+
+
+class TokenRows(nn.Module):
+    def __init__(self, embedding, token_ids, seed):
+        super().__init__()
+        self.base = embedding
+        self.base.weight.requires_grad_(False)
+        self.register_buffer('ids', torch.tensor(token_ids, device=embedding.weight.device))
+        generator = torch.Generator(device=embedding.weight.device).manual_seed(seed)
+        scale = embedding.weight.detach().float().std()
+        initial = torch.randn((len(token_ids), embedding.weight.shape[1]), generator=generator,
+                              device=embedding.weight.device, dtype=embedding.weight.dtype) * scale
+        self.rows = nn.Parameter(initial)
+
+    @property
+    def weight(self):
+        return self.base.weight
+
+    def forward(self, ids):
+        old = self.base(ids)
+        matches = ids.unsqueeze(-1) == self.ids
+        indices = matches.long().argmax(-1)
+        new = F.embedding(indices, self.rows)
+        return torch.where(matches.any(-1).unsqueeze(-1), new, old)
+
+
+class TokenHead(nn.Module):
+    def __init__(self, head, embedding):
+        super().__init__()
+        self.base = head
+        self.embedding = embedding
+
+    @property
+    def weight(self):
+        return self.base.weight
+
+    def forward(self, hidden):
+        logits = self.base(hidden)
+        updated = F.linear(hidden, self.embedding.rows)
+        return logits.index_copy(-1, self.embedding.ids, updated)
+
+
+def sync():
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
+
+
+def load_model(config, tokenizer, device='cuda', adapter=None):
+    from transformers import AutoModelForCausalLM
+    from peft import LoraConfig, get_peft_model, PeftModel
+    torch.manual_seed(config['seed'])
+    dtype = torch.bfloat16 if device == 'cuda' else torch.float32
+    model = AutoModelForCausalLM.from_pretrained(
+        config['model'], revision=config['model_revision'], dtype=dtype,
+        attn_implementation=config['attention'], low_cpu_mem_usage=True)
+    if len(tokenizer) > model.get_input_embeddings().weight.shape[0]:
+        model.resize_token_embeddings(len(tokenizer))
+    if not model.config.tie_word_embeddings:
+        raise ValueError('This pilot expects tied input/output weights (Qwen3-4B).')
+    if adapter:
+        model = PeftModel.from_pretrained(model, str(adapter), is_trainable=True)
+    else:
+        model = get_peft_model(model, LoraConfig(
+            r=config['lora_rank'], lora_alpha=config['lora_alpha'], lora_dropout=0.0,
+            target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'],
+            task_type='CAUSAL_LM', bias='none'))
+    model.to(device)
+    names = code_names(config['codebook_size']) + ['<beginabstract>', '<endabstract>']
+    ids = tokenizer.convert_tokens_to_ids(names)
+    embedding = TokenRows(model.get_input_embeddings(), ids, config['seed'])
+    head = TokenHead(model.get_output_embeddings(), embedding)
+    model.set_input_embeddings(embedding)
+    model.set_output_embeddings(head)
+    if adapter:
+        saved = torch.load(str(adapter / 'token_rows.pt'), map_location=device, weights_only=True)
+        if saved['ids'] != ids:
+            raise ValueError('Checkpoint token IDs differ from tokenizer.')
+        embedding.rows.data.copy_(saved['rows'].to(device=device, dtype=dtype))
+    model.config.use_cache = False
+    model.enable_input_require_grads()
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False})
+    return model, embedding
+
+
+def save_adapter(model, embedding, tokenizer, path):
+    path.mkdir(parents=True, exist_ok=True)
+    model.save_pretrained(path, save_embedding_layers=False)
+    tokenizer.save_pretrained(path)
+    torch.save({'ids': embedding.ids.tolist(), 'rows': embedding.rows.detach().cpu()}, path / 'token_rows.pt')
+
+
+def prompt_ids(tokenizer, question, instruction):
+    from .protocol import SYSTEM
+    return tokenizer.apply_chat_template([
+        {'role': 'system', 'content': SYSTEM},
+        {'role': 'user', 'content': question + '\n\n' + instruction}],
+        tokenize=True, add_generation_prompt=True, enable_thinking=False)
+
+
+def make_batch(tokenizer, row, codes, config, bottleneck):
+    from .protocol import ABSTRACT
+    prompt = prompt_ids(tokenizer, row['problem'], ABSTRACT)
+    cot = tokenizer.encode(row['solution'] + '\n', add_special_tokens=False) if bottleneck else []
+    answer = tokenizer.encode(row['gold'], add_special_tokens=False)
+    begin, end = tokenizer.convert_tokens_to_ids(['<beginabstract>', '<endabstract>'])
+    ids, segments, targets = layout(prompt, cot, codes, begin, end, answer,
+                                    tokenizer.eos_token_id, bottleneck, config['supervise_delimiters'])
+    if len(ids) > config['max_length']:
+        raise ValueError(f"Sample {row['id']} exceeds max_length; no silent truncation.")
+    return ids, segments, targets
+
+
+def attention_bias(segments, bottleneck, device, dtype):
+    groups = torch.tensor(segments, device=device)
+    allowed = torch.ones((len(segments), len(segments)), device=device, dtype=torch.bool).tril_()
+    if bottleneck:
+        blocked = ((groups == END) | (groups == ANSWER))[:, None] & (groups == COT)[None, :]
+        allowed &= ~blocked
+    mask = torch.zeros((1, 1, len(segments), len(segments)), device=device, dtype=dtype)
+    return mask.masked_fill_(~allowed, torch.finfo(dtype).min)
+
+
+def loss_parts(model, batch, bottleneck):
+    ids, segments, targets = batch
+    device = model.device
+    seq = len(ids)
+    mask = attention_bias(segments, bottleneck, device, model.dtype)
+    out = model(input_ids=torch.tensor([ids], device=device), attention_mask=mask, use_cache=False)
+    selected = torch.tensor(targets[1:], device=device)
+    labels = torch.tensor(ids[1:], device=device)
+    values = F.cross_entropy(out.logits[0, :-1][selected].float(), labels[selected], reduction='none')
+    groups = torch.tensor(segments[1:], device=device)[selected]
+    answer = groups == ANSWER
+    abstract = ~answer
+    loss = values.mean()
+    stats = {'loss': loss.item(), 'answer_loss': values[answer].mean().item(),
+             'abstract_loss': values[abstract].mean().item() if abstract.any() else None,
+             'answer_targets': int(answer.sum()), 'abstract_targets': int(abstract.sum()),
+             'sequence_tokens': seq}
+    return loss, stats
+
+
+@torch.inference_mode()
+def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=0, capture=False):
+    if not prefix:
+        raise ValueError('Empty generation prefix.')
+    was_training = model.training
+    model.eval()
+    device = model.device
+    generator = torch.Generator(device=device).manual_seed(seed)
+    allowed = torch.tensor(allowed_ids, device=device)
+    tokens, hidden = [], []
+    handle = None
+    if capture:
+        norm = model.get_base_model().model.norm
+        def collect(module, inputs, output):
+            hidden.append(output[0, -1].detach().float().cpu())
+        handle = norm.register_forward_hook(collect)
+    cache = None
+    ids = torch.tensor([prefix], device=device)
+    sync()
+    start = time.perf_counter()
+    ttft, prefill = None, None
+    reason = 'length'
+    try:
+        for i in range(max_tokens):
+            total = len(prefix) + i
+            out = model(input_ids=ids, attention_mask=torch.ones((1, total), device=device, dtype=torch.long),
+                        past_key_values=cache, use_cache=True, logits_to_keep=1)
+            cache = out.past_key_values
+            scores = out.logits[0, -1, allowed].float()
+            if sample:
+                choice = torch.multinomial(scores.softmax(-1), 1, generator=generator)
+            else:
+                choice = scores.argmax().reshape(1)
+            token = int(allowed[choice].item())
+            sync()
+            if ttft is None:
+                ttft = time.perf_counter() - start
+                prefill = ttft
+            tokens.append(token)
+            if token in stop_ids:
+                reason = 'stop'
+                break
+            ids = torch.tensor([[token]], device=device)
+            del out
+    finally:
+        if handle:
+            handle.remove()
+        model.train(was_training)
+    sync()
+    elapsed = time.perf_counter() - start
+    return tokens, {'seconds': elapsed, 'ttft_seconds': ttft, 'prefill_and_first_token_seconds': prefill,
+                    'generated_tokens': len(tokens), 'finish_reason': reason,
+                    'tokens_per_second': len(tokens)/elapsed if elapsed else None}, hidden

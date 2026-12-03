@@ -1,0 +1,84 @@
+"""Exercise the actual Qwen3/PEFT mask, loss and adapter round-trip on a tiny randomly initialized CPU model without downloads."""
+
+import json
+import gc
+import tempfile
+import unittest
+from pathlib import Path
+import torch
+from abstract_cot_pilot.modeling import attention_bias, load_model, loss_parts, save_adapter
+from abstract_cot_pilot.protocol import PROMPT, COT, ABS, END, ANSWER, allowed_edge, code_names
+
+
+class MaskTests(unittest.TestCase):
+    def test_vectorized_mask_matches_edge_contract(self):
+        segments = [PROMPT, COT, COT, ABS, ABS, END, ANSWER, ANSWER]
+        for bottleneck in [False, True]:
+            actual = attention_bias(segments, bottleneck, 'cpu', torch.float32)[0, 0] == 0
+            expected = torch.tensor([[allowed_edge(q, k, segments, bottleneck) for k in range(8)] for q in range(8)])
+            self.assertTrue(torch.equal(actual, expected))
+
+
+class TinyTokenizer:
+    def __len__(self):
+        return 300
+
+    def convert_tokens_to_ids(self, names):
+        mapping = {name: 234+i for i, name in enumerate(code_names(64)+['<beginabstract>', '<endabstract>'])}
+        return [mapping[name] for name in names]
+
+    def save_pretrained(self, path):
+        (path/'tiny-tokenizer.json').write_text(json.dumps({'vocab_size': 300}))
+
+
+class QwenIntegrationTests(unittest.TestCase):
+    def test_real_mask_gradients_and_lora_roundtrip(self):
+        from transformers import Qwen3Config, Qwen3ForCausalLM
+        from abstract_cot_pilot.validation import check_actual_mask
+        import peft
+        with tempfile.TemporaryDirectory() as temporary:
+            base_path = Path(temporary)/'base'
+            base = Qwen3ForCausalLM(Qwen3Config(vocab_size=300, hidden_size=32, intermediate_size=64,
+                        num_hidden_layers=2, num_attention_heads=4, num_key_value_heads=2,
+                        head_dim=8, tie_word_embeddings=True))
+            base.save_pretrained(base_path)
+            cfg = {'model': str(base_path), 'model_revision': 'main', 'attention': 'sdpa',
+                   'seed': 67, 'codebook_size': 64, 'lora_rank': 2, 'lora_alpha': 4}
+            tokenizer = TinyTokenizer()
+            model, rows = load_model(cfg, tokenizer, device='cpu')
+            self.assertTrue(all(r['passed'] for r in check_actual_mask(model)))
+            batch = ([100, 101, 102, 298, 234, 299, 103, 104],
+                     [PROMPT, PROMPT, COT, ABS, ABS, END, ANSWER, ANSWER],
+                     [False, False, False, False, True, False, True, True])
+            original = rows.base.weight.detach().clone()
+            optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=.01)
+            model.train()
+            loss, _ = loss_parts(model, batch, True)
+            loss.backward()
+            self.assertGreater(rows.rows.grad.abs().sum().item(), 0)
+            self.assertTrue(any(p.grad is not None and p.grad.abs().sum() > 0
+                                for name, p in model.named_parameters() if 'lora_' in name))
+            optimizer.step()
+            self.assertTrue(torch.equal(original, rows.base.weight))
+            model.eval()
+            inputs = torch.tensor([[100, 234, 299]])
+            with torch.no_grad():
+                expected = model(input_ids=inputs).logits
+            checkpoint = Path(temporary)/'adapter'
+            save_adapter(model, rows, tokenizer, checkpoint)
+            restored, restored_rows = load_model(cfg, tokenizer, device='cpu', adapter=checkpoint)
+            restored.eval()
+            with torch.no_grad():
+                actual = restored(input_ids=inputs).logits
+            self.assertTrue(torch.equal(rows.rows, restored_rows.rows))
+            self.assertTrue(torch.allclose(expected, actual, atol=1e-6, rtol=1e-6))
+            from abstract_cot_pilot.modeling import decode
+            cached, metrics, _ = decode(restored, [100, 234, 299], list(range(234)), 3, set())
+            self.assertEqual(len(cached), 3)
+            self.assertTrue(metrics['ttft_seconds'] > 0)
+            del base, model, rows, optimizer, restored, restored_rows, loss, expected, actual
+            gc.collect()
+
+
+if __name__ == '__main__':
+    unittest.main()

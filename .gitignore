@@ -1,0 +1,9 @@
+.venv*/
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/
+experiments/**/checkpoints/
+experiments/**/smoke-checkpoint/
+experiments/**/diagnostics/*.pt
+experiments/**/training.pt

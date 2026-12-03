@@ -106,6 +106,11 @@ def check(config, root):
                int(config.get('grpo_steps', 0)) > 0 and int(config.get('grpo_group_size', 0)) >= 2
                and int(config.get('grpo_max_abstract_tokens', 0)) > 0 and int(config.get('grpo_max_answer_tokens', 0)) > 0,
                'Positive GRPO steps, budgets and group_size >= 2 required when grpo_enabled is true.')
+        if config.get('grpo_judge_enabled'):
+            from .judge import load_api_key
+            record('grpo judge key & model',
+                   bool(load_api_key(config)) and bool(config.get('grpo_judge_model', '').strip()),
+                   f"Set {config.get('grpo_judge_api_key_env', 'GROQ_API_KEY')} and non-empty grpo_judge_model.")
     write_json(root/'check.json', {'time': stamp(), 'environment': env, 'checks': rows})
     if not all(r['passed'] for r in rows):
         raise RuntimeError(f'Checks failed. Fix FAIL items before smoke. Details: {root / "check.json"}')
@@ -174,7 +179,7 @@ def tokenizer_for(root):
     return AutoTokenizer.from_pretrained(root/'tokenizer', local_files_only=True)
 
 
-def codes_for(model, tokenizer, row, config, teacher, sample, seed, capture=False, min_tokens=0, temperature=1.0):
+def codes_for(model, tokenizer, row, config, teacher, sample, seed, capture=False, min_tokens=0, temperature=1.0, repetition_penalty=1.0):
     from .modeling import decode, prompt_ids
     prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT)
     if teacher:
@@ -182,7 +187,8 @@ def codes_for(model, tokenizer, row, config, teacher, sample, seed, capture=Fals
     begin, end = tokenizer.convert_tokens_to_ids(['<beginabstract>', '<endabstract>'])
     ids = tokenizer.convert_tokens_to_ids(code_names(config['codebook_size']))
     tokens, info, hidden = decode(model, prefix+[begin], ids+[end], config['max_abstract_tokens'], {end},
-                                  sample, seed, capture, min_tokens=min_tokens, temperature=temperature)
+                                  sample, seed, capture, min_tokens=min_tokens, temperature=temperature,
+                                  repetition_penalty=repetition_penalty)
     if tokens and tokens[-1] == end:
         tokens.pop()
     info['code_tokens'] = len(tokens)
@@ -213,12 +219,16 @@ def smoke(config, root):
     rows_before = embedding.rows.detach().clone()
     model.train()
     optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=1e-4)
+    cb_ids = tokenizer.convert_tokens_to_ids(code_names(cfg['codebook_size']) + ['<endabstract>']) if cfg.get('constrained_abstract_loss') else None
     for bottleneck in [True, False]:
         batch = make_batch(tokenizer, row, ids[:4], cfg, bottleneck)
         optimizer.zero_grad(set_to_none=True)
         loss, stats = loss_parts(model, batch, bottleneck,
                                  balance_losses=bool(cfg.get('balance_losses', False)),
-                                 abstract_loss_weight=float(cfg.get('abstract_loss_weight', 1.0)))
+                                 abstract_loss_weight=float(cfg.get('abstract_loss_weight', 1.0)),
+                                 codebook_ids=cb_ids,
+                                 codebook_balance_weight=float(cfg.get('codebook_balance_weight', 0.0)),
+                                 codebook_label_smoothing=float(cfg.get('codebook_label_smoothing', 0.0)))
         loss.backward()
         record(f'{"bottleneck" if bottleneck else "distill"} gradients',
                torch.isfinite(loss) and embedding.rows.grad is not None and embedding.rows.grad.abs().sum() > 0,
@@ -251,6 +261,16 @@ def smoke(config, root):
         from .grpo import smoke_grpo_step
         grpo_smoke = smoke_grpo_step(restored, restored_embedding, tokenizer, row, cfg)
         record('grpo smoke step', grpo_smoke['passed'], grpo_smoke)
+        if cfg.get('grpo_judge_enabled'):
+            from .judge import smoke_check_groq_judge
+            judge_smoke = smoke_check_groq_judge(cfg)
+            record('grpo groq judge api', judge_smoke['passed'], judge_smoke)
+    if float(cfg.get('cot_anchor_weight', 0.0)) > 0:
+        from .modeling import make_cot_batch
+        cot_batch = make_cot_batch(tokenizer, row, manifest['resolved_config'])
+        if cot_batch is not None:
+            cot_loss, cot_detail = loss_parts(restored, cot_batch, False)
+            record('cot anchor loss', bool(torch.isfinite(cot_loss)), cot_detail)
     result = {'time': stamp(), 'checks': report, 'passed': all(r['passed'] for r in report),
               'source_hash': source_hash(), 'config_hash': digest(config), 'environment': environment(),
               'peak_allocated_bytes': torch.cuda.max_memory_allocated(),
@@ -299,11 +319,13 @@ def validate(model, tokenizer, config, root, phase):
         begin, end = tokenizer.convert_tokens_to_ids(['<beginabstract>', '<endabstract>'])
         special_set = set(tokenizer.convert_tokens_to_ids(code_names(config['codebook_size']) + ['<beginabstract>', '<endabstract>']))
         normal_ids = [i for i in range(len(tokenizer)) if i not in special_set]
+    rep_pen = float(config.get('abstract_repetition_penalty', 1.0))
     try:
         for index, row in enumerate(rows):
             start = time.perf_counter()
             with torch.inference_mode():
-                codes, info, _ = codes_for(model, tokenizer, row, config, False, False, config['seed'])
+                codes, info, _ = codes_for(model, tokenizer, row, config, False, False, config['seed'],
+                                           repetition_penalty=rep_pen)
                 _, stats = loss_parts(model, make_batch(tokenizer, row, codes, config, False), False)
                 extra = {'code_tokens': info['code_tokens'], 'empty_abstract': info['empty_abstract']}
                 if can_decode:
@@ -369,6 +391,9 @@ def train(config, root, microbatch=None):
     print(f"[train] Parameters: {counts}. Staged disjoint training subsets; no test-driven filtering.", flush=True)
     state = initial
     phases = 2*cfg['policy_iterations']
+    cb_ids = tokenizer.convert_tokens_to_ids(code_names(cfg['codebook_size']) + ['<endabstract>']) if cfg.get('constrained_abstract_loss') else None
+    rep_pen = float(cfg.get('abstract_repetition_penalty', 1.0))
+    cot_w = float(cfg.get('cot_anchor_weight', 0.0))
     for phase in range(state['phase'], phases):
         bottleneck = phase % 2 == 0
         bucket = rows[phase*len(rows)//phases:(phase+1)*len(rows)//phases]
@@ -389,7 +414,8 @@ def train(config, root, microbatch=None):
                     info = {'initialization': 'uniform_random_per_verbal_step'}
                 else:
                     codes, info, _ = codes_for(model, tokenizer, row, cfg, bottleneck, True, cfg['seed']+phase*10000+i,
-                                               min_tokens=int(cfg.get('min_warmup_abstract_tokens', 0)))
+                                               min_tokens=int(cfg.get('min_warmup_abstract_tokens', 0)),
+                                               repetition_penalty=rep_pen)
                 trajectories.append({'id': row['id'], 'codes': codes, 'info': info})
                 append_jsonl(root/'trace-timing.jsonl', {'time': stamp(), 'phase': phase, 'id': row['id'],
                                                       'seconds': time.perf_counter()-start, **info})
@@ -407,18 +433,30 @@ def train(config, root, microbatch=None):
             sync()
             start = time.perf_counter()
             stats = []
-            from .modeling import loss_many
+            from .modeling import loss_many, make_cot_batch
             packed = [make_batch(tokenizer, row, trace['codes'], cfg, bottleneck) for row, trace in chunk]
             packed.sort(key=lambda batch: len(batch[0]))
             for offset in range(0, len(packed), microbatch):
                 inputs = packed[offset:offset+microbatch]
                 loss, detail = loss_many(model, inputs, bottleneck,
                                          balance_losses=bool(cfg.get('balance_losses', False)),
-                                         abstract_loss_weight=float(cfg.get('abstract_loss_weight', 1.0)))
+                                         abstract_loss_weight=float(cfg.get('abstract_loss_weight', 1.0)),
+                                         codebook_ids=cb_ids,
+                                         codebook_balance_weight=float(cfg.get('codebook_balance_weight', 0.0)),
+                                         codebook_label_smoothing=float(cfg.get('codebook_label_smoothing', 0.0)))
                 if not torch.isfinite(loss):
                     raise FloatingPointError('Non-finite loss; stopped without marking training complete.')
                 (loss*len(inputs)/len(chunk)).backward()
                 stats.append(detail)
+            if cot_w > 0:
+                cot_batches = [b for row, _ in chunk if (b := make_cot_batch(tokenizer, row, cfg)) is not None]
+                for offset in range(0, len(cot_batches), microbatch):
+                    c_in = cot_batches[offset:offset+microbatch]
+                    c_loss, c_detail = loss_many(model, c_in, False)
+                    if not torch.isfinite(c_loss):
+                        raise FloatingPointError('Non-finite CoT anchor loss; stopped without marking training complete.')
+                    (cot_w * c_loss * len(c_in) / len(cot_batches)).backward()
+                    stats.append({'loss': float(c_detail['answer_loss']), 'cot_anchor_loss': float(c_detail['answer_loss'])})
             norm = torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], cfg['max_grad_norm'])
             if not torch.isfinite(norm):
                 raise FloatingPointError('Non-finite gradient; optimizer step was not applied.')
@@ -531,7 +569,8 @@ def evaluate(config, root, smoke_mode=False, interventions=False):
                         code_info['intervention_note'] = 'Empty abstract sequence; no effective intervention.'
                 else:
                     codes, code_info, code_hidden = codes_for(model, tokenizer, row, cfg, False, False, cfg['seed'],
-                                                              capture=False)
+                                                              capture=False,
+                                                              repetition_penalty=float(cfg.get('abstract_repetition_penalty', 1.0)))
                 prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT)+[begin]+codes+[end]
             else:
                 prefix = prompt_ids(tokenizer, row['problem'], TEXT if condition == 'original_text' else DIRECT)

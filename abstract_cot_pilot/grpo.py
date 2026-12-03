@@ -8,6 +8,7 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
+from .judge import combine_hybrid_reward, score_group_with_groq
 from .modeling import decode, decode_batch, prompt_ids, sync
 from .protocol import ABSTRACT, append_jsonl, code_names, write_json
 from .verifier import verify_math_answer
@@ -84,7 +85,7 @@ def score_rollout(ans_text, gold, ans_reason, code_len, empty_penalty):
     return reward, {'correct': correct, 'verified': bool(ok), 'extracted': extracted, 'reason': verify_reason}
 
 
-def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begin, end):
+def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begin, end, request_fn=None):
     group_size = int(cfg['grpo_group_size'])
     abs_allowed = code_ids + [end]
     abs_prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT) + [begin]
@@ -94,11 +95,13 @@ def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begi
         batch_size=group_size, sample=True, seeds=seeds,
         min_tokens=int(cfg.get('min_grpo_abstract_tokens', 0)),
         temperature=float(cfg.get('grpo_temp_abstract', 0.9)),
+        repetition_penalty=float(cfg.get('abstract_repetition_penalty', 1.0)),
     )
     rollouts = []
     empty_penalty = float(cfg.get('grpo_empty_penalty', 0.25))
     max_ans = int(cfg['grpo_max_answer_tokens'])
     temp_ans = float(cfg.get('grpo_temp_answer', 0.3))
+    use_hybrid = bool(cfg.get('grpo_judge_enabled') or cfg.get('grpo_reward_mode') == 'hybrid')
     for g in range(group_size):
         raw_abs = abs_seqs[g]
         abs_reason = abs_reasons[g]
@@ -114,14 +117,31 @@ def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begi
             'abs_prefix': abs_prefix,
             'raw_abs': raw_abs,
             'codes': codes,
+            'unique_codes': len(set(codes)),
             'end_id': end,
             'abs_reason': abs_reason,
             'ans_tokens': ans_tokens,
             'ans_reason': ans_info['finish_reason'],
             'ans_text': ans_text,
             'reward': reward,
+            'judge_score': None,
             **detail,
         })
+    judge_meta = {'used': False}
+    if use_hybrid:
+        llm_scores = None
+        if cfg.get('grpo_judge_enabled'):
+            llm_scores, judge_meta = score_group_with_groq(
+                row['problem'], row.get('solution', ''), row['gold'], rollouts, cfg, request_fn=request_fn,
+            )
+        for g, r in enumerate(rollouts):
+            sc = llm_scores[g] if llm_scores is not None else None
+            r['judge_score'] = sc
+            r['reward'] = combine_hybrid_reward(
+                r['verified'], r['ans_reason'], sc, len(r['codes']), r['unique_codes'], cfg,
+            )
+    for r in rollouts:
+        r['judge_meta'] = judge_meta
     return rollouts
 
 
@@ -195,7 +215,7 @@ def smoke_grpo_step(model, embedding, tokenizer, row, cfg):
     stop_mask = torch.tensor([tok == end for tok in abs_allowed], device=device, dtype=torch.bool)
 
     tiny_cfg = dict(cfg, grpo_group_size=2, grpo_max_abstract_tokens=4, grpo_max_answer_tokens=4,
-                    min_grpo_abstract_tokens=0, grpo_kl_coef=0.02, max_grad_norm=1.0)
+                    min_grpo_abstract_tokens=0, grpo_kl_coef=0.02, max_grad_norm=1.0, grpo_judge_enabled=False)
     named_params = _trainable_state(model)
     ref_snapshot = _snapshot_cpu(named_params)
     token_param = embedding.rows
@@ -273,26 +293,35 @@ def run_grpo(model, embedding, tokenizer, train_rows, cfg, root, state, checkpoi
 
         state = dict(state, stage='grpo', grpo_step=step + 1, updates=state['updates'] + 1)
         code_lens = [len(r['codes']) for r in rollouts]
+        uniq_cnts = [r.get('unique_codes', len(set(r['codes']))) for r in rollouts]
         ans_lens = [len(r['ans_tokens']) for r in rollouts]
         correct_cnt = sum(1 for r in rollouts if r['correct'])
         empty_cnt = sum(1 for r in rollouts if len(r['codes']) == 0)
+        judge_meta = rollouts[0].get('judge_meta') if rollouts else {}
+        judge_sec = float((judge_meta or {}).get('judge_seconds', 0.0))
+        compute_sec = max(0.0, elapsed - judge_sec)
 
         append_jsonl(root / 'grpo.jsonl', {
             'step': step + 1,
             'id': row['id'],
             'seconds': elapsed,
+            'judge_seconds': judge_sec,
+            'train_compute_seconds': compute_sec,
             **stats,
             'correct_count': correct_cnt,
             'empty_count': empty_cnt,
             'code_lengths': code_lens,
+            'unique_codes': uniq_cnts,
             'answer_lengths': ans_lens,
+            'judge_scores': [r.get('judge_score') for r in rollouts],
+            'judge_meta': judge_meta,
             'rewards': [r['reward'] for r in rollouts],
         })
         print(
             f"[grpo {step + 1}/{total_steps}] r={stats['mean_reward']:.2f} "
             f"ok={correct_cnt}/{len(rollouts)} empty={empty_cnt}/{len(rollouts)} "
-            f"abs={sum(code_lens)/len(code_lens):.1f} kl={stats['kl']:.4f} "
-            f"{'SKIP ' if stats['skipped'] else ''}{elapsed:.1f}s",
+            f"abs={sum(code_lens)/len(code_lens):.1f} uniq={sum(uniq_cnts)/len(uniq_cnts):.1f} kl={stats['kl']:.4f} "
+            f"{'SKIP ' if stats['skipped'] else ''}gpu={compute_sec:.1f}s judge={judge_sec:.1f}s",
             flush=True,
         )
         if state['updates'] % every == 0 and step + 1 < total_steps:

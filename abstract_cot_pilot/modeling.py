@@ -1,10 +1,11 @@
 """Build LoRA plus tied trainable token rows, single-pass bottleneck losses and cached autoregressive decoding for Qwen3."""
 
+import math
 import time
 import torch
 from torch import nn
 from torch.nn import functional as F
-from .protocol import ANSWER, BEGIN, COT, END, layout, code_names
+from .protocol import ANSWER, BEGIN, COT, END, TEXT, layout, code_names
 
 
 class TokenRows(nn.Module):
@@ -117,6 +118,18 @@ def make_batch(tokenizer, row, codes, config, bottleneck):
     return ids, segments, targets
 
 
+def make_cot_batch(tokenizer, row, config):
+    """Build standard causal verbal-CoT batch ([TEXT prompt] + [solution] + [EOS]) to prevent CoT forgetting."""
+    prompt = prompt_ids(tokenizer, row['problem'], TEXT)
+    cot = tokenizer.encode(row['solution'], add_special_tokens=False) + [tokenizer.eos_token_id]
+    ids = prompt + cot
+    if len(ids) > config['max_length']:
+        return None
+    segments = [0] * len(prompt) + [ANSWER] * len(cot)
+    targets = [False] * len(prompt) + [True] * len(cot)
+    return ids, segments, targets
+
+
 def attention_bias(segments, bottleneck, device, dtype):
     groups = torch.tensor(segments, device=device)
     allowed = torch.ones((len(segments), len(segments)), device=device, dtype=torch.bool).tril_()
@@ -127,11 +140,16 @@ def attention_bias(segments, bottleneck, device, dtype):
     return mask.masked_fill_(~allowed, torch.finfo(dtype).min)
 
 
-def loss_parts(model, batch, bottleneck, balance_losses=False, abstract_loss_weight=1.0):
-    return loss_many(model, [batch], bottleneck, balance_losses=balance_losses, abstract_loss_weight=abstract_loss_weight)
+def loss_parts(model, batch, bottleneck, balance_losses=False, abstract_loss_weight=1.0,
+               codebook_ids=None, codebook_balance_weight=0.0, codebook_label_smoothing=0.0):
+    return loss_many(model, [batch], bottleneck, balance_losses=balance_losses,
+                     abstract_loss_weight=abstract_loss_weight, codebook_ids=codebook_ids,
+                     codebook_balance_weight=codebook_balance_weight,
+                     codebook_label_smoothing=codebook_label_smoothing)
 
 
-def loss_many(model, batches, bottleneck, balance_losses=False, abstract_loss_weight=1.0):
+def loss_many(model, batches, bottleneck, balance_losses=False, abstract_loss_weight=1.0,
+              codebook_ids=None, codebook_balance_weight=0.0, codebook_label_smoothing=0.0):
     device = model.device
     length = max(len(batch[0]) for batch in batches)
     inputs = torch.zeros((len(batches), length), device=device, dtype=torch.long)
@@ -145,34 +163,70 @@ def loss_many(model, batches, bottleneck, balance_losses=False, abstract_loss_we
             mask[i, 0, j, j] = 0
     base = model.get_base_model() if hasattr(model, "get_base_model") else model
     hidden = base.model(input_ids=inputs, attention_mask=mask, use_cache=False).last_hidden_state
-    losses, answer_losses, abstract_losses = [], [], []
+    cb_tensor = torch.tensor(codebook_ids, device=device, dtype=torch.long) if codebook_ids is not None else None
+    losses, answer_losses, abstract_losses, non_stop_probs = [], [], [], []
     answer_count = abstract_count = 0
     for i, (ids, segments, targets) in enumerate(batches):
         selected = torch.tensor(targets[1:], device=device)
         labels = torch.tensor(ids[1:], device=device)
         logits = model.get_output_embeddings()(hidden[i, :len(ids)-1][selected])
-        values = F.cross_entropy(logits.float(), labels[selected], reduction='none')
+        sel_labels = labels[selected]
         answer = torch.tensor(segments[1:], device=device)[selected] == ANSWER
-        ans_mean = values[answer].mean()
+        ans_values = F.cross_entropy(logits[answer].float(), sel_labels[answer], reduction='none')
+        ans_mean = ans_values.mean()
         answer_losses.append(ans_mean)
         if (~answer).any():
-            abs_mean = values[~answer].mean()
+            abs_labels = sel_labels[~answer]
+            if cb_tensor is not None:
+                matches = abs_labels.unsqueeze(-1) == cb_tensor.unsqueeze(0)
+                if not matches.any(-1).all():
+                    raise ValueError('Abstract target outside constrained codebook_ids.')
+                cb_targets = matches.long().argmax(-1)
+                abs_logits = logits[~answer][:, cb_tensor].float()
+                abs_values = F.cross_entropy(abs_logits, cb_targets, reduction='none',
+                                             label_smoothing=float(codebook_label_smoothing))
+                non_stop = cb_targets < (len(codebook_ids) - 1)
+                if non_stop.any() and len(codebook_ids) > 1:
+                    non_stop_probs.append(abs_logits[non_stop, :-1].softmax(dim=-1))
+            else:
+                abs_values = F.cross_entropy(logits[~answer].float(), abs_labels, reduction='none')
+            abs_mean = abs_values.mean()
             abstract_losses.append(abs_mean)
-            sample_loss = (ans_mean + abstract_loss_weight * abs_mean) if balance_losses else values.mean()
+            if balance_losses:
+                sample_loss = ans_mean + abstract_loss_weight * abs_mean
+            else:
+                all_vals = torch.cat([ans_values, abs_values])
+                sample_loss = all_vals.mean()
         else:
-            sample_loss = ans_mean if balance_losses else values.mean()
+            sample_loss = ans_mean
         losses.append(sample_loss)
         answer_count += int(answer.sum())
         abstract_count += int((~answer).sum())
     loss = torch.stack(losses).mean()
+    div_loss = loss.new_zeros(())
+    if codebook_balance_weight > 0 and non_stop_probs:
+        p_bar = torch.cat(non_stop_probs, dim=0).mean(dim=0)
+        div_loss = (p_bar * (p_bar + 1e-8).log()).sum() + math.log(p_bar.numel())
+        loss = loss + float(codebook_balance_weight) * div_loss
     return loss, {'loss': loss.item(), 'answer_loss': torch.stack(answer_losses).mean().item(),
                   'abstract_loss': torch.stack(abstract_losses).mean().item() if abstract_losses else None,
+                  'diversity_loss': float(div_loss.item()),
                   'answer_targets': answer_count, 'abstract_targets': abstract_count,
                   'sequence_tokens': sum(len(b[0]) for b in batches), 'microbatch_size': len(batches)}
 
 
+def _apply_repetition_penalty(scores, seen_indices, penalty):
+    if penalty <= 1.0 or not seen_indices:
+        return scores
+    out = scores.clone()
+    for idx in seen_indices:
+        out[idx] = out[idx] / penalty if out[idx] > 0 else out[idx] * penalty
+    return out
+
+
 @torch.inference_mode()
-def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=0, capture=False, min_tokens=0, temperature=1.0):
+def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=0, capture=False,
+           min_tokens=0, temperature=1.0, repetition_penalty=1.0):
     if not prefix:
         raise ValueError('Empty generation prefix.')
     was_training = model.training
@@ -180,8 +234,10 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
     device = model.device
     generator = torch.Generator(device=device).manual_seed(seed)
     allowed = torch.tensor(allowed_ids, device=device)
+    id_to_pos = {tok: idx for idx, tok in enumerate(allowed_ids)}
     stop_mask = torch.tensor([tok in stop_ids for tok in allowed_ids], device=device, dtype=torch.bool)
     tokens, hidden = [], []
+    seen_pos = set()
     full_mask = torch.ones((1, len(prefix)+max_tokens), device=device, dtype=torch.long)
     cache = None
     ids = torch.tensor([prefix], device=device)
@@ -196,6 +252,7 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
                         past_key_values=cache, use_cache=True, logits_to_keep=1)
             cache = out.past_key_values
             scores = out.logits[0, -1, allowed].float()
+            scores = _apply_repetition_penalty(scores, seen_pos, repetition_penalty)
             if i < min_tokens and stop_mask.any() and (~stop_mask).any():
                 scores = scores.masked_fill(stop_mask, float('-inf'))
             if sample:
@@ -212,6 +269,7 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
             if token in stop_ids:
                 reason = 'stop'
                 break
+            seen_pos.add(id_to_pos[token])
             ids = torch.tensor([[token]], device=device)
             del out
     finally:
@@ -226,7 +284,8 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
 
 
 @torch.inference_mode()
-def decode_batch(model, prefix, allowed_ids, max_tokens, stop_ids, batch_size, sample=True, seeds=None, min_tokens=0, temperature=1.0):
+def decode_batch(model, prefix, allowed_ids, max_tokens, stop_ids, batch_size, sample=True, seeds=None,
+                 min_tokens=0, temperature=1.0, repetition_penalty=1.0):
     """Generate `batch_size` independent rollouts sharing a single prefix using batched KV-cache decoding."""
     if not prefix:
         raise ValueError('Empty generation prefix.')
@@ -236,9 +295,11 @@ def decode_batch(model, prefix, allowed_ids, max_tokens, stop_ids, batch_size, s
     model.eval()
     device = model.device
     allowed = torch.tensor(allowed_ids, device=device)
+    id_to_pos = {tok: idx for idx, tok in enumerate(allowed_ids)}
     stop_mask = torch.tensor([tok in stop_ids for tok in allowed_ids], device=device, dtype=torch.bool)
     gens = [torch.Generator(device=device).manual_seed(int(seeds[b]) if seeds else b) for b in range(batch_size)]
     sequences = [[] for _ in range(batch_size)]
+    seen_pos = [set() for _ in range(batch_size)]
     finished = [False] * batch_size
     reasons = ['length'] * batch_size
     full_mask = torch.ones((batch_size, len(prefix) + max_tokens), device=device, dtype=torch.long)
@@ -259,16 +320,19 @@ def decode_batch(model, prefix, allowed_ids, max_tokens, stop_ids, batch_size, s
                 if finished[b]:
                     next_tokens.append(fallback_tok)
                     continue
+                row_scores = _apply_repetition_penalty(scores[b], seen_pos[b], repetition_penalty)
                 if sample:
-                    probs = (scores[b] / max(1e-5, temperature)).softmax(-1)
+                    probs = (row_scores / max(1e-5, temperature)).softmax(-1)
                     choice = torch.multinomial(probs, 1, generator=gens[b])
                 else:
-                    choice = scores[b].argmax().reshape(1)
+                    choice = row_scores.argmax().reshape(1)
                 tok = int(allowed[choice].item())
                 sequences[b].append(tok)
                 if tok in stop_ids:
                     finished[b] = True
                     reasons[b] = 'stop'
+                else:
+                    seen_pos[b].add(id_to_pos[tok])
                 next_tokens.append(tok)
             if all(finished):
                 break

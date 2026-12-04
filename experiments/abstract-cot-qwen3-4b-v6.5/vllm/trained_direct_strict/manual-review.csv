@@ -1,0 +1,101 @@
+﻿condition,id,gold,extracted,sym_ok,groq_ok,correct_manual,finish_reason,generated_tokens,abstract_code_tokens,seconds,review_note,answer_tail
+trained_direct_strict,test:2960,3980025,1995,false,false,false,stop,9,0,0.1179,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{1995}
+trained_direct_strict,test:4223,24,24,true,true,true,stop,7,0,0.1042,normalized_exact; groq=True (openai/gpt-oss-20b); fin=stop,\boxed{24}
+trained_direct_strict,test:81,50,1,false,false,false,stop,6,0,0.1001,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{1}
+trained_direct_strict,test:416,0,0,true,true,true,stop,6,0,0.0981,normalized_exact; groq=True (openai/gpt-oss-20b); fin=stop,\boxed{0}
+trained_direct_strict,test:2521,3 + 2 \sqrt{2},3,false,false,false,stop,6,0,0.0966,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{3}
+trained_direct_strict,test:1639,\frac{9}{32},\frac{1}{4},false,false,false,stop,10,0,0.1254,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{\frac{1}{4}}
+trained_direct_strict,test:1936,1:2,\frac{1}{4},false,false,false,stop,10,0,0.1493,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{\frac{1}{4}}
+trained_direct_strict,test:2218,-4,-1,false,false,false,stop,6,0,0.0996,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{-1}
+trained_direct_strict,test:3569,7,15,false,false,false,stop,7,0,0.1057,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,$\boxed{15}$
+trained_direct_strict,test:270,10,10,true,true,true,stop,7,0,0.1061,normalized_exact; groq=True (openai/gpt-oss-20b); fin=stop,\boxed{10}
+trained_direct_strict,test:3291,240,120 tiles,false,false,false,stop,5,0,0.0921,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,120 tiles
+trained_direct_strict,test:2075,\frac{12}{35},\frac{12}{35},true,true,true,stop,12,0,0.1393,normalized_exact; groq=True (openai/gpt-oss-20b); fin=stop,\boxed{\frac{12}{35}}
+trained_direct_strict,test:783,"(0,1]","\left(0,\frac{1}{7}\right]",false,false,false,stop,16,0,0.1659,interval_mismatch; groq=False (openai/gpt-oss-20b); fin=stop,"$$ \left(0,\frac{1}{7}\right]"
+trained_direct_strict,test:1923,3.75,2.50,false,false,false,stop,9,0,0.1216,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{2.50}
+trained_direct_strict,test:3922,10,12,false,false,false,stop,7,0,0.1045,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{12}
+trained_direct_strict,test:2995,-99,1,false,false,false,stop,6,0,0.0977,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{1}
+trained_direct_strict,test:1328,\frac{781}{1024},\frac{15}{16},false,false,false,stop,12,0,0.1385,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{\frac{15}{16}}
+trained_direct_strict,test:4363,3,4,false,false,false,stop,6,0,0.0980,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{4}
+trained_direct_strict,test:1693,28-2\pi,32,false,false,false,stop,7,0,0.1077,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{32}
+trained_direct_strict,test:1402,\frac{1}{3},\frac{1}{2},false,false,false,stop,10,0,0.1249,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{\frac{1}{2}}
+trained_direct_strict,test:1182,\$3800,2180,false,false,false,stop,9,0,0.1207,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{2180}
+trained_direct_strict,test:3676,1093,114,false,false,false,stop,4,0,0.0881,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,114
+trained_direct_strict,test:692,19,14,false,false,false,stop,7,0,0.1056,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{14}
+trained_direct_strict,test:525,1,10,false,false,false,stop,7,0,0.1058,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{10}
+trained_direct_strict,test:4511,\frac{29}{15},\frac{1}{2},false,false,false,stop,10,0,0.1267,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{\frac{1}{2}}
+trained_direct_strict,test:134,-0.25,-1,false,false,false,stop,6,0,0.0978,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{-1}
+trained_direct_strict,test:4081,36^\circ,180^\circ,false,false,false,stop,6,0,0.1041,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,180^\circ
+trained_direct_strict,test:3307,10,105,false,false,false,stop,8,0,0.1131,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{105}
+trained_direct_strict,test:4739,3 + \sqrt{6},3,false,false,false,stop,6,0,0.0996,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{3}
+trained_direct_strict,test:2548,"\left[ \frac{3}{2}, 2 \right)","\left( \frac{3}{2}, 2 \right)",false,false,false,stop,18,0,0.1799,interval_mismatch; groq=False (openai/gpt-oss-20b); fin=stop,"\boxed{\left( \frac{3}{2}, 2 \right)}"
+trained_direct_strict,test:4391,4,1,false,false,false,stop,2,0,0.0693,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,1
+trained_direct_strict,test:3052,48,96,false,false,false,stop,7,0,0.1021,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{96}
+trained_direct_strict,test:895,"7,9,12,13","5, 8, 11, 14",false,false,false,stop,17,0,0.1750,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,"\boxed{5, 8, 11, 14}"
+trained_direct_strict,test:3216,4,0,false,false,false,stop,2,0,0.0694,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,0
+trained_direct_strict,test:4178,84,45,false,false,false,stop,7,0,0.1096,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{45}
+trained_direct_strict,test:3275,5,1,false,false,false,stop,6,0,0.0989,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,$\boxed{1}$
+trained_direct_strict,test:1878,74,18,false,false,false,stop,7,0,0.1058,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{18}
+trained_direct_strict,test:357,2010,2010,true,true,true,stop,9,0,0.1186,normalized_exact; groq=True (openai/gpt-oss-20b); fin=stop,\boxed{2010}
+trained_direct_strict,test:3235,116,107,false,false,false,stop,4,0,0.0854,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,107
+trained_direct_strict,test:2944,2x^{10} + 2x^8 + 2x^6 + 2x^4 + 2x^2 + 2,1,false,false,false,stop,6,0,0.0980,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{1}
+trained_direct_strict,test:2361,18,19,false,false,false,stop,7,0,0.1056,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{19}
+trained_direct_strict,test:1717,6\pi+2,8\pi,false,false,false,stop,8,0,0.1143,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{8\pi}
+trained_direct_strict,test:4772,\frac{1}{4},0,false,false,false,stop,6,0,0.0986,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{0}
+trained_direct_strict,test:2102,3,14,false,false,false,stop,7,0,0.1167,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{14}
+trained_direct_strict,test:1209,\frac{2}{5},\frac{1}{2},false,false,false,stop,10,0,0.1251,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{\frac{1}{2}}
+trained_direct_strict,test:2629,2,2,true,true,true,stop,6,0,0.0981,normalized_exact; groq=True (openai/gpt-oss-20b); fin=stop,\boxed{2}
+trained_direct_strict,test:2747,32,1024,false,false,false,stop,9,0,0.1187,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{1024}
+trained_direct_strict,test:4790,"\left( -\frac{8}{3}, \frac{4}{3}, -\frac{1}{3} \right)","(2,-1,-2)",false,false,false,stop,10,0,0.1270,tuple_mismatch; groq=False (openai/gpt-oss-20b); fin=stop,"\boxed{(2,-1,-2)}"
+trained_direct_strict,test:2283,"\left[0,\frac{343}{27}\right]","[0, 343]",false,false,false,stop,12,0,0.1389,interval_mismatch; groq=False (openai/gpt-oss-20b); fin=stop,"\boxed{[0, 343]}"
+trained_direct_strict,test:2761,\frac{1 + \sqrt{2}}{2},1,false,false,false,stop,6,0,0.0985,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{1}
+trained_direct_strict,test:4813,"\left( \frac{4}{3}, -\frac{1}{3} \right)","\left(-\frac{1}{3}, \frac{4}{3}\right)",false,false,false,stop,22,0,0.2129,interval_mismatch; groq=False (openai/gpt-oss-20b); fin=stop,"\boxed{\left(-\frac{1}{3}, \frac{4}{3}\right)}"
+trained_direct_strict,test:1730,\frac{3840}{289},48,false,false,false,stop,7,0,0.1041,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{48}
+trained_direct_strict,test:3627,90,120,false,false,false,stop,8,0,0.1117,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{120}
+trained_direct_strict,test:2611,p - q,\frac{11}{4}q - \frac{1}{2}p^2,false,false,false,stop,24,0,0.2246,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{\frac{11}{4}q - \frac{1}{2}p^2}
+trained_direct_strict,test:3079,4,1,false,false,false,stop,6,0,0.0978,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{1}
+trained_direct_strict,test:1112,-1,-1,true,true,true,stop,6,0,0.0997,normalized_exact; groq=True (openai/gpt-oss-20b); fin=stop,\boxed{-1}
+trained_direct_strict,test:1870,3+ \frac{\sqrt{69}}{3},3,false,false,false,stop,6,0,0.0978,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{3}
+trained_direct_strict,test:2976,49,1001,false,false,false,stop,9,0,0.1197,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,$\boxed{1001}$
+trained_direct_strict,test:3587,162\text{ minutes},14,false,false,false,stop,7,0,0.1052,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{14}
+trained_direct_strict,test:1908,15,12,false,false,false,stop,3,0,0.0778,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,12
+trained_direct_strict,test:3604,5.4 \text{ cents},4.6,false,false,false,stop,8,0,0.1456,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{4.6}
+trained_direct_strict,test:2209,\frac{14}{13},\frac{14}{\sqrt{14^2 - 1}},false,false,false,stop,20,0,0.1945,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{\frac{14}{\sqrt{14^2 - 1}}}
+trained_direct_strict,test:1729,15^\circ,35^\circ,false,false,false,stop,9,0,0.1240,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,$\boxed{35^\circ}$
+trained_direct_strict,test:1167,-8,8,false,false,false,stop,6,0,0.0976,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{8}
+trained_direct_strict,test:791,-102,10,false,false,false,stop,7,0,0.1054,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{10}
+trained_direct_strict,test:2096,\frac{\sqrt{3}}{2},-\frac{\sqrt{3}}{2},false,false,false,stop,14,0,0.1513,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{-\frac{\sqrt{3}}{2}}
+trained_direct_strict,test:4619,120^\circ,120^\circ,true,true,true,stop,10,0,0.1261,normalized_exact; groq=True (openai/gpt-oss-20b); fin=stop,\boxed{120^\circ}
+trained_direct_strict,test:4471,2,1,false,false,false,stop,6,0,0.1229,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{1}
+trained_direct_strict,test:654,22,11,false,false,false,stop,7,0,0.1057,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{11}
+trained_direct_strict,test:3078,-221_3,1012_3,false,false,false,stop,11,0,0.1313,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{1012_3}
+trained_direct_strict,test:407,-1,1,false,false,false,stop,6,0,0.0981,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{1}
+trained_direct_strict,test:827,1,-9,false,false,false,stop,3,0,0.0767,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,-9
+trained_direct_strict,test:1196,480,360,false,false,false,stop,8,0,0.1111,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{360}
+trained_direct_strict,test:3702,\frac{3x^2}{2},\frac{3x^2}{2},true,true,true,stop,13,0,0.1462,normalized_exact; groq=True (openai/gpt-oss-20b); fin=stop,\boxed{\frac{3x^2}{2}}
+trained_direct_strict,test:2641,1,\frac{1}{2},false,false,false,stop,10,0,0.1279,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{\frac{1}{2}}
+trained_direct_strict,test:57,\frac{2}{5},\frac{1}{5},false,false,false,stop,10,0,0.1252,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{\frac{1}{5}}
+trained_direct_strict,test:2665,\frac{1 + \sqrt{5}}{4},\frac{1}{2},false,false,false,stop,10,0,0.1243,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{\frac{1}{2}}
+trained_direct_strict,test:854,\$18.90,12.50,false,false,false,stop,10,0,0.1250,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{12.50}
+trained_direct_strict,test:3111,2,15,false,false,false,stop,7,0,0.1068,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{15}
+trained_direct_strict,test:4644,20,12,false,false,false,stop,7,0,0.1050,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{12}
+trained_direct_strict,test:3104,128,120,false,false,false,stop,8,0,0.1137,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{120}
+trained_direct_strict,test:48,7(x+3) (x-3),7(x-3)(x+3),true,true,true,stop,13,0,0.1436,sympy_exact; groq=True (openai/gpt-oss-20b); fin=stop,\boxed{7(x-3)(x+3)}
+trained_direct_strict,test:1401,4,3,false,false,false,stop,6,0,0.0983,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{3}
+trained_direct_strict,test:3069,236,194,false,false,false,stop,8,0,0.1137,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{194}
+trained_direct_strict,test:2731,10,1,false,false,false,stop,6,0,0.1004,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{1}
+trained_direct_strict,test:2076,5,12,false,false,false,stop,3,0,0.0784,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,12
+trained_direct_strict,test:3123,"\text{C,E}","C,E",true,true,true,stop,7,0,0.1073,normalized_exact; groq=True (openai/gpt-oss-20b); fin=stop,"\boxed{C,E}"
+trained_direct_strict,test:2214,100,1296,false,false,false,stop,9,0,0.1189,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{1296}
+trained_direct_strict,test:3022,1,3,false,false,false,stop,6,0,0.1119,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{3}
+trained_direct_strict,test:2114,\sqrt{22},5\sqrt{2},false,false,false,stop,10,0,0.1373,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{5\sqrt{2}}
+trained_direct_strict,test:2217,15,11,false,false,false,stop,7,0,0.1079,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{11}
+trained_direct_strict,test:4845,\frac{1}{8},\frac{1}{2},false,false,false,stop,10,0,0.1263,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{\frac{1}{2}}
+trained_direct_strict,test:1902,3:1,3,true,false,true,stop,6,0,0.1006,sympy_exact; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{3}
+trained_direct_strict,test:265,5,-1,false,false,false,stop,3,0,0.0801,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,-1
+trained_direct_strict,test:2813,8,0,false,false,false,stop,6,0,0.0985,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{0}
+trained_direct_strict,test:4297,5,3,false,false,false,stop,2,0,0.0723,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,3
+trained_direct_strict,test:2646,-9,49,false,false,false,stop,7,0,0.1062,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{49}
+trained_direct_strict,test:1779,30\pi + 9\sqrt{3},36\pi - 18\sqrt{3},false,false,false,stop,17,0,0.1745,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{36\pi - 18\sqrt{3}}
+trained_direct_strict,test:2231,\frac{3}{56},1,false,false,false,stop,6,0,0.0997,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{1}
+trained_direct_strict,test:3497,22,12,false,false,false,stop,7,0,0.1054,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\boxed{12}

@@ -112,6 +112,7 @@ def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begi
         temperature=float(cfg.get('grpo_temp_abstract', 0.9)),
         repetition_penalty=float(cfg.get('abstract_repetition_penalty', 1.0)),
         frequency_penalty=float(cfg.get('abstract_frequency_penalty', 0.0)),
+        no_repeat_ngram_size=int(cfg.get('abstract_no_repeat_ngram_size', 0)),
     )
     rollouts = []
     empty_penalty = float(cfg.get('grpo_empty_penalty', 0.25))
@@ -159,6 +160,8 @@ def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begi
         for g, r in enumerate(rollouts):
             sc = llm_scores[g] if llm_scores is not None else None
             r['judge_score'] = sc
+            if cfg.get('grpo_pure_llm_judge') and sc is not None:
+                r['correct'] = bool(sc >= 9.0 and r['ans_reason'] == 'stop')
             r['reward'] = combine_hybrid_reward(
                 r['verified'], r['ans_reason'], sc, len(r['codes']), r['unique_codes'], cfg,
             )

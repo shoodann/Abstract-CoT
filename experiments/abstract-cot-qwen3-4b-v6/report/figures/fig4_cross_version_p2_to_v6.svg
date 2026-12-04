@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" style="background:#ffffff;font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+<text x="490.0" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Pilot-002 → v6 Evrimi: Doğruluk (%) ve Abstract Sözlük Entropisi</text>
+<text x="490.0" y="50" text-anchor="middle" font-size="12.2" fill="#4B5563">v6 TA (%16, p=0.057 vs TD %8) en yüksek test sözlük entropisine (H=4.328 bit) ulaştı; presence_penalty uzunluğu 15.65t ye indirdi</text>
+<line x1="72" y1="340.0" x2="940" y2="340.0" stroke="#E5E7EB"/>
+<text x="64" y="344.0" text-anchor="end" font-size="11" fill="#6B7280">0%</text>
+<line x1="72" y1="264.0" x2="940" y2="264.0" stroke="#E5E7EB"/>
+<text x="64" y="268.0" text-anchor="end" font-size="11" fill="#6B7280">10%</text>
+<line x1="72" y1="188.0" x2="940" y2="188.0" stroke="#E5E7EB"/>
+<text x="64" y="192.0" text-anchor="end" font-size="11" fill="#6B7280">20%</text>
+<line x1="72" y1="112.0" x2="940" y2="112.0" stroke="#E5E7EB"/>
+<text x="64" y="116.0" text-anchor="end" font-size="11" fill="#6B7280">30%</text>
+<rect x="110.3" y="127.2" width="32" height="212.8" rx="4" fill="#2563EB" opacity="0.9"/>
+<text x="126.3" y="121.2" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">28%</text>
+<rect x="146.3" y="248.8" width="32" height="91.2" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="162.3" y="242.8" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">12%</text>
+<text x="144.3" y="358" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">pilot-002 (N=25)</text>
+<text x="144.3" y="374" text-anchor="middle" font-size="9.2" fill="#4B5563">0 abs (0.11s)</text>
+<rect x="255.0" y="248.8" width="32" height="91.2" rx="4" fill="#2563EB" opacity="0.9"/>
+<text x="271.0" y="242.8" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">12%</text>
+<rect x="291.0" y="218.4" width="32" height="121.6" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="307.0" y="212.4" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">16%</text>
+<text x="289.0" y="358" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">v2 (N=25)</text>
+<text x="289.0" y="374" text-anchor="middle" font-size="9.2" fill="#4B5563">127t / 1 uniq (0.97s)</text>
+<rect x="399.7" y="157.6" width="32" height="182.4" rx="4" fill="#2563EB" opacity="0.9"/>
+<text x="415.7" y="151.6" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">24%</text>
+<rect x="435.7" y="248.8" width="32" height="91.2" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="451.7" y="242.8" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">12%</text>
+<text x="433.7" y="358" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">v3 (N=25)</text>
+<text x="433.7" y="374" text-anchor="middle" font-size="9.2" fill="#4B5563">113t / H=5.89 (0.88s)</text>
+<rect x="544.3" y="195.6" width="32" height="144.4" rx="4" fill="#2563EB" opacity="0.9"/>
+<text x="560.3" y="189.6" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">19%</text>
+<rect x="580.3" y="157.6" width="32" height="182.4" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="596.3" y="151.6" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">24%</text>
+<text x="578.3" y="358" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">v4 (N=100)</text>
+<text x="578.3" y="374" text-anchor="middle" font-size="9.2" fill="#4B5563">12t / 35 kod (0.20s)</text>
+<rect x="689.0" y="195.6" width="32" height="144.4" rx="4" fill="#2563EB" opacity="0.9"/>
+<text x="705.0" y="189.6" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">19%</text>
+<rect x="725.0" y="248.8" width="32" height="91.2" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="741.0" y="242.8" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">12%</text>
+<text x="723.0" y="358" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">v5 (N=100)</text>
+<text x="723.0" y="374" text-anchor="middle" font-size="9.2" fill="#4B5563">21.6t / H=4.055 (0.26s)</text>
+<rect x="833.7" y="218.4" width="32" height="121.6" rx="4" fill="#2563EB" opacity="0.9"/>
+<text x="849.7" y="212.4" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">16%</text>
+<rect x="869.7" y="279.2" width="32" height="60.8" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="885.7" y="273.2" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">8%</text>
+<text x="867.7" y="358" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">v6 (N=100)</text>
+<text x="867.7" y="374" text-anchor="middle" font-size="9.2" fill="#4B5563">15.65t / H=4.328 (0.23s)</text>
+<text x="490.0" y="406" text-anchor="middle" font-size="11.5" fill="#374151">Mavi: trained_abstract (%) · Gri: trained_direct (%)</text>
+</svg>

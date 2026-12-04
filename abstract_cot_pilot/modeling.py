@@ -202,46 +202,86 @@ def teacher_cot_targets(model, tokenizer, row, config):
 
 def compute_v4_aux_loss(model, tokenizer, row, good_codes, donor_codes, good_aux, config, seed,
                         codebook_ids=None, normal_vocab_size=None, bottleneck=False):
-    """Compute symmetric counterfactual donor/shuffle margin, donor state repulsion, and teacher distillation."""
+    """Compute symmetric counterfactual margin/KL divergence, donor state repulsion, prefix info gain, and teacher distillation."""
     cf_w = float(config.get('counterfactual_margin_weight', 0.0))
     cf_margin = float(config.get('counterfactual_margin', 0.5))
     rep_w = float(config.get('cf_state_repulsion_weight', 0.0))
     rep_max_cos = float(config.get('cf_state_repulsion_max_cos', 0.85))
+    logit_cf_w = float(config.get('answer_logit_cf_weight', 0.0))
+    logit_cf_margin = float(config.get('answer_logit_cf_margin', 0.5))
+    pref_w = float(config.get('prefix_info_gain_weight', 0.0))
+    pref_margin = float(config.get('prefix_info_gain_margin', 0.2))
     kl_w = float(config.get('teacher_logit_kl_weight', 0.0))
     hid_w = float(config.get('teacher_hidden_align_weight', 0.0))
     total = good_aux['answer_loss_tensor'].new_zeros(())
     detail = {}
 
-    if (cf_w > 0 or rep_w > 0) and len(good_codes) >= 2:
-        bad_codes = corrupt_codes(good_codes, codebook_ids, donor_codes=donor_codes, seed=seed)
-        bad_batch = make_batch(tokenizer, row, bad_codes, config, False)
+    need_bad = (cf_w > 0 or rep_w > 0 or logit_cf_w > 0) and len(good_codes) >= 2
+    need_pref = (pref_w > 0) and len(good_codes) >= 4
+    if need_bad or need_pref:
+        extra_batches, roles = [], []
         if bottleneck:
-            good_cf_batch = make_batch(tokenizer, row, good_codes, config, False)
-            _, cf_info = loss_many(model, [good_cf_batch, bad_batch], False,
-                                   balance_losses=True, abstract_loss_weight=0.0, return_aux=True)
-            good_cf_ans = cf_info['_aux'][0]['answer_loss_tensor']
-            good_cf_hid = cf_info['_aux'][0].get('end_hidden')
-            bad_loss = cf_info['_aux'][1]['answer_loss_tensor']
-            bad_hid = cf_info['_aux'][1].get('end_hidden')
-        else:
-            _, bad_info = loss_parts(model, bad_batch, False, balance_losses=True,
-                                     abstract_loss_weight=0.0, return_aux=True)
-            good_cf_ans = good_aux['answer_loss_tensor']
-            good_cf_hid = good_aux.get('end_hidden')
-            bad_loss = bad_info['_aux'][0]['answer_loss_tensor']
-            bad_hid = bad_info['_aux'][0].get('end_hidden')
+            extra_batches.append(make_batch(tokenizer, row, good_codes, config, False))
+            roles.append('good')
+        if need_bad:
+            bad_codes = corrupt_codes(good_codes, codebook_ids, donor_codes=donor_codes, seed=seed)
+            extra_batches.append(make_batch(tokenizer, row, bad_codes, config, False))
+            roles.append('bad')
+        if need_pref:
+            half_codes = list(good_codes[:max(2, len(good_codes) // 2)])
+            extra_batches.append(make_batch(tokenizer, row, half_codes, config, False))
+            roles.append('half')
 
-        if cf_w > 0:
-            cf_hinge = F.relu(cf_margin - (bad_loss - good_cf_ans))
-            total = total + cf_w * cf_hinge
-            detail['cf_loss'] = float(cf_hinge.item())
-            detail['cf_margin_gap'] = float((bad_loss - good_cf_ans).detach().item())
-        if rep_w > 0 and good_cf_hid is not None and bad_hid is not None:
-            cf_cos = F.cosine_similarity(good_cf_hid.float(), bad_hid.float(), dim=-1)
-            rep_hinge = F.relu(cf_cos - rep_max_cos)
-            total = total + rep_w * rep_hinge
-            detail['cf_state_cos'] = float(cf_cos.item())
-            detail['cf_state_repulsion'] = float(rep_hinge.item())
+        _, extra_info = loss_many(model, extra_batches, False,
+                                  balance_losses=True, abstract_loss_weight=0.0, return_aux=True)
+        by_role = {role: aux for role, aux in zip(roles, extra_info['_aux'])}
+        good_cf = by_role['good'] if 'good' in by_role else good_aux
+        good_cf_ans = good_cf['answer_loss_tensor']
+        good_cf_hid = good_cf.get('end_hidden')
+        good_cf_logits = good_cf['answer_logits']
+
+        if need_bad:
+            bad_cf = by_role['bad']
+            bad_loss = bad_cf['answer_loss_tensor']
+            bad_hid = bad_cf.get('end_hidden')
+            bad_logits = bad_cf['answer_logits']
+            if cf_w > 0:
+                cf_hinge = F.relu(cf_margin - (bad_loss - good_cf_ans))
+                total = total + cf_w * cf_hinge
+                detail['cf_loss'] = float(cf_hinge.item())
+                detail['cf_margin_gap'] = float((bad_loss - good_cf_ans).detach().item())
+            if rep_w > 0 and good_cf_hid is not None and bad_hid is not None:
+                cf_cos = F.cosine_similarity(good_cf_hid.float(), bad_hid.float(), dim=-1)
+                rep_hinge = F.relu(cf_cos - rep_max_cos)
+                total = total + rep_w * rep_hinge
+                detail['cf_state_cos'] = float(cf_cos.item())
+                detail['cf_state_repulsion'] = float(rep_hinge.item())
+            if logit_cf_w > 0 and good_cf_logits.shape == bad_logits.shape:
+                v_lim = int(normal_vocab_size) if normal_vocab_size else good_cf_logits.shape[-1]
+                # Unidirectional by default: push bad_codes prediction away from detached good distribution
+                # so the model cannot degrade good_codes accuracy just to create separation.
+                detach_good = bool(config.get('answer_logit_cf_detach_good', True))
+                lg = F.log_softmax(good_cf_logits[:, :v_lim].float(), dim=-1)
+                lb = F.log_softmax(bad_logits[:, :v_lim].float(), dim=-1)
+                if detach_good:
+                    pg = lg.detach().exp()
+                    div_val = (pg * (lg.detach() - lb)).sum(dim=-1).mean()
+                else:
+                    pg = lg.exp()
+                    pb = lb.exp()
+                    div_val = 0.5 * ((pg * (lg - lb)).sum(dim=-1).mean() + (pb * (lb - lg)).sum(dim=-1).mean())
+                lcf_hinge = F.relu(logit_cf_margin - div_val)
+                total = total + logit_cf_w * lcf_hinge
+                detail['answer_logit_sym_kl'] = float(div_val.item())
+                detail['answer_logit_cf_loss'] = float(lcf_hinge.item())
+
+        if need_pref:
+            half_ans = by_role['half']['answer_loss_tensor']
+            pref_gap = half_ans - good_cf_ans
+            pref_hinge = F.relu(pref_margin - pref_gap)
+            total = total + pref_w * pref_hinge
+            detail['prefix_gap'] = float(pref_gap.detach().item())
+            detail['prefix_info_loss'] = float(pref_hinge.item())
 
     if kl_w > 0 or hid_w > 0:
         t_data = teacher_cot_targets(model, tokenizer, row, config)
@@ -372,9 +412,33 @@ def _apply_repetition_penalty(scores, seen_counts, penalty, frequency_penalty=0.
     return out
 
 
+def _mask_repeated_ngrams(scores, seq, id_to_pos, stop_mask, ngram_size):
+    """Mask non-stop token continuations that would repeat an already emitted n-gram."""
+    n = int(ngram_size)
+    if n < 2 or len(seq) < n - 1:
+        return scores
+    k = n - 1
+    tail = seq[-k:]
+    banned = []
+    for i in range(len(seq) - k):
+        if seq[i:i + k] == tail:
+            nxt = seq[i + k]
+            pos = id_to_pos.get(nxt)
+            if pos is not None and not bool(stop_mask[pos].item()):
+                banned.append(pos)
+    if not banned:
+        return scores
+    out = scores.clone()
+    out[banned] = float('-inf')
+    if not torch.isfinite(out).any():
+        return scores
+    return out
+
+
 @torch.inference_mode()
 def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=0, capture=False,
-           min_tokens=0, temperature=1.0, repetition_penalty=1.0, frequency_penalty=0.0):
+           min_tokens=0, temperature=1.0, repetition_penalty=1.0, frequency_penalty=0.0,
+           no_repeat_ngram_size=0):
     if not prefix:
         raise ValueError('Empty generation prefix.')
     was_training = model.training
@@ -401,6 +465,8 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
             cache = out.past_key_values
             scores = out.logits[0, -1, allowed].float()
             scores = _apply_repetition_penalty(scores, seen_counts, repetition_penalty, frequency_penalty)
+            if no_repeat_ngram_size >= 2:
+                scores = _mask_repeated_ngrams(scores, tokens, id_to_pos, stop_mask, no_repeat_ngram_size)
             if i < min_tokens and stop_mask.any() and (~stop_mask).any():
                 scores = scores.masked_fill(stop_mask, float('-inf'))
             if sample:
@@ -434,7 +500,8 @@ def decode(model, prefix, allowed_ids, max_tokens, stop_ids, sample=False, seed=
 
 @torch.inference_mode()
 def decode_batch(model, prefix, allowed_ids, max_tokens, stop_ids, batch_size, sample=True, seeds=None,
-                 min_tokens=0, temperature=1.0, repetition_penalty=1.0, frequency_penalty=0.0):
+                 min_tokens=0, temperature=1.0, repetition_penalty=1.0, frequency_penalty=0.0,
+                 no_repeat_ngram_size=0):
     """Generate `batch_size` independent rollouts sharing a single prefix using batched KV-cache decoding."""
     if not prefix:
         raise ValueError('Empty generation prefix.')
@@ -470,6 +537,8 @@ def decode_batch(model, prefix, allowed_ids, max_tokens, stop_ids, batch_size, s
                     next_tokens.append(fallback_tok)
                     continue
                 row_scores = _apply_repetition_penalty(scores[b], seen_counts[b], repetition_penalty, frequency_penalty)
+                if no_repeat_ngram_size >= 2:
+                    row_scores = _mask_repeated_ngrams(row_scores, sequences[b], id_to_pos, stop_mask, no_repeat_ngram_size)
                 if sample:
                     probs = (row_scores / max(1e-5, temperature)).softmax(-1)
                     choice = torch.multinomial(probs, 1, generator=gens[b])

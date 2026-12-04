@@ -1,0 +1,14 @@
+{
+  "path": "checkpoints/update-0000528-phase-05",
+  "state": {
+    "phase": 5,
+    "cursor": 0,
+    "updates": 528,
+    "complete": true,
+    "config_hash": "b4e97f0f78987f6f9b323e30939202570dc979ec00d8de08f24f96c8e429d964",
+    "source_hash": "6b25f556872e3985fdcd0c1e9585cec705231eea58922a911ccd8fa6230136b0",
+    "microbatch_size": 2,
+    "stage": "grpo",
+    "grpo_step": 200
+  }
+}

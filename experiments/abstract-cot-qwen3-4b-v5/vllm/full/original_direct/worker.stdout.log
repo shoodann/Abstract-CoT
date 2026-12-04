@@ -1,0 +1,128 @@
+INFO 12-04 07:31:29 [model.py:631] Resolved architecture: Qwen3ForCausalLM
+INFO 12-04 07:31:29 [model.py:1745] Using max model len 8192
+INFO 12-04 07:31:30 [scheduler.py:216] Chunked prefill is enabled with max_num_batched_tokens=4096.
+WARNING 12-04 07:31:31 [interface.py:409] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:31:31 [core.py:93] Initializing a V1 LLM engine (v0.11.2) with config: model='Qwen/Qwen3-4B', speculative_config=None, tokenizer='Qwen/Qwen3-4B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=1cfa9a7208912126459214e8b04321603b3df60c, tokenizer_revision=1cfa9a7208912126459214e8b04321603b3df60c, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=67, served_model_name=Qwen/Qwen3-4B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer'], 'compile_mm_encoder': False, 'use_inductor': None, 'compile_sizes': [], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {}, 'max_cudagraph_capture_size': 2, 'local_cache_dir': None}
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:31:34 [parallel_state.py:1208] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.20.78.3:45805 backend=nccl
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:31:36 [parallel_state.py:1394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:31:37 [gpu_model_runner.py:3259] Starting to load model Qwen/Qwen3-4B...
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:31:49 [cuda.py:418] Valid backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION']
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:31:49 [cuda.py:427] Using FLASH_ATTN backend.
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:31:51 [default_loader.py:314] Loading weights took 1.18 seconds
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:31:52 [gpu_model_runner.py:3338] Model loading took 7.5552 GiB memory and 14.458253 seconds
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:32:03 [backends.py:631] Using cache directory: /home/pc_7467/.cache/vllm/torch_compile_cache/53d26fa043/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:32:03 [backends.py:647] Dynamo bytecode transform time: 11.20 s
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:32:05 [backends.py:210] Directly load the compiled graph(s) for dynamic shape from the cache, took 2.123 s
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:32:06 [monitor.py:34] torch.compile takes 13.32 s in total
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:32:07 [gpu_worker.py:359] Available KV cache memory: 17.59 GiB
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:32:07 [kv_cache_utils.py:1229] GPU KV cache size: 128,112 tokens
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:32:07 [kv_cache_utils.py:1234] Maximum concurrency for 8,192 tokens per request: 15.64x
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:32:08 [gpu_model_runner.py:4244] Graph capturing finished in 1 secs, took 0.05 GiB
+[1;36m(EngineCore_DP0 pid=2226)[0;0m INFO 12-04 07:32:08 [core.py:250] init engine (profile, create kv cache, warmup model) took 16.37 seconds
+WARNING 12-04 07:32:09 [async_llm.py:288] Processor has been moved under OpenAIServing and will be removed from AsyncLLM in v0.13.
+[saved vLLM] original_direct 1/100 | 6.69s | 963 tokens
+[saved vLLM] original_direct 2/100 | 1.83s | 260 tokens
+[saved vLLM] original_direct 3/100 | 3.37s | 486 tokens
+[saved vLLM] original_direct 4/100 | 3.29s | 474 tokens
+[saved vLLM] original_direct 5/100 | 6.58s | 961 tokens
+[saved vLLM] original_direct 6/100 | 4.52s | 655 tokens
+[saved vLLM] original_direct 7/100 | 7.12s | 1024 tokens
+[saved vLLM] original_direct 8/100 | 7.07s | 1024 tokens
+[saved vLLM] original_direct 9/100 | 2.14s | 306 tokens
+[saved vLLM] original_direct 10/100 | 4.17s | 604 tokens
+[saved vLLM] original_direct 11/100 | 7.02s | 1024 tokens
+[saved vLLM] original_direct 12/100 | 2.04s | 292 tokens
+[saved vLLM] original_direct 13/100 | 1.07s | 149 tokens
+[saved vLLM] original_direct 14/100 | 7.05s | 1024 tokens
+[saved vLLM] original_direct 15/100 | 1.31s | 183 tokens
+[saved vLLM] original_direct 16/100 | 6.20s | 898 tokens
+[saved vLLM] original_direct 17/100 | 1.59s | 225 tokens
+[saved vLLM] original_direct 18/100 | 2.94s | 423 tokens
+[saved vLLM] original_direct 19/100 | 2.92s | 421 tokens
+[saved vLLM] original_direct 20/100 | 4.96s | 721 tokens
+[saved vLLM] original_direct 21/100 | 1.35s | 189 tokens
+[saved vLLM] original_direct 22/100 | 5.88s | 853 tokens
+[saved vLLM] original_direct 23/100 | 3.27s | 471 tokens
+[saved vLLM] original_direct 24/100 | 1.77s | 253 tokens
+[saved vLLM] original_direct 25/100 | 7.04s | 1024 tokens
+[saved vLLM] original_direct 26/100 | 3.45s | 498 tokens
+[saved vLLM] original_direct 27/100 | 1.07s | 148 tokens
+[saved vLLM] original_direct 28/100 | 7.01s | 1024 tokens
+[saved vLLM] original_direct 29/100 | 7.05s | 1024 tokens
+[saved vLLM] original_direct 30/100 | 2.63s | 377 tokens
+[saved vLLM] original_direct 31/100 | 0.42s | 55 tokens
+[saved vLLM] original_direct 32/100 | 7.06s | 1024 tokens
+[saved vLLM] original_direct 33/100 | 7.08s | 1024 tokens
+[saved vLLM] original_direct 34/100 | 2.26s | 322 tokens
+[saved vLLM] original_direct 35/100 | 2.09s | 298 tokens
+[saved vLLM] original_direct 36/100 | 2.62s | 377 tokens
+[saved vLLM] original_direct 37/100 | 2.16s | 310 tokens
+[saved vLLM] original_direct 38/100 | 0.56s | 74 tokens
+[saved vLLM] original_direct 39/100 | 2.41s | 346 tokens
+[saved vLLM] original_direct 40/100 | 7.06s | 1024 tokens
+[saved vLLM] original_direct 41/100 | 5.49s | 797 tokens
+[saved vLLM] original_direct 42/100 | 7.08s | 1024 tokens
+[saved vLLM] original_direct 43/100 | 7.04s | 1024 tokens
+[saved vLLM] original_direct 44/100 | 7.06s | 1024 tokens
+[saved vLLM] original_direct 45/100 | 3.17s | 456 tokens
+[saved vLLM] original_direct 46/100 | 1.87s | 265 tokens
+[saved vLLM] original_direct 47/100 | 7.06s | 1024 tokens
+[saved vLLM] original_direct 48/100 | 7.08s | 1024 tokens
+[saved vLLM] original_direct 49/100 | 2.72s | 392 tokens
+[saved vLLM] original_direct 50/100 | 3.64s | 531 tokens
+[saved vLLM] original_direct 51/100 | 4.17s | 602 tokens
+[saved vLLM] original_direct 52/100 | 7.06s | 1024 tokens
+[saved vLLM] original_direct 53/100 | 2.44s | 348 tokens
+[saved vLLM] original_direct 54/100 | 4.16s | 603 tokens
+[saved vLLM] original_direct 55/100 | 2.12s | 303 tokens
+[saved vLLM] original_direct 56/100 | 1.08s | 150 tokens
+[saved vLLM] original_direct 57/100 | 6.48s | 938 tokens
+[saved vLLM] original_direct 58/100 | 7.02s | 1024 tokens
+[saved vLLM] original_direct 59/100 | 2.50s | 362 tokens
+[saved vLLM] original_direct 60/100 | 1.48s | 210 tokens
+[saved vLLM] original_direct 61/100 | 2.97s | 417 tokens
+[saved vLLM] original_direct 62/100 | 0.57s | 75 tokens
+[saved vLLM] original_direct 63/100 | 3.60s | 524 tokens
+[saved vLLM] original_direct 64/100 | 3.26s | 474 tokens
+[saved vLLM] original_direct 65/100 | 6.97s | 1024 tokens
+[saved vLLM] original_direct 66/100 | 1.32s | 185 tokens
+[saved vLLM] original_direct 67/100 | 4.63s | 672 tokens
+[saved vLLM] original_direct 68/100 | 5.47s | 792 tokens
+[saved vLLM] original_direct 69/100 | 1.74s | 247 tokens
+[saved vLLM] original_direct 70/100 | 3.54s | 511 tokens
+[saved vLLM] original_direct 71/100 | 3.04s | 436 tokens
+[saved vLLM] original_direct 72/100 | 0.35s | 43 tokens
+[saved vLLM] original_direct 73/100 | 2.32s | 329 tokens
+[saved vLLM] original_direct 74/100 | 1.41s | 199 tokens
+[saved vLLM] original_direct 75/100 | 4.47s | 644 tokens
+[saved vLLM] original_direct 76/100 | 3.51s | 505 tokens
+[saved vLLM] original_direct 77/100 | 4.64s | 670 tokens
+[saved vLLM] original_direct 78/100 | 4.66s | 679 tokens
+[saved vLLM] original_direct 79/100 | 3.02s | 435 tokens
+[saved vLLM] original_direct 80/100 | 2.93s | 421 tokens
+[saved vLLM] original_direct 81/100 | 3.97s | 573 tokens
+[saved vLLM] original_direct 82/100 | 0.27s | 31 tokens
+[saved vLLM] original_direct 83/100 | 3.30s | 476 tokens
+[saved vLLM] original_direct 84/100 | 5.83s | 843 tokens
+[saved vLLM] original_direct 85/100 | 5.62s | 813 tokens
+[saved vLLM] original_direct 86/100 | 5.55s | 808 tokens
+[saved vLLM] original_direct 87/100 | 4.62s | 671 tokens
+[saved vLLM] original_direct 88/100 | 7.05s | 1024 tokens
+[saved vLLM] original_direct 89/100 | 7.06s | 1024 tokens
+[saved vLLM] original_direct 90/100 | 3.78s | 545 tokens
+[saved vLLM] original_direct 91/100 | 7.07s | 1024 tokens
+[saved vLLM] original_direct 92/100 | 7.00s | 1024 tokens
+[saved vLLM] original_direct 93/100 | 2.63s | 379 tokens
+[saved vLLM] original_direct 94/100 | 4.17s | 604 tokens
+[saved vLLM] original_direct 95/100 | 5.80s | 840 tokens
+[saved vLLM] original_direct 96/100 | 6.80s | 987 tokens
+[saved vLLM] original_direct 97/100 | 5.36s | 775 tokens
+[saved vLLM] original_direct 98/100 | 5.27s | 772 tokens
+[saved vLLM] original_direct 99/100 | 7.03s | 1024 tokens
+[saved vLLM] original_direct 100/100 | 4.27s | 618 tokens

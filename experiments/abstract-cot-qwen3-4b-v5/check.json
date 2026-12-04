@@ -1,0 +1,82 @@
+{
+  "time": "2026-12-04T01:51:51.342694+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "datasets": "4.1.1",
+      "safetensors": "0.6.2"
+    }
+  },
+  "checks": [
+    {
+      "check": "torch",
+      "passed": true,
+      "detail": "2.9.1+cu128"
+    },
+    {
+      "check": "transformers",
+      "passed": true,
+      "detail": "4.57.6"
+    },
+    {
+      "check": "peft",
+      "passed": true,
+      "detail": "0.17.1"
+    },
+    {
+      "check": "accelerate",
+      "passed": true,
+      "detail": "1.10.1"
+    },
+    {
+      "check": "datasets",
+      "passed": true,
+      "detail": "4.1.1"
+    },
+    {
+      "check": "safetensors",
+      "passed": true,
+      "detail": "0.6.2"
+    },
+    {
+      "check": "CUDA",
+      "passed": true,
+      "detail": "Install the CUDA PyTorch wheel; see README setup."
+    },
+    {
+      "check": "BF16",
+      "passed": true,
+      "detail": "NVIDIA GeForce RTX 5090"
+    },
+    {
+      "check": "CUDA kernel",
+      "passed": true,
+      "detail": "BF16 matrix multiplication completed."
+    },
+    {
+      "check": "config",
+      "passed": true,
+      "detail": "Full test uses a positive frozen sample count; enough staged training samples required."
+    },
+    {
+      "check": "budgets",
+      "passed": true,
+      "detail": "Positive budgets, valid validation probes and a 64-code alphabet are required."
+    },
+    {
+      "check": "grpo config",
+      "passed": true,
+      "detail": "Positive GRPO steps, budgets and group_size >= 2 required when grpo_enabled is true."
+    },
+    {
+      "check": "grpo judge key & model",
+      "passed": true,
+      "detail": "Set GROQ_API_KEY and non-empty grpo_judge_model."
+    }
+  ]
+}

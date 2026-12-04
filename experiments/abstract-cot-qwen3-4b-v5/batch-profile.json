@@ -1,0 +1,47 @@
+{
+  "profiles": [
+    {
+      "microbatch_size": 1,
+      "sequence_length": 2048,
+      "total_bytes": 34190458880,
+      "passed": true,
+      "seconds_per_microbatch": 0.6713537684991024,
+      "samples_per_second": 1.4895276483449678,
+      "peak_allocated_bytes": 9950334464,
+      "peak_reserved_bytes": 10372513792
+    },
+    {
+      "microbatch_size": 2,
+      "sequence_length": 2048,
+      "total_bytes": 34190458880,
+      "passed": true,
+      "seconds_per_microbatch": 1.3336044270035927,
+      "samples_per_second": 1.499695081617041,
+      "peak_allocated_bytes": 10963684864,
+      "peak_reserved_bytes": 11559501824
+    },
+    {
+      "microbatch_size": 4,
+      "sequence_length": 2048,
+      "total_bytes": 34190458880,
+      "passed": true,
+      "seconds_per_microbatch": 2.738627328999428,
+      "samples_per_second": 1.4605857312690373,
+      "peak_allocated_bytes": 13003300352,
+      "peak_reserved_bytes": 14147387392
+    }
+  ],
+  "recommended": {
+    "microbatch_size": 2,
+    "sequence_length": 2048,
+    "total_bytes": 34190458880,
+    "passed": true,
+    "seconds_per_microbatch": 1.3336044270035927,
+    "samples_per_second": 1.499695081617041,
+    "peak_allocated_bytes": 10963684864,
+    "peak_reserved_bytes": 11559501824
+  },
+  "scope": "Training only; synthetic max-length repeated example, not an accuracy test or full-run ETA.",
+  "effective_batch_target": 8,
+  "command": "python run.py train --microbatch-size 2"
+}

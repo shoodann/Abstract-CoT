@@ -12,47 +12,65 @@ def extract_candidate(text):
     box = boxed(text)
     if box is not None:
         return box
-    # Look for explicit final answer markers near the end of the response.
-    patterns = [
-        r'(?:Final\s+Answer|Answer)\s*(?:\*{0,2}\s*(?:is|:|=)\s*\*{0,2}|[:*]+)\s*(.+?)(?:\n|$)',
-        r'(?:\\therefore|Therefore,?|Thus,?|Hence,?)\s+(?:the\s+(?:final\s+)?answer\s+is\s+)?(.+?)(?:\n|$)',
+
+    def _extract_prose_value(s):
+        m_p = re.search(r'(?:is|are|equals?|have)\s+(?:\*{0,2})(-?(?:\\\$)?\d+(?:\.\d+)?(?:\s*(?:degrees?|minutes?|years?|hours?))?)\b', s, flags=re.IGNORECASE)
+        if m_p and not re.search(r'[\\^/]|^\d', s):
+            return m_p.group(1).strip()
+        return None
+
+    # Track latest position across markers, display math, and inline math.
+    candidates = []  # (end_pos, prio, cand)
+    pattern_specs = [
+        (3, r'(?:Final\s+Answer|Answer)\s*(?:\*{0,2}\s*(?:is|:|=)\s*\*{0,2}|[:*]+)\s*(.+?)(?:\n|$)'),
+        (2, r'(?:\\therefore|Therefore,?|Thus,?|Hence,?)\s+(?:the\s+(?:final\s+)?answer\s+is\s+)?(.+?)(?:\n|$)'),
+        (1, r'(?:,\s*so\b|;\s*so\b)\s+(.+?)(?:\n|$)'),
     ]
-    last_match = None
-    for pat in patterns:
-        matches = list(re.finditer(pat, text, flags=re.IGNORECASE))
-        if matches:
-            cand = matches[-1].group(1).strip()
-            inline = re.findall(r'\$([^$]+)\$', cand)
+    for prio, pat in pattern_specs:
+        for m in re.finditer(pat, text, flags=re.IGNORECASE):
+            raw_c = m.group(1).strip()
+            inline = re.findall(r'(?<!\\)\$(.+?)(?<!\\)\$', raw_c)
             if inline and len(inline[-1].strip()) <= 120:
                 cand = inline[-1].strip()
-            # Clean trailing markdown bold/punctuation
-            cand = re.sub(r'^\*{1,2}|\*{1,2}$', '', cand).strip()
-            cand = cand.rstrip('.').strip()
-            if cand:
-                last_match = cand
-    if last_match is not None:
-        inner_box = boxed(last_match)
-        return inner_box if inner_box is not None else last_match
-    # Look for the last display math block $$ ... $$ or \[ ... \]
-    disp = list(re.finditer(r'(?:\$\$(.+?)\$\$|\\\[(.+?)\\\])', text, flags=re.DOTALL))
-    if disp:
-        last = (disp[-1].group(1) or disp[-1].group(2) or '').strip()
-        if '=' in last:
+            else:
+                cand = re.sub(r'\.\s*$', '', raw_c).strip()
+            cand = re.sub(r'^\*{1,2}|\*{1,2}$', '', cand).strip().rstrip('.').strip()
+            if cand and len(cand) <= 120:
+                inner_box = boxed(cand)
+                val = inner_box if inner_box is not None else cand
+                pv = _extract_prose_value(val)
+                candidates.append((m.end(), prio, pv if pv else val))
+    for m in re.finditer(r'(?:\$\$(.+?)\$\$|\\\[(.+?)\\\])', text, flags=re.DOTALL):
+        last = (m.group(1) or m.group(2) or '').strip()
+        if '=' in last and not any(op in last for op in ['<', '>', r'\le', r'\ge']):
             last = last.split('=')[-1].strip()
+        last = last.rstrip('.').strip()
         if last and len(last) <= 120:
-            return last
+            candidates.append((m.end(), 2, last))
+    if candidates:
+        # Prefer explicit Final Answer if near the end, else strictly latest in text
+        candidates.sort(key=lambda x: (x[0], x[1]))
+        return candidates[-1][2]
+    # Look for inline $...$ in the trailing sentence of prose outputs
+    tail_text = text.strip().splitlines()[-1].strip() if text.strip().splitlines() else text.strip()
+    inline_tail = re.findall(r'(?<!\\)\$(.+?)(?<!\\)\$', tail_text)
+    if inline_tail:
+        last_in = inline_tail[-1].strip().rstrip('.').strip()
+        if last_in and len(last_in) <= 120:
+            return last_in
     # Short direct answers (e.g. trained_abstract / trained_direct)
     lines = [ln.strip() for ln in text.strip().splitlines() if ln.strip()]
-    if len(lines) == 1 and len(lines[0]) <= 120:
-        return lines[0]
     if lines:
         tail = lines[-1]
+        pv = _extract_prose_value(tail)
+        if pv:
+            return pv
         if len(tail) <= 120:
             return tail
     return text.strip()
 
 
-def _strip_wrappers(expr):
+def _strip_wrappers(expr, strip_lhs=True):
     s = expr.strip()
     # Remove outer $...$
     if len(s) >= 2 and s[0] == '$' and s[-1] == '$':
@@ -62,19 +80,24 @@ def _strip_wrappers(expr):
     s = s.replace(r'\dfrac', r'\frac').replace(r'\tfrac', r'\frac')
     s = s.replace(r'\cdot', '*').replace(r'\times', '*')
     s = s.replace('−', '-').replace('π', 'pi')
-    # Strip \text{...} units or words at the end
+    # Strip angle degree notation and text units consistently on both pred & gold
+    s = re.sub(r'\^\s*\{?\s*\\circ\s*\}?|°|\\degree(?:s)?\b', '', s)
+    s = re.sub(r'\\text\s*\{([A-Z](?:\s*,\s*[A-Z])+)\}', r'\1', s)
     s = re.sub(r'\\text\s*\{[^}]*\}', '', s)
-    s = re.sub(r'\b(meters?|square\s+units?|units?|tiles?|years?(?:\s+old)?|cm|centimeters?)\b\.?', '', s, flags=re.IGNORECASE)
+    s = re.sub(r'\b(meters?|square\s+units?|units?|tiles?|years?(?:\s+old)?|cm|centimeters?|degrees?|minutes?|hours?|seconds?|cents?|digits?\s+that\s+repeat)\b\.?', '', s, flags=re.IGNORECASE)
     s = s.strip().rstrip('.').strip()
-    # If "x = 50" or "f(x) = ..." style assignment, take RHS
-    if '=' in s and not any(op in s for op in ['<', '>', '<=', '>=']):
+    # If chained equation "A = B = 5" or "x = 50" (without inequalities), take RHS
+    if strip_lhs and '=' in s and not any(op in s for op in ['<', '>', '<=', '>=', r'\le', r'\ge']):
         parts = s.split('=')
-        if len(parts) == 2 and re.fullmatch(r'\s*[a-zA-Z](?:\([^)]*\)|_[a-zA-Z0-9]+)?\s*', parts[0]):
-            s = parts[1].strip()
-    # Remove bold/inline math ticks
+        if len(parts) >= 2 and parts[-1].strip():
+            s = parts[-1].strip()
+    # Remove bold/inline math ticks and trailing prose words around a bare number
     s = s.strip('*').strip()
     if len(s) >= 2 and s[0] == '$' and s[-1] == '$':
         s = s[1:-1].strip()
+    # Clean spaced option lists like "C, E" -> "C,E" when purely uppercase choice letters
+    if re.fullmatch(r'[A-Z](?:\s*,\s*[A-Z])+', s):
+        s = re.sub(r'\s*,\s*', ',', s)
     # Remove commas inside large integers (e.g., 3,980,025)
     if re.fullmatch(r'-?\d{1,3}(?:,\d{3})+', s):
         s = s.replace(',', '')
@@ -84,17 +107,15 @@ def _strip_wrappers(expr):
 def _latex_to_sympy_str(s):
     """Convert common MATH LaTeX constructs into SymPy-parseable syntax."""
     s = _strip_wrappers(s)
-    # Handle \frac{a}{b} (iteratively for nested fractions)
+    # Convert \sqrt{a} BEFORE \frac{a}{b} so nested \frac{1}{\sqrt{2}} has no inner braces left
     for _ in range(5):
-        new_s = re.sub(r'\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}', r'((\1)/(\2))', s)
-        # Also handle shorthand \frac23 or \frac 23
-        new_s = re.sub(r'\\frac\s*([0-9a-zA-Z])\s*([0-9a-zA-Z])', r'((\1)/(\2))', new_s)
+        new_s = re.sub(r'\\sqrt\s*\{([^{}]+)\}', r'sqrt(\1)', s)
         if new_s == s:
             break
         s = new_s
-    # Handle \sqrt{a} -> sqrt(a)
     for _ in range(5):
-        new_s = re.sub(r'\\sqrt\s*\{([^{}]+)\}', r'sqrt(\1)', s)
+        new_s = re.sub(r'\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}', r'((\1)/(\2))', s)
+        new_s = re.sub(r'\\frac\s*([0-9a-zA-Z])\s*([0-9a-zA-Z])', r'((\1)/(\2))', new_s)
         if new_s == s:
             break
         s = new_s
@@ -116,11 +137,17 @@ def _to_sympy(expr_str):
 
 
 def _parse_interval(s):
-    s = _strip_wrappers(s).replace(' ', '')
+    s = _strip_wrappers(s, strip_lhs=False).replace(' ', '')
     m = re.fullmatch(r'([\[\(])([^,]+),([^,]+)([\]\)])', s)
-    if not m:
-        return None
-    return m.group(1), m.group(2), m.group(3), m.group(4)
+    if m:
+        return m.group(1), m.group(2), m.group(3), m.group(4)
+    # Match two-sided inequalities like 0\lef(x,y,z)\le\frac{343}{27} or 0<x<1
+    mi = re.fullmatch(r'(.+?)(<=|\\le|\\leq|<)[a-zA-Z][^<>\\]*(<=|\\le|\\leq|<)(.+)', s)
+    if mi:
+        lb = '[' if mi.group(2) in ('<=', r'\le', r'\leq') else '('
+        rb = ']' if mi.group(3) in ('<=', r'\le', r'\leq') else ')'
+        return lb, mi.group(1), mi.group(4), rb
+    return None
 
 
 def _parse_ratio(s):

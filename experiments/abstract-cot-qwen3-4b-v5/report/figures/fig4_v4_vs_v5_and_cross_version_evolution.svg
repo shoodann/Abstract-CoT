@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" style="background:#ffffff;font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+<text x="490.0" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Pilot-002 → v2 → v3 → v4 → v5 Evrimi: Doğrulanmış Accuracy ve Abstract Uzunluk</text>
+<text x="490.0" y="50" text-anchor="middle" font-size="12.2" fill="#4B5563">v5 TA %19 ile TD (%12) üzerinde önde (p=0.092), sözlük 52/64 ve doğal uzunluk 21.6 tokene genişledi</text>
+<line x1="72" y1="340.0" x2="940" y2="340.0" stroke="#E5E7EB"/>
+<text x="64" y="344.0" text-anchor="end" font-size="11" fill="#6B7280">0%</text>
+<line x1="72" y1="264.0" x2="940" y2="264.0" stroke="#E5E7EB"/>
+<text x="64" y="268.0" text-anchor="end" font-size="11" fill="#6B7280">10%</text>
+<line x1="72" y1="188.0" x2="940" y2="188.0" stroke="#E5E7EB"/>
+<text x="64" y="192.0" text-anchor="end" font-size="11" fill="#6B7280">20%</text>
+<line x1="72" y1="112.0" x2="940" y2="112.0" stroke="#E5E7EB"/>
+<text x="64" y="116.0" text-anchor="end" font-size="11" fill="#6B7280">30%</text>
+<rect x="118.8" y="127.2" width="38" height="212.8" rx="4" fill="#2563EB" opacity="0.9"/>
+<text x="137.8" y="121.2" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">28%</text>
+<rect x="160.8" y="248.8" width="38" height="91.2" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="179.8" y="242.8" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">12%</text>
+<text x="158.8" y="358" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2937">pilot-002 (N=25)</text>
+<text x="158.8" y="374" text-anchor="middle" font-size="9.5" fill="#4B5563">0 abs (boş çöküş, 0.11s)</text>
+<rect x="292.4" y="248.8" width="38" height="91.2" rx="4" fill="#2563EB" opacity="0.9"/>
+<text x="311.4" y="242.8" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">12%</text>
+<rect x="334.4" y="218.4" width="38" height="121.6" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="353.4" y="212.4" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">16%</text>
+<text x="332.4" y="358" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2937">v2 (N=25)</text>
+<text x="332.4" y="374" text-anchor="middle" font-size="9.5" fill="#4B5563">127t / 1 uniq (0.97s)</text>
+<rect x="466.0" y="157.6" width="38" height="182.4" rx="4" fill="#2563EB" opacity="0.9"/>
+<text x="485.0" y="151.6" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">24%</text>
+<rect x="508.0" y="248.8" width="38" height="91.2" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="527.0" y="242.8" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">12%</text>
+<text x="506.0" y="358" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2937">v3 (N=25)</text>
+<text x="506.0" y="374" text-anchor="middle" font-size="9.5" fill="#4B5563">113t / 23 uniq (0.88s)</text>
+<rect x="639.6" y="195.6" width="38" height="144.4" rx="4" fill="#2563EB" opacity="0.9"/>
+<text x="658.6" y="189.6" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">19%</text>
+<rect x="681.6" y="157.6" width="38" height="182.4" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="700.6" y="151.6" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">24%</text>
+<text x="679.6" y="358" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2937">v4 (N=100)</text>
+<text x="679.6" y="374" text-anchor="middle" font-size="9.5" fill="#4B5563">12t / TD düzyazı CoT (0.20s)</text>
+<rect x="813.2" y="195.6" width="38" height="144.4" rx="4" fill="#2563EB" opacity="0.9"/>
+<text x="832.2" y="189.6" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">19%</text>
+<rect x="855.2" y="248.8" width="38" height="91.2" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="874.2" y="242.8" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">12%</text>
+<text x="853.2" y="358" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2937">v5 (N=100)</text>
+<text x="853.2" y="374" text-anchor="middle" font-size="9.5" fill="#4B5563">21.6t / 52 kod (0.26s)</text>
+<text x="490.0" y="406" text-anchor="middle" font-size="11.5" fill="#374151">Mavi: trained_abstract (%) · Gri: trained_direct (%)</text>
+</svg>

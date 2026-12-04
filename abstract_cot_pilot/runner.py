@@ -271,7 +271,7 @@ def smoke(config, root):
         if cot_batch is not None:
             cot_loss, cot_detail = loss_parts(restored, cot_batch, False)
             record('cot anchor loss', bool(torch.isfinite(cot_loss)), cot_detail)
-    if any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight')):
+    if any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'cf_state_repulsion_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight')):
         from .modeling import compute_v4_aux_loss
         aux_batch = make_batch(tokenizer, row, ids[:4], manifest['resolved_config'], True)
         b_loss, b_st = loss_parts(restored, aux_batch, True,
@@ -281,6 +281,7 @@ def smoke(config, root):
         v4_aux, v4_detail = compute_v4_aux_loss(
             restored, tokenizer, row, ids[:4], ids[4:8], b_st['_aux'][0], manifest['resolved_config'],
             cfg['seed'], codebook_ids=cb_ids[:-1] if cb_ids else None, normal_vocab_size=manifest['original_vocab_size'],
+            bottleneck=True,
         )
         (b_loss + v4_aux).backward()
         restored.zero_grad(set_to_none=True)
@@ -410,7 +411,7 @@ def train(config, root, microbatch=None):
     rep_pen = float(cfg.get('abstract_repetition_penalty', 1.0))
     freq_pen = float(cfg.get('abstract_frequency_penalty', 0.0))
     cot_w = float(cfg.get('cot_anchor_weight', 0.0))
-    v4_aux_on = any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight'))
+    v4_aux_on = any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'cf_state_repulsion_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight'))
     code_only_ids = cb_ids[:-1] if cb_ids else tokenizer.convert_tokens_to_ids(code_names(cfg['codebook_size']))
     normal_vocab_size = int(manifest.get('original_vocab_size', len(tokenizer) - cfg['codebook_size'] - 2))
     for phase in range(state['phase'], phases):
@@ -469,6 +470,7 @@ def train(config, root, microbatch=None):
                         model, tokenizer, row_c, trace_c['codes'], donor_c, aux_items[0], cfg,
                         cfg['seed'] + state['updates'] * 32 + ci,
                         codebook_ids=code_only_ids, normal_vocab_size=normal_vocab_size,
+                        bottleneck=bottleneck,
                     )
                     total_c = loss + v4_aux
                     if not torch.isfinite(total_c):

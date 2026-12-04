@@ -150,6 +150,12 @@ def corrupt_codes(codes, codebook_ids, donor_codes=None, seed=0):
         rep = (list(donor_codes) * ((len(codes) + len(donor_codes) - 1) // len(donor_codes)))[:len(codes)]
         if rep != list(codes):
             return rep
+    roll = rng.random()
+    if codebook_ids and roll < 0.5:
+        pool = [int(t) for t in codebook_ids]
+        rand_seq = [rng.choice(pool) for _ in codes]
+        if rand_seq != list(codes):
+            return rand_seq
     shuffled = list(codes)
     if len(set(shuffled)) > 1:
         for _ in range(8):
@@ -195,25 +201,47 @@ def teacher_cot_targets(model, tokenizer, row, config):
 
 
 def compute_v4_aux_loss(model, tokenizer, row, good_codes, donor_codes, good_aux, config, seed,
-                        codebook_ids=None, normal_vocab_size=None):
-    """Compute counterfactual donor/shuffle margin loss and frozen teacher-CoT logit/hidden distillation."""
+                        codebook_ids=None, normal_vocab_size=None, bottleneck=False):
+    """Compute symmetric counterfactual donor/shuffle margin, donor state repulsion, and teacher distillation."""
     cf_w = float(config.get('counterfactual_margin_weight', 0.0))
     cf_margin = float(config.get('counterfactual_margin', 0.5))
+    rep_w = float(config.get('cf_state_repulsion_weight', 0.0))
+    rep_max_cos = float(config.get('cf_state_repulsion_max_cos', 0.85))
     kl_w = float(config.get('teacher_logit_kl_weight', 0.0))
     hid_w = float(config.get('teacher_hidden_align_weight', 0.0))
-    device = good_aux['answer_loss_tensor'].device
     total = good_aux['answer_loss_tensor'].new_zeros(())
     detail = {}
 
-    if cf_w > 0 and len(good_codes) >= 2:
+    if (cf_w > 0 or rep_w > 0) and len(good_codes) >= 2:
         bad_codes = corrupt_codes(good_codes, codebook_ids, donor_codes=donor_codes, seed=seed)
         bad_batch = make_batch(tokenizer, row, bad_codes, config, False)
-        bad_loss, _ = loss_parts(model, bad_batch, False, balance_losses=True, abstract_loss_weight=0.0)
-        good_ans = good_aux['answer_loss_tensor']
-        cf_hinge = F.relu(cf_margin - (bad_loss - good_ans))
-        total = total + cf_w * cf_hinge
-        detail['cf_loss'] = float(cf_hinge.item())
-        detail['cf_margin_gap'] = float((bad_loss - good_ans).detach().item())
+        if bottleneck:
+            good_cf_batch = make_batch(tokenizer, row, good_codes, config, False)
+            _, cf_info = loss_many(model, [good_cf_batch, bad_batch], False,
+                                   balance_losses=True, abstract_loss_weight=0.0, return_aux=True)
+            good_cf_ans = cf_info['_aux'][0]['answer_loss_tensor']
+            good_cf_hid = cf_info['_aux'][0].get('end_hidden')
+            bad_loss = cf_info['_aux'][1]['answer_loss_tensor']
+            bad_hid = cf_info['_aux'][1].get('end_hidden')
+        else:
+            _, bad_info = loss_parts(model, bad_batch, False, balance_losses=True,
+                                     abstract_loss_weight=0.0, return_aux=True)
+            good_cf_ans = good_aux['answer_loss_tensor']
+            good_cf_hid = good_aux.get('end_hidden')
+            bad_loss = bad_info['_aux'][0]['answer_loss_tensor']
+            bad_hid = bad_info['_aux'][0].get('end_hidden')
+
+        if cf_w > 0:
+            cf_hinge = F.relu(cf_margin - (bad_loss - good_cf_ans))
+            total = total + cf_w * cf_hinge
+            detail['cf_loss'] = float(cf_hinge.item())
+            detail['cf_margin_gap'] = float((bad_loss - good_cf_ans).detach().item())
+        if rep_w > 0 and good_cf_hid is not None and bad_hid is not None:
+            cf_cos = F.cosine_similarity(good_cf_hid.float(), bad_hid.float(), dim=-1)
+            rep_hinge = F.relu(cf_cos - rep_max_cos)
+            total = total + rep_w * rep_hinge
+            detail['cf_state_cos'] = float(cf_cos.item())
+            detail['cf_state_repulsion'] = float(rep_hinge.item())
 
     if kl_w > 0 or hid_w > 0:
         t_data = teacher_cot_targets(model, tokenizer, row, config)

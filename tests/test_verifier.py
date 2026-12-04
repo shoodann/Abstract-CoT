@@ -30,6 +30,16 @@ class VerifierTests(unittest.TestCase):
         self.assertFalse(verify_math_answer('\\boxed{\\frac{1}{}}', '1')[0])
         self.assertFalse(verify_math_answer('2x + 3', '2x + 4')[0])
 
+    def test_v4_discovered_format_cases(self):
+        self.assertTrue(verify_math_answer('The measure of the angle is 36 degrees.', '36^\\circ')[0])
+        self.assertFalse(verify_math_answer('120^\\circ, 60^\\circ', '120^\\circ')[0])
+        self.assertTrue(verify_math_answer('Therefore, A = 2.\n\n### Final Answer: **C, E**', '\\text{C,E}')[0])
+        self.assertTrue(verify_math_answer('$$\\boxed{\\frac{1}{2} + \\frac{1}{\\sqrt{2}}}$$', '\\frac{1 + \\sqrt{2}}{2}')[0])
+        self.assertTrue(verify_math_answer('0 \\le f(x,y,z) \\le \\frac{343}{27}', '\\left[0,\\frac{343}{27}\\right]')[0])
+        self.assertTrue(verify_math_answer('Solving, $c = 6 + 4 = 10$. Thus, Chris is 10 years old.', '10')[0])
+        self.assertTrue(verify_math_answer('Frederick will have $\\$3800$ when he is 18 years old.', '\\$3800')[0])
+        self.assertTrue(verify_math_answer('$$\\boxed{5.4}$$', '5.4 \\text{ cents}')[0])
+
 
 if __name__ == '__main__':
     unittest.main()

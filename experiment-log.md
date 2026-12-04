@@ -108,5 +108,11 @@ Artefakt yolu:
 - Bulgular: `original_text` `%79.0` (`79/100`), `original_direct` `%59.0` (`59/100`), `trained_abstract` **`%16.0`** (`16/100`, `0.226 s`, `15.65` abs / `10.07` uniq, **`48/64` kod, `H=4.328 bit`** — en dengeli test sözlüğü, top-2 `%27.3`, `0` boş / `0` taşma), `trained_direct` **`%8.0`** (`8/100`, `0.114 s`, `7.95` tok; McNemar `p=0.057`). Müdahaleler: `random %15`, `shuffled %14`, `other_question %14`, `repeated %13` (`73–87/100` aynı cevap, `cos=0.974–0.992`). Pure-LLM GRPO altyapısı tam çözüldü; ancak `presence_penalty=0.15` vLLM dizilerini kısalttı (`21.6 → 15.65`), `vLLM 0.11.2` `3`-gram maskesi almadığından tekrar blokları çıkarımda kaldı ve `PROMPT` açıkken `sym_kl` `0.21 → 0.07`'ye düşerek `v7`'deki stokastik `PROMPT` darboğazının zorunlu olduğunu kanıtladı.
 - Artefakt yolu: `experiments/abstract-cot-qwen3-4b-v6/report/abstract_cot_v6_report.md`, `.html`, `.pdf` ve `report/figures/*.svg`.
 
+## 2026-12-04 — `experiment-v6.5` Teşhis Koşusu Tamamlandı (`abstract-cot-qwen3-4b-v6.5`)
+
+- Amaç ve değişiklik: Yeni eğitim yapmadan mevcut `v6/exported-model` ve baz `Qwen/Qwen3-4B` üzerinde `vLLM 0.11.2` (`concurrency=1`) ile `trained_text`, `original_direct_2048` (`budget=2048`), `*_direct_strict`, `trained_abstract_no_pp` (`presence_penalty=0.0`) ve `oq/rp` ölçüldü (`700/700` SymPy + Groq `gpt-oss-20b`/`gpt-oss-120b` %98.57 mutabakat).
+- Bulgular: `trained_text` **`36/100 (%36.0)`** (`506.3` tok) ile baz `original_text %79.0`'a göre **`-43` puan** çöktü (`p < 1e-10`; `21/100` soruda kısa cevaba düşüş, uzunlarda `35/79` başarı) — `v6` eğitiminin genel CoT muhakemesini bozduğunu kanıtladı. `original_direct_2048` **`68/100 (%68.0)`** ile `1024` limitindeki `%59.0`'a göre `+9` puan arttı (`cap 23 → 7`, `p = 0.0039`). `trained_abstract_no_pp` `%17.0` (`16.80` abs, `oq %15 [77/100=TA]`, `rp %14 [54/100=TA]`), `trained_direct_strict` `%12.0` (`8.2` tok), `original_direct_strict` `%62.0` (`645.4` tok) oldu.
+- Artefakt yolu: `experiments/abstract-cot-qwen3-4b-v6.5/report/abstract_cot_v6_5_report.md`, `.html`, `.pdf` ve `report/figures/fig1_v6_5_diagnostics.svg`.
+
 
 

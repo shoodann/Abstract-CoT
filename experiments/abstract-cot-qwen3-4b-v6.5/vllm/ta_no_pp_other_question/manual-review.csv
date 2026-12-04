@@ -1,0 +1,101 @@
+﻿condition,id,gold,extracted,sym_ok,groq_ok,correct_manual,finish_reason,generated_tokens,abstract_code_tokens,seconds,review_note,answer_tail
+ta_no_pp_other_question,test:2960,3980025,1995,false,false,false,stop,5,11,0.0917,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,1995
+ta_no_pp_other_question,test:4223,24,24,true,true,true,stop,3,19,0.0765,normalized_exact; groq=True (openai/gpt-oss-20b); fin=stop,24
+ta_no_pp_other_question,test:81,50,1,false,false,false,stop,2,11,0.0708,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,1
+ta_no_pp_other_question,test:416,0,-1,false,false,false,stop,3,12,0.0774,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,-1
+ta_no_pp_other_question,test:2521,3 + 2 \sqrt{2},3,false,false,false,stop,2,9,0.0700,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,3
+ta_no_pp_other_question,test:1639,\frac{9}{32},\frac{1}{4},false,false,false,stop,8,11,0.1119,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\frac{1}{4}
+ta_no_pp_other_question,test:1936,1:2,\frac{1}{12},false,false,false,stop,9,11,0.1436,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,\frac{1}{12}
+ta_no_pp_other_question,test:2218,-4,-16,false,false,false,stop,4,16,0.0856,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,-16
+ta_no_pp_other_question,test:3569,7,12,false,false,false,stop,3,16,0.0765,mismatch; groq=False (openai/gpt-oss-20b); fin=stop,12
+ta_no_pp_other_question,test:270,10,10,true,true,true,stop,3,24,0.0777,normalized_exact; groq=True (openai/gpt-oss-20b); fin=stop,10
+ta_no_pp_other_question,test:3291,240,12,false,false,false,stop,3,20,0.0802,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,12
+ta_no_pp_other_question,test:2075,\frac{12}{35},\frac{24}{49},false,false,false,stop,10,20,0.1262,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{24}{49}
+ta_no_pp_other_question,test:783,"(0,1]","(0,1]",true,true,true,stop,6,11,0.0982,normalized_exact; groq=True (openai/gpt-oss-120b); fin=stop,"(0,1]"
+ta_no_pp_other_question,test:1923,3.75,3.50,false,false,false,stop,5,9,0.0933,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,3.50
+ta_no_pp_other_question,test:3922,10,12,false,false,false,stop,3,14,0.0782,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,12
+ta_no_pp_other_question,test:2995,-99,-1,false,false,false,stop,3,10,0.0781,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,-1
+ta_no_pp_other_question,test:1328,\frac{781}{1024},\frac{15}{16},false,false,false,stop,10,12,0.1251,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{15}{16}
+ta_no_pp_other_question,test:4363,3,4,false,false,false,stop,2,10,0.0720,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,4
+ta_no_pp_other_question,test:1693,28-2\pi,32,false,false,false,stop,3,16,0.0815,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,32
+ta_no_pp_other_question,test:1402,\frac{1}{3},\frac{1}{2},false,false,false,stop,8,14,0.1139,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{1}{2}
+ta_no_pp_other_question,test:1182,\$3800,\$3800,true,true,true,stop,6,17,0.0984,normalized_exact; groq=True (openai/gpt-oss-120b); fin=stop,\$3800
+ta_no_pp_other_question,test:3676,1093,1050,false,false,false,stop,5,12,0.0947,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,1050
+ta_no_pp_other_question,test:692,19,12,false,false,false,stop,3,11,0.0779,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,12
+ta_no_pp_other_question,test:525,1,1,true,true,true,stop,2,14,0.0712,normalized_exact; groq=True (openai/gpt-oss-120b); fin=stop,1
+ta_no_pp_other_question,test:4511,\frac{29}{15},\frac{1}{2},false,false,false,stop,8,18,0.1138,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{1}{2}
+ta_no_pp_other_question,test:134,-0.25,-1,false,false,false,stop,3,16,0.0767,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,-1
+ta_no_pp_other_question,test:4081,36^\circ,36^\circ,true,true,true,stop,5,24,0.0946,normalized_exact; groq=True (openai/gpt-oss-120b); fin=stop,36^\circ
+ta_no_pp_other_question,test:3307,10,105,false,false,false,stop,4,15,0.0849,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,105
+ta_no_pp_other_question,test:4739,3 + \sqrt{6},\frac{11}{3},false,false,false,stop,9,11,0.1189,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{11}{3}
+ta_no_pp_other_question,test:2548,"\left[ \frac{3}{2}, 2 \right)","\left(1, \frac{3}{2}\right]",false,false,false,stop,15,15,0.1600,interval_mismatch; groq=False (openai/gpt-oss-120b); fin=stop,"\left(1, \frac{3}{2}\right]"
+ta_no_pp_other_question,test:4391,4,2,false,false,false,stop,2,19,0.0710,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,2
+ta_no_pp_other_question,test:3052,48,96,false,false,false,stop,3,17,0.0769,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,96
+ta_no_pp_other_question,test:895,"7,9,12,13","5, 8, 11, 14",false,false,false,stop,13,12,0.1516,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,"5, 8, 11, 14"
+ta_no_pp_other_question,test:3216,4,1,false,false,false,stop,2,23,0.0709,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,1
+ta_no_pp_other_question,test:4178,84,45,false,false,false,stop,3,15,0.0804,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,45
+ta_no_pp_other_question,test:3275,5,12,false,false,false,stop,3,17,0.0765,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,12
+ta_no_pp_other_question,test:1878,74,18,false,false,false,stop,3,40,0.0786,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,18
+ta_no_pp_other_question,test:357,2010,2010,true,true,true,stop,5,16,0.0903,normalized_exact; groq=True (openai/gpt-oss-120b); fin=stop,2010
+ta_no_pp_other_question,test:3235,116,10,false,false,false,stop,3,6,0.0767,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,10
+ta_no_pp_other_question,test:2944,2x^{10} + 2x^8 + 2x^6 + 2x^4 + 2x^2 + 2,1,false,false,false,stop,2,11,0.0698,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,1
+ta_no_pp_other_question,test:2361,18,12,false,false,false,stop,3,13,0.0781,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,12
+ta_no_pp_other_question,test:1717,6\pi+2,\frac{16\pi}{3},false,false,false,stop,11,18,0.1348,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{16\pi}{3}
+ta_no_pp_other_question,test:4772,\frac{1}{4},\frac{1}{2},false,false,false,stop,8,5,0.1131,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{1}{2}
+ta_no_pp_other_question,test:2102,3,\frac{7}{3},false,false,false,stop,8,21,0.1258,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{7}{3}
+ta_no_pp_other_question,test:1209,\frac{2}{5},\frac{3}{5},false,false,false,stop,8,11,0.1141,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{3}{5}
+ta_no_pp_other_question,test:2629,2,\frac{4}{\sqrt{5}},false,false,false,stop,11,14,0.1328,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{4}{\sqrt{5}}
+ta_no_pp_other_question,test:2747,32,160,false,false,false,stop,4,28,0.0850,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,160
+ta_no_pp_other_question,test:4790,"\left( -\frac{8}{3}, \frac{4}{3}, -\frac{1}{3} \right)","(2,1,2)",false,false,false,stop,8,14,0.1124,tuple_mismatch; groq=False (openai/gpt-oss-120b); fin=stop,"(2,1,2)"
+ta_no_pp_other_question,test:2283,"\left[0,\frac{343}{27}\right]","[0, 343]",false,false,false,stop,9,11,0.1188,interval_mismatch; groq=False (openai/gpt-oss-120b); fin=stop,"[0, 343]"
+ta_no_pp_other_question,test:2761,\frac{1 + \sqrt{2}}{2},1,false,false,false,stop,2,12,0.0728,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,1
+ta_no_pp_other_question,test:4813,"\left( \frac{4}{3}, -\frac{1}{3} \right)","\left(-\frac{1}{3}, \frac{4}{3}\right)",false,false,false,stop,20,38,0.2011,interval_mismatch; groq=False (openai/gpt-oss-120b); fin=stop,"\left(-\frac{1}{3}, \frac{4}{3}\right)"
+ta_no_pp_other_question,test:1730,\frac{3840}{289},48,false,false,false,stop,3,20,0.0815,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,48
+ta_no_pp_other_question,test:3627,90,120,false,false,false,stop,4,22,0.0848,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,120
+ta_no_pp_other_question,test:2611,p - q,\frac{11}{4}p^2 - \frac{1}{2}q,false,false,false,stop,21,14,0.2028,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{11}{4}p^2 - \frac{1}{2}q
+ta_no_pp_other_question,test:3079,4,1,false,false,false,stop,2,7,0.0711,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,1
+ta_no_pp_other_question,test:1112,-1,-1,true,true,true,stop,3,28,0.0778,normalized_exact; groq=True (openai/gpt-oss-120b); fin=stop,-1
+ta_no_pp_other_question,test:1870,3+ \frac{\sqrt{69}}{3},\frac{11}{2},false,false,false,stop,9,20,0.1191,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{11}{2}
+ta_no_pp_other_question,test:2976,49,1001,false,false,false,stop,5,15,0.0920,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,1001
+ta_no_pp_other_question,test:3587,162\text{ minutes},14,false,false,false,stop,3,37,0.0802,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,14
+ta_no_pp_other_question,test:1908,15,12,false,false,false,stop,3,25,0.0789,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,12
+ta_no_pp_other_question,test:3604,5.4 \text{ cents},4.6 cents,false,false,false,stop,5,13,0.1270,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,4.6 cents
+ta_no_pp_other_question,test:2209,\frac{14}{13},\frac{14^{1/2} + 14^{-1/2}}{2},false,false,false,stop,23,18,0.2176,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{14^{1/2} + 14^{-1/2}}{2}
+ta_no_pp_other_question,test:1729,15^\circ,35^\circ,false,false,false,stop,5,19,0.0968,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,35^\circ
+ta_no_pp_other_question,test:1167,-8,8,false,false,false,stop,2,13,0.0725,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,8
+ta_no_pp_other_question,test:791,-102,-10,false,false,false,stop,4,17,0.0853,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,-10
+ta_no_pp_other_question,test:2096,\frac{\sqrt{3}}{2},\frac{\sqrt{3}}{2},true,true,true,stop,11,12,0.1324,normalized_exact; groq=True (openai/gpt-oss-120b); fin=stop,\frac{\sqrt{3}}{2}
+ta_no_pp_other_question,test:4619,120^\circ,"120^\circ, 60^\circ",false,false,false,stop,12,17,0.1409,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,"120^\circ, 60^\circ"
+ta_no_pp_other_question,test:4471,2,1,false,false,false,stop,2,13,0.0977,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,1
+ta_no_pp_other_question,test:654,22,1,false,false,false,stop,2,10,0.0717,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,1
+ta_no_pp_other_question,test:3078,-221_3,112_3,false,false,false,stop,6,9,0.0988,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,112_3
+ta_no_pp_other_question,test:407,-1,-1,true,true,true,stop,3,16,0.0780,normalized_exact; groq=True (openai/gpt-oss-120b); fin=stop,-1
+ta_no_pp_other_question,test:827,1,1,true,true,true,stop,2,10,0.0718,normalized_exact; groq=True (openai/gpt-oss-120b); fin=stop,1
+ta_no_pp_other_question,test:1196,480,480,true,true,true,stop,4,12,0.0840,normalized_exact; groq=True (openai/gpt-oss-120b); fin=stop,480
+ta_no_pp_other_question,test:3702,\frac{3x^2}{2},\frac{3x^2}{2},true,true,true,stop,11,35,0.1333,normalized_exact; groq=True (openai/gpt-oss-120b); fin=stop,\frac{3x^2}{2}
+ta_no_pp_other_question,test:2641,1,\frac{1}{2},false,false,false,stop,8,9,0.1138,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{1}{2}
+ta_no_pp_other_question,test:57,\frac{2}{5},\frac{1}{5},false,false,false,stop,8,19,0.1135,mismatch; groq=False (openai/gpt-oss-120b); fin=stop, $\frac{1}{5}$
+ta_no_pp_other_question,test:2665,\frac{1 + \sqrt{5}}{4},\frac{1}{2},false,false,false,stop,8,9,0.1117,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{1}{2}
+ta_no_pp_other_question,test:854,\$18.90,\$13.50,false,false,false,stop,7,17,0.1065,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\$13.50
+ta_no_pp_other_question,test:3111,2,1,false,false,false,stop,2,7,0.0735,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,1
+ta_no_pp_other_question,test:4644,20,15,false,false,false,stop,3,23,0.0781,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,15
+ta_no_pp_other_question,test:3104,128,120,false,false,false,stop,4,14,0.0853,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,120
+ta_no_pp_other_question,test:48,7(x+3) (x-3),7(x-3)(x+3),true,true,true,stop,10,12,0.1216,sympy_exact; groq=True (openai/gpt-oss-120b); fin=stop,7(x-3)(x+3)
+ta_no_pp_other_question,test:1401,4,16,false,false,false,stop,3,26,0.0767,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,16
+ta_no_pp_other_question,test:3069,236,179,false,false,false,stop,4,20,0.0873,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,179
+ta_no_pp_other_question,test:2731,10,1,false,false,false,stop,2,15,0.0731,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,1
+ta_no_pp_other_question,test:2076,5,4,false,false,false,stop,2,16,0.0699,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,4
+ta_no_pp_other_question,test:3123,"\text{C,E}","C,D,E",false,false,false,stop,4,55,0.0887,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,"C,D,E"
+ta_no_pp_other_question,test:2214,100,128,false,false,false,stop,4,28,0.0887,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,128
+ta_no_pp_other_question,test:3022,1,3,false,false,false,stop,2,24,0.0824,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,3
+ta_no_pp_other_question,test:2114,\sqrt{22},\sqrt{10},false,false,false,stop,7,13,0.1175,mismatch; groq=False (openai/gpt-oss-120b); fin=stop, $\sqrt{10}$
+ta_no_pp_other_question,test:2217,15,125,false,false,false,stop,4,10,0.0859,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,125
+ta_no_pp_other_question,test:4845,\frac{1}{8},\frac{1}{2},false,false,false,stop,8,13,0.1112,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{1}{2}
+ta_no_pp_other_question,test:1902,3:1,4,false,false,false,stop,2,16,0.0723,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,4
+ta_no_pp_other_question,test:265,5,-1,false,false,false,stop,3,12,0.0784,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,-1
+ta_no_pp_other_question,test:2813,8,1,false,false,false,stop,2,34,0.0708,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,1
+ta_no_pp_other_question,test:4297,5,5,true,true,true,stop,2,31,0.0730,normalized_exact; groq=True (openai/gpt-oss-120b); fin=stop,5
+ta_no_pp_other_question,test:2646,-9,-12,false,false,false,stop,4,11,0.0847,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,-12
+ta_no_pp_other_question,test:1779,30\pi + 9\sqrt{3},36\pi - 18\sqrt{3},false,false,false,stop,14,16,0.1530,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,36\pi - 18\sqrt{3}
+ta_no_pp_other_question,test:2231,\frac{3}{56},\frac{1}{15},false,false,false,stop,9,8,0.1194,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,\frac{1}{15}
+ta_no_pp_other_question,test:3497,22,12,false,false,false,stop,3,30,0.0822,mismatch; groq=False (openai/gpt-oss-120b); fin=stop,12

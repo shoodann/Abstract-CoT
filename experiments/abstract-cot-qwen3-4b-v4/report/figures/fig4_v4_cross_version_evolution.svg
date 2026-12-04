@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" style="background:#ffffff;font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+<text x="480.0" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">Pilot-002 → v2 → v3 → v4 Evrimi (Groq + Manuel Doğrulanmış Oranlar)</text>
+<text x="480.0" y="50" text-anchor="middle" font-size="12.2" fill="#4B5563">v4 en hızlı TA (0.20s, 0 boş/0 taşma); ancak TD gerçek skoru düzyazı CoT ile %24 (TA %19, 6.8× hızlı)</text>
+<line x1="72" y1="340.0" x2="920" y2="340.0" stroke="#E5E7EB"/>
+<text x="64" y="344.0" text-anchor="end" font-size="11" fill="#6B7280">0%</text>
+<line x1="72" y1="264.0" x2="920" y2="264.0" stroke="#E5E7EB"/>
+<text x="64" y="268.0" text-anchor="end" font-size="11" fill="#6B7280">10%</text>
+<line x1="72" y1="188.0" x2="920" y2="188.0" stroke="#E5E7EB"/>
+<text x="64" y="192.0" text-anchor="end" font-size="11" fill="#6B7280">20%</text>
+<line x1="72" y1="112.0" x2="920" y2="112.0" stroke="#E5E7EB"/>
+<text x="64" y="116.0" text-anchor="end" font-size="11" fill="#6B7280">30%</text>
+<rect x="132.0" y="127.2" width="44" height="212.8" rx="4" fill="#059669" opacity="0.9"/>
+<text x="154.0" y="121.2" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">28%</text>
+<rect x="180.0" y="248.8" width="44" height="91.2" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="202.0" y="242.8" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">12%</text>
+<text x="178.0" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">pilot-002 (N=25)</text>
+<text x="178.0" y="374" text-anchor="middle" font-size="10" fill="#4B5563">0 abs (boş çöküş)</text>
+<rect x="344.0" y="248.8" width="44" height="91.2" rx="4" fill="#059669" opacity="0.9"/>
+<text x="366.0" y="242.8" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">12%</text>
+<rect x="392.0" y="218.4" width="44" height="121.6" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="414.0" y="212.4" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">16%</text>
+<text x="390.0" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">v2 (N=25)</text>
+<text x="390.0" y="374" text-anchor="middle" font-size="10" fill="#4B5563">t1×128 tekel</text>
+<rect x="556.0" y="157.6" width="44" height="182.4" rx="4" fill="#059669" opacity="0.9"/>
+<text x="578.0" y="151.6" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">24%</text>
+<rect x="604.0" y="248.8" width="44" height="91.2" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="626.0" y="242.8" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">12%</text>
+<text x="602.0" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">v3 (N=25)</text>
+<text x="602.0" y="374" text-anchor="middle" font-size="10" fill="#4B5563">53/64 kod, t50-t23 döngü</text>
+<rect x="768.0" y="195.6" width="44" height="144.4" rx="4" fill="#059669" opacity="0.9"/>
+<text x="790.0" y="189.6" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">19%</text>
+<rect x="816.0" y="157.6" width="44" height="182.4" rx="4" fill="#64748B" opacity="0.9"/>
+<text x="838.0" y="151.6" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">24%</text>
+<text x="814.0" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">v4 (N=100)</text>
+<text x="814.0" y="374" text-anchor="middle" font-size="10" fill="#4B5563">12 tok, TD 189t düzyazı CoT</text>
+<text x="480.0" y="406" text-anchor="middle" font-size="11.5" fill="#374151">Yeşil: trained_abstract (%) · Gri: trained_direct (%)</text>
+</svg>

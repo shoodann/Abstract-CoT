@@ -1,0 +1,13 @@
+{
+  "recorded": 100,
+  "expected": 100,
+  "complete": true,
+  "missing": [],
+  "unexpected": [],
+  "duplicate_records": 0,
+  "accuracy": null,
+  "auto_accuracy": 0.06,
+  "answer_length_caps": 9,
+  "mean_seconds": 1.3526812655801768,
+  "accuracy_note": "Manual adjudication required; auto_accuracy is symbolic verifier only."
+}

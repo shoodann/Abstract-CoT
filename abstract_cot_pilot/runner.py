@@ -179,7 +179,7 @@ def tokenizer_for(root):
     return AutoTokenizer.from_pretrained(root/'tokenizer', local_files_only=True)
 
 
-def codes_for(model, tokenizer, row, config, teacher, sample, seed, capture=False, min_tokens=0, temperature=1.0, repetition_penalty=1.0):
+def codes_for(model, tokenizer, row, config, teacher, sample, seed, capture=False, min_tokens=0, temperature=1.0, repetition_penalty=1.0, frequency_penalty=0.0):
     from .modeling import decode, prompt_ids
     prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT)
     if teacher:
@@ -188,7 +188,7 @@ def codes_for(model, tokenizer, row, config, teacher, sample, seed, capture=Fals
     ids = tokenizer.convert_tokens_to_ids(code_names(config['codebook_size']))
     tokens, info, hidden = decode(model, prefix+[begin], ids+[end], config['max_abstract_tokens'], {end},
                                   sample, seed, capture, min_tokens=min_tokens, temperature=temperature,
-                                  repetition_penalty=repetition_penalty)
+                                  repetition_penalty=repetition_penalty, frequency_penalty=frequency_penalty)
     if tokens and tokens[-1] == end:
         tokens.pop()
     info['code_tokens'] = len(tokens)
@@ -271,6 +271,20 @@ def smoke(config, root):
         if cot_batch is not None:
             cot_loss, cot_detail = loss_parts(restored, cot_batch, False)
             record('cot anchor loss', bool(torch.isfinite(cot_loss)), cot_detail)
+    if any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight')):
+        from .modeling import compute_v4_aux_loss
+        aux_batch = make_batch(tokenizer, row, ids[:4], manifest['resolved_config'], True)
+        b_loss, b_st = loss_parts(restored, aux_batch, True,
+                                  balance_losses=bool(cfg.get('balance_losses', False)),
+                                  abstract_loss_weight=float(cfg.get('abstract_loss_weight', 1.0)),
+                                  codebook_ids=cb_ids, return_aux=True)
+        v4_aux, v4_detail = compute_v4_aux_loss(
+            restored, tokenizer, row, ids[:4], ids[4:8], b_st['_aux'][0], manifest['resolved_config'],
+            cfg['seed'], codebook_ids=cb_ids[:-1] if cb_ids else None, normal_vocab_size=manifest['original_vocab_size'],
+        )
+        (b_loss + v4_aux).backward()
+        restored.zero_grad(set_to_none=True)
+        record('v4 counterfactual & teacher losses', bool(torch.isfinite(v4_aux)), v4_detail)
     result = {'time': stamp(), 'checks': report, 'passed': all(r['passed'] for r in report),
               'source_hash': source_hash(), 'config_hash': digest(config), 'environment': environment(),
               'peak_allocated_bytes': torch.cuda.max_memory_allocated(),
@@ -320,12 +334,13 @@ def validate(model, tokenizer, config, root, phase):
         special_set = set(tokenizer.convert_tokens_to_ids(code_names(config['codebook_size']) + ['<beginabstract>', '<endabstract>']))
         normal_ids = [i for i in range(len(tokenizer)) if i not in special_set]
     rep_pen = float(config.get('abstract_repetition_penalty', 1.0))
+    freq_pen = float(config.get('abstract_frequency_penalty', 0.0))
     try:
         for index, row in enumerate(rows):
             start = time.perf_counter()
             with torch.inference_mode():
                 codes, info, _ = codes_for(model, tokenizer, row, config, False, False, config['seed'],
-                                           repetition_penalty=rep_pen)
+                                           repetition_penalty=rep_pen, frequency_penalty=freq_pen)
                 _, stats = loss_parts(model, make_batch(tokenizer, row, codes, config, False), False)
                 extra = {'code_tokens': info['code_tokens'], 'empty_abstract': info['empty_abstract']}
                 if can_decode:
@@ -393,7 +408,11 @@ def train(config, root, microbatch=None):
     phases = 2*cfg['policy_iterations']
     cb_ids = tokenizer.convert_tokens_to_ids(code_names(cfg['codebook_size']) + ['<endabstract>']) if cfg.get('constrained_abstract_loss') else None
     rep_pen = float(cfg.get('abstract_repetition_penalty', 1.0))
+    freq_pen = float(cfg.get('abstract_frequency_penalty', 0.0))
     cot_w = float(cfg.get('cot_anchor_weight', 0.0))
+    v4_aux_on = any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight'))
+    code_only_ids = cb_ids[:-1] if cb_ids else tokenizer.convert_tokens_to_ids(code_names(cfg['codebook_size']))
+    normal_vocab_size = int(manifest.get('original_vocab_size', len(tokenizer) - cfg['codebook_size'] - 2))
     for phase in range(state['phase'], phases):
         bottleneck = phase % 2 == 0
         bucket = rows[phase*len(rows)//phases:(phase+1)*len(rows)//phases]
@@ -415,7 +434,7 @@ def train(config, root, microbatch=None):
                 else:
                     codes, info, _ = codes_for(model, tokenizer, row, cfg, bottleneck, True, cfg['seed']+phase*10000+i,
                                                min_tokens=int(cfg.get('min_warmup_abstract_tokens', 0)),
-                                               repetition_penalty=rep_pen)
+                                               repetition_penalty=rep_pen, frequency_penalty=freq_pen)
                 trajectories.append({'id': row['id'], 'codes': codes, 'info': info})
                 append_jsonl(root/'trace-timing.jsonl', {'time': stamp(), 'phase': phase, 'id': row['id'],
                                                       'seconds': time.perf_counter()-start, **info})
@@ -433,21 +452,45 @@ def train(config, root, microbatch=None):
             sync()
             start = time.perf_counter()
             stats = []
-            from .modeling import loss_many, make_cot_batch
-            packed = [make_batch(tokenizer, row, trace['codes'], cfg, bottleneck) for row, trace in chunk]
-            packed.sort(key=lambda batch: len(batch[0]))
-            for offset in range(0, len(packed), microbatch):
-                inputs = packed[offset:offset+microbatch]
-                loss, detail = loss_many(model, inputs, bottleneck,
-                                         balance_losses=bool(cfg.get('balance_losses', False)),
-                                         abstract_loss_weight=float(cfg.get('abstract_loss_weight', 1.0)),
-                                         codebook_ids=cb_ids,
-                                         codebook_balance_weight=float(cfg.get('codebook_balance_weight', 0.0)),
-                                         codebook_label_smoothing=float(cfg.get('codebook_label_smoothing', 0.0)))
-                if not torch.isfinite(loss):
-                    raise FloatingPointError('Non-finite loss; stopped without marking training complete.')
-                (loss*len(inputs)/len(chunk)).backward()
-                stats.append(detail)
+            from .modeling import compute_v4_aux_loss, loss_many, make_cot_batch
+            if v4_aux_on:
+                for ci, (row_c, trace_c) in enumerate(chunk):
+                    batch_c = make_batch(tokenizer, row_c, trace_c['codes'], cfg, bottleneck)
+                    donor_c = chunk[(ci + 1) % len(chunk)][1]['codes'] if len(chunk) > 1 else None
+                    loss, detail = loss_many(model, [batch_c], bottleneck,
+                                             balance_losses=bool(cfg.get('balance_losses', False)),
+                                             abstract_loss_weight=float(cfg.get('abstract_loss_weight', 1.0)),
+                                             codebook_ids=cb_ids,
+                                             codebook_balance_weight=float(cfg.get('codebook_balance_weight', 0.0)),
+                                             codebook_label_smoothing=float(cfg.get('codebook_label_smoothing', 0.0)),
+                                             return_aux=True)
+                    aux_items = detail.pop('_aux')
+                    v4_aux, v4_detail = compute_v4_aux_loss(
+                        model, tokenizer, row_c, trace_c['codes'], donor_c, aux_items[0], cfg,
+                        cfg['seed'] + state['updates'] * 32 + ci,
+                        codebook_ids=code_only_ids, normal_vocab_size=normal_vocab_size,
+                    )
+                    total_c = loss + v4_aux
+                    if not torch.isfinite(total_c):
+                        raise FloatingPointError('Non-finite loss; stopped without marking training complete.')
+                    (total_c / len(chunk)).backward()
+                    detail.update(v4_detail)
+                    stats.append(detail)
+            else:
+                packed = [make_batch(tokenizer, row, trace['codes'], cfg, bottleneck) for row, trace in chunk]
+                packed.sort(key=lambda batch: len(batch[0]))
+                for offset in range(0, len(packed), microbatch):
+                    inputs = packed[offset:offset+microbatch]
+                    loss, detail = loss_many(model, inputs, bottleneck,
+                                             balance_losses=bool(cfg.get('balance_losses', False)),
+                                             abstract_loss_weight=float(cfg.get('abstract_loss_weight', 1.0)),
+                                             codebook_ids=cb_ids,
+                                             codebook_balance_weight=float(cfg.get('codebook_balance_weight', 0.0)),
+                                             codebook_label_smoothing=float(cfg.get('codebook_label_smoothing', 0.0)))
+                    if not torch.isfinite(loss):
+                        raise FloatingPointError('Non-finite loss; stopped without marking training complete.')
+                    (loss*len(inputs)/len(chunk)).backward()
+                    stats.append(detail)
             if cot_w > 0:
                 cot_batches = [b for row, _ in chunk if (b := make_cot_batch(tokenizer, row, cfg)) is not None]
                 for offset in range(0, len(cot_batches), microbatch):

@@ -9,7 +9,7 @@ import torch
 from torch.nn import functional as F
 
 from .judge import combine_hybrid_reward, score_group_with_groq
-from .modeling import decode, decode_batch, prompt_ids, sync
+from .modeling import corrupt_codes, decode, decode_batch, prompt_ids, sync
 from .protocol import ABSTRACT, append_jsonl, code_names, write_json
 from .verifier import verify_math_answer
 
@@ -85,6 +85,21 @@ def score_rollout(ans_text, gold, ans_reason, code_len, empty_penalty):
     return reward, {'correct': correct, 'verified': bool(ok), 'extracted': extracted, 'reason': verify_reason}
 
 
+@torch.inference_mode()
+def _answer_mean_log_prob(model, prefix_no_codes, codes, end_id, ans_tokens, norm_tensor):
+    if not ans_tokens:
+        return 0.0
+    seq = prefix_no_codes + codes + [end_id] + ans_tokens
+    ids = torch.tensor([seq], device=model.device, dtype=torch.long)
+    mask = torch.ones_like(ids)
+    base = model.get_base_model() if hasattr(model, 'get_base_model') else model
+    hidden = base.model(input_ids=ids, attention_mask=mask, use_cache=False).last_hidden_state[0]
+    ans_start = len(prefix_no_codes) + len(codes)
+    ans_logits = model.get_output_embeddings()(hidden[ans_start:ans_start + len(ans_tokens)])
+    targets = torch.tensor(ans_tokens, device=model.device, dtype=torch.long)
+    return float(_constrained_log_probs(ans_logits, targets, norm_tensor).mean().item())
+
+
 def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begin, end, request_fn=None):
     group_size = int(cfg['grpo_group_size'])
     abs_allowed = code_ids + [end]
@@ -96,6 +111,7 @@ def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begi
         min_tokens=int(cfg.get('min_grpo_abstract_tokens', 0)),
         temperature=float(cfg.get('grpo_temp_abstract', 0.9)),
         repetition_penalty=float(cfg.get('abstract_repetition_penalty', 1.0)),
+        frequency_penalty=float(cfg.get('abstract_frequency_penalty', 0.0)),
     )
     rollouts = []
     empty_penalty = float(cfg.get('grpo_empty_penalty', 0.25))
@@ -125,21 +141,38 @@ def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begi
             'ans_text': ans_text,
             'reward': reward,
             'judge_score': None,
+            'cf_gain': 0.0,
             **detail,
         })
-    judge_meta = {'used': False}
+    judge_meta = {'used': False, 'judge_seconds': 0.0}
     if use_hybrid:
         llm_scores = None
         if cfg.get('grpo_judge_enabled'):
-            llm_scores, judge_meta = score_group_with_groq(
-                row['problem'], row.get('solution', ''), row['gold'], rollouts, cfg, request_fn=request_fn,
-            )
+            exact_hits = sum(1 for r in rollouts if r['correct'])
+            only_uncertain = bool(cfg.get('grpo_judge_only_when_uncertain', False))
+            if only_uncertain and exact_hits > 0:
+                judge_meta = {'used': False, 'reason': 'sympy_sufficient', 'judge_seconds': 0.0}
+            else:
+                llm_scores, judge_meta = score_group_with_groq(
+                    row['problem'], row.get('solution', ''), row['gold'], rollouts, cfg, request_fn=request_fn,
+                )
         for g, r in enumerate(rollouts):
             sc = llm_scores[g] if llm_scores is not None else None
             r['judge_score'] = sc
             r['reward'] = combine_hybrid_reward(
                 r['verified'], r['ans_reason'], sc, len(r['codes']), r['unique_codes'], cfg,
             )
+    cf_w = float(cfg.get('grpo_counterfactual_weight', 0.0))
+    if cf_w > 0:
+        norm_tensor = torch.tensor(normal_ids, device=model.device, dtype=torch.long)
+        for g, r in enumerate(rollouts):
+            if len(r['codes']) >= 4 and r['ans_tokens']:
+                shuf = corrupt_codes(r['codes'], code_ids, donor_codes=None, seed=seeds[g] + 999)
+                real_lp = _answer_mean_log_prob(model, abs_prefix, r['codes'], end, r['ans_tokens'], norm_tensor)
+                shuf_lp = _answer_mean_log_prob(model, abs_prefix, shuf, end, r['ans_tokens'], norm_tensor)
+                gain = real_lp - shuf_lp
+                r['cf_gain'] = gain
+                r['reward'] += cf_w * max(0.0, min(1.5, gain))
     for r in rollouts:
         r['judge_meta'] = judge_meta
     return rollouts
@@ -315,6 +348,7 @@ def run_grpo(model, embedding, tokenizer, train_rows, cfg, root, state, checkpoi
             'answer_lengths': ans_lens,
             'judge_scores': [r.get('judge_score') for r in rollouts],
             'judge_meta': judge_meta,
+            'cf_gains': [r.get('cf_gain', 0.0) for r in rollouts],
             'rewards': [r['reward'] for r in rollouts],
         })
         print(

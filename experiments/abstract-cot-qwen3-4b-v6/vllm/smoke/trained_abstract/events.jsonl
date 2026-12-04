@@ -1,0 +1,7 @@
+{"time": "2026-12-04T10:22:18.922268+00:00", "event": "start", "stage": "vllm-generation", "session": "20261204T102218-1307"}
+{"event": "engine_load", "seconds": 57.84900967098656}
+{"event": "generation_batch", "seconds": 0.7396753390057711, "note": "All questions in this worker; sum of latencies is not throughput wall time."}
+{"time": "2026-12-04T10:23:54.030508+00:00", "stage": "vllm-generation", "event": "end", "status": "complete", "session": "20261204T102218-1307", "seconds": 95.10285902200849}
+{"time": "2026-12-04T10:23:55.481190+00:00", "event": "start", "stage": "diagnostic-replay", "session": "20261204T102355-1608"}
+{"event": "diagnostic_model_load", "seconds": 21.817944119000458, "note": "vLLM process has exited; no simultaneous model copy."}
+{"time": "2026-12-04T10:24:41.663426+00:00", "stage": "diagnostic-replay", "event": "end", "status": "complete", "session": "20261204T102355-1608", "seconds": 46.1722869459918}

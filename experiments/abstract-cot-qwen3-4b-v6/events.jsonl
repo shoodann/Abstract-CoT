@@ -1,0 +1,6 @@
+{"time": "2026-12-04T08:51:45.371529+00:00", "event": "start", "stage": "check", "session": "20261204T085145-366"}
+{"time": "2026-12-04T08:51:55.328392+00:00", "stage": "check", "event": "end", "status": "complete", "session": "20261204T085145-366", "seconds": 9.949354540003696}
+{"time": "2026-12-04T08:51:56.438696+00:00", "event": "start", "stage": "smoke", "session": "20261204T085156-262"}
+{"time": "2026-12-04T08:53:22.761904+00:00", "stage": "smoke", "event": "end", "status": "complete", "session": "20261204T085156-262", "seconds": 86.3147143140086}
+{"time": "2026-12-04T08:53:56.428644+00:00", "event": "start", "stage": "train", "session": "20261204T085356-293"}
+{"time": "2026-12-04T10:15:21.330334+00:00", "stage": "train", "event": "end", "status": "complete", "session": "20261204T085356-293", "seconds": 4884.8919182009995}

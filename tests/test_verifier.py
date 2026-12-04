@@ -39,6 +39,7 @@ class VerifierTests(unittest.TestCase):
         self.assertTrue(verify_math_answer('Solving, $c = 6 + 4 = 10$. Thus, Chris is 10 years old.', '10')[0])
         self.assertTrue(verify_math_answer('Frederick will have $\\$3800$ when he is 18 years old.', '\\$3800')[0])
         self.assertTrue(verify_math_answer('$$\\boxed{5.4}$$', '5.4 \\text{ cents}')[0])
+        self.assertTrue(verify_math_answer('\\text{C}, \\text{E}', '\\text{C,E}')[0])
 
 
 if __name__ == '__main__':

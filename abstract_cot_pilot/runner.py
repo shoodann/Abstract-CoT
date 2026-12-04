@@ -179,7 +179,7 @@ def tokenizer_for(root):
     return AutoTokenizer.from_pretrained(root/'tokenizer', local_files_only=True)
 
 
-def codes_for(model, tokenizer, row, config, teacher, sample, seed, capture=False, min_tokens=0, temperature=1.0, repetition_penalty=1.0, frequency_penalty=0.0):
+def codes_for(model, tokenizer, row, config, teacher, sample, seed, capture=False, min_tokens=0, temperature=1.0, repetition_penalty=1.0, frequency_penalty=0.0, no_repeat_ngram_size=0):
     from .modeling import decode, prompt_ids
     prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT)
     if teacher:
@@ -188,7 +188,8 @@ def codes_for(model, tokenizer, row, config, teacher, sample, seed, capture=Fals
     ids = tokenizer.convert_tokens_to_ids(code_names(config['codebook_size']))
     tokens, info, hidden = decode(model, prefix+[begin], ids+[end], config['max_abstract_tokens'], {end},
                                   sample, seed, capture, min_tokens=min_tokens, temperature=temperature,
-                                  repetition_penalty=repetition_penalty, frequency_penalty=frequency_penalty)
+                                  repetition_penalty=repetition_penalty, frequency_penalty=frequency_penalty,
+                                  no_repeat_ngram_size=no_repeat_ngram_size)
     if tokens and tokens[-1] == end:
         tokens.pop()
     info['code_tokens'] = len(tokens)
@@ -271,7 +272,7 @@ def smoke(config, root):
         if cot_batch is not None:
             cot_loss, cot_detail = loss_parts(restored, cot_batch, False)
             record('cot anchor loss', bool(torch.isfinite(cot_loss)), cot_detail)
-    if any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'cf_state_repulsion_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight')):
+    if any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'cf_state_repulsion_weight', 'answer_logit_cf_weight', 'prefix_info_gain_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight')):
         from .modeling import compute_v4_aux_loss
         aux_batch = make_batch(tokenizer, row, ids[:4], manifest['resolved_config'], True)
         b_loss, b_st = loss_parts(restored, aux_batch, True,
@@ -410,8 +411,9 @@ def train(config, root, microbatch=None):
     cb_ids = tokenizer.convert_tokens_to_ids(code_names(cfg['codebook_size']) + ['<endabstract>']) if cfg.get('constrained_abstract_loss') else None
     rep_pen = float(cfg.get('abstract_repetition_penalty', 1.0))
     freq_pen = float(cfg.get('abstract_frequency_penalty', 0.0))
+    ngram_sz = int(cfg.get('abstract_no_repeat_ngram_size', 0))
     cot_w = float(cfg.get('cot_anchor_weight', 0.0))
-    v4_aux_on = any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'cf_state_repulsion_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight'))
+    v4_aux_on = any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'cf_state_repulsion_weight', 'answer_logit_cf_weight', 'prefix_info_gain_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight'))
     code_only_ids = cb_ids[:-1] if cb_ids else tokenizer.convert_tokens_to_ids(code_names(cfg['codebook_size']))
     normal_vocab_size = int(manifest.get('original_vocab_size', len(tokenizer) - cfg['codebook_size'] - 2))
     for phase in range(state['phase'], phases):
@@ -435,7 +437,8 @@ def train(config, root, microbatch=None):
                 else:
                     codes, info, _ = codes_for(model, tokenizer, row, cfg, bottleneck, True, cfg['seed']+phase*10000+i,
                                                min_tokens=int(cfg.get('min_warmup_abstract_tokens', 0)),
-                                               repetition_penalty=rep_pen, frequency_penalty=freq_pen)
+                                               repetition_penalty=rep_pen, frequency_penalty=freq_pen,
+                                               no_repeat_ngram_size=ngram_sz)
                 trajectories.append({'id': row['id'], 'codes': codes, 'info': info})
                 append_jsonl(root/'trace-timing.jsonl', {'time': stamp(), 'phase': phase, 'id': row['id'],
                                                       'seconds': time.perf_counter()-start, **info})
@@ -615,7 +618,9 @@ def evaluate(config, root, smoke_mode=False, interventions=False):
                 else:
                     codes, code_info, code_hidden = codes_for(model, tokenizer, row, cfg, False, False, cfg['seed'],
                                                               capture=False,
-                                                              repetition_penalty=float(cfg.get('abstract_repetition_penalty', 1.0)))
+                                                              repetition_penalty=float(cfg.get('abstract_repetition_penalty', 1.0)),
+                                                              frequency_penalty=float(cfg.get('abstract_frequency_penalty', 0.0)),
+                                                              no_repeat_ngram_size=int(cfg.get('abstract_no_repeat_ngram_size', 0)))
                 prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT)+[begin]+codes+[end]
             else:
                 prefix = prompt_ids(tokenizer, row['problem'], TEXT if condition == 'original_text' else DIRECT)

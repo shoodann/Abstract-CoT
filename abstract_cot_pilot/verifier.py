@@ -82,7 +82,7 @@ def _strip_wrappers(expr, strip_lhs=True):
     s = s.replace('−', '-').replace('π', 'pi')
     # Strip angle degree notation and text units consistently on both pred & gold
     s = re.sub(r'\^\s*\{?\s*\\circ\s*\}?|°|\\degree(?:s)?\b', '', s)
-    s = re.sub(r'\\text\s*\{([A-Z](?:\s*,\s*[A-Z])+)\}', r'\1', s)
+    s = re.sub(r'\\text\s*\{([A-Z](?:\s*,\s*[A-Z])*)\}', r'\1', s)
     s = re.sub(r'\\text\s*\{[^}]*\}', '', s)
     s = re.sub(r'\b(meters?|square\s+units?|units?|tiles?|years?(?:\s+old)?|cm|centimeters?|degrees?|minutes?|hours?|seconds?|cents?|digits?\s+that\s+repeat)\b\.?', '', s, flags=re.IGNORECASE)
     s = s.strip().rstrip('.').strip()

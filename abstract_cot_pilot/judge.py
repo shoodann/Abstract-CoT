@@ -42,35 +42,27 @@ def load_api_key(config):
 
 
 def build_group_prompt(problem, reference_solution, gold, candidates):
-    """Format one GRPO group of candidate answers into an Abstract-CoT style 0-10 math rubric prompt."""
-    ref_short = (reference_solution or '').strip()
-    if len(ref_short) > 700:
-        ref_short = ref_short[:700] + '...'
+    """Format one GRPO group of candidate answers into a compact 0-10 math rubric prompt (~220-280 tokens)."""
+    prob_short = (problem or '').strip()
+    if len(prob_short) > 450:
+        prob_short = prob_short[:450] + '...'
     cand_lines = []
     for idx, c in enumerate(candidates):
         ans_snip = (c.get('ans_text') or '').strip()
-        if len(ans_snip) > 250:
-            ans_snip = ans_snip[:250] + '...'
-        cand_lines.append(
-            f"[{idx}] ans={ans_snip!r} | ext={c.get('extracted', '')!r} | "
-            f"sympy_exact={bool(c.get('verified', False))} | fin={c.get('ans_reason', '')}"
-        )
+        if len(ans_snip) > 100:
+            ans_snip = ans_snip[:100] + '...'
+        cand_lines.append(f"[{idx}] {ans_snip!r} ({c.get('ans_reason', '')})")
     system = (
-        "You are an expert competition-mathematics reward judge evaluating model outputs. "
-        "Score each candidate answer independently on a continuous 0 to 10 scale using the following rubric:\n"
-        "10.0 = mathematically exact match to Gold with complete termination.\n"
-        "7.5-9.5 = mathematically equivalent value or minor formatting/unsimplified difference.\n"
-        "4.0-7.0 = wrong final number, but preserves strong mathematical closeness, off-by-one/sign error, or valid partial formula.\n"
-        "1.0-3.5 = plausible numeric type/domain/units for the problem, but incorrect value.\n"
-        "0.0 = empty, gibberish, incoherent text, or totally unrelated.\n"
-        "Do NOT output prose or explanations. Return ONLY valid JSON matching {\"scores\": [<float>, ...]}."
+        "Strict math competition judge. Score each candidate [0..10] vs Gold for the Problem:\n"
+        "10.0=exact/equiv match & stop; 8.0=equiv w/ minor fmt diff; "
+        "4.0-6.5=close/sign/factor err; 1.0-3.0=wrong value same type; 0.0=empty/gibberish.\n"
+        "Return ONLY valid JSON: {\"scores\": [s0, s1, ...]}."
     )
     user = (
-        f"Problem: {problem}\n"
-        f"Gold Answer: {gold!r}\n"
-        f"Reference Outline: {ref_short}\n\n"
-        f"Candidates ({len(candidates)}):\n" + "\n".join(cand_lines) + "\n\n"
-        f"Output strictly JSON with \"scores\" array of exact length {len(candidates)}."
+        f"Problem: {prob_short}\n"
+        f"Gold: {gold!r}\n"
+        f"Candidates:\n" + "\n".join(cand_lines) + "\n"
+        f"JSON scores length {len(candidates)}:"
     )
     return system, user
 
@@ -219,10 +211,12 @@ def smoke_check_groq_judge(config, request_fn=None):
 
 
 def combine_hybrid_reward(sympy_ok, ans_reason, llm_score, code_len, unique_codes, cfg):
-    """Combine exact SymPy equivalence, optional 0-10 LLM score, and diversity shaping."""
+    """Combine optional SymPy equivalence, 0-10 LLM score, and diversity shaping."""
     empty_penalty = float(cfg.get('grpo_empty_penalty', 2.5))
     div_weight = float(cfg.get('grpo_diversity_weight', 0.6))
-    if sympy_ok and ans_reason == 'stop':
+    if cfg.get('grpo_pure_llm_judge', False) and llm_score is not None:
+        base = float(llm_score) if ans_reason == 'stop' else min(7.0, 0.7 * float(llm_score))
+    elif sympy_ok and ans_reason == 'stop':
         base = max(8.5, 6.0 + 0.4 * llm_score) if llm_score is not None else 10.0
     elif sympy_ok:
         base = max(6.5, 5.0 + 0.25 * llm_score) if llm_score is not None else 7.0

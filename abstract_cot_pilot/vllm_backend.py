@@ -52,7 +52,7 @@ def intervene(codes, mode, vocab, sources, current_id, seed, order=None):
 
 
 async def stream_decode(engine, prefix, allowed, budget, stops, params_type=None, delta=None,
-                        repetition_penalty=1.0, frequency_penalty=0.0):
+                        repetition_penalty=1.0, frequency_penalty=0.0, presence_penalty=0.0):
     if params_type is None:
         from vllm import SamplingParams
         from vllm.sampling_params import RequestOutputKind
@@ -62,6 +62,8 @@ async def stream_decode(engine, prefix, allowed, budget, stops, params_type=None
         extra['repetition_penalty'] = float(repetition_penalty)
     if float(frequency_penalty) > 0.0:
         extra['frequency_penalty'] = float(frequency_penalty)
+    if float(presence_penalty) > 0.0:
+        extra['presence_penalty'] = float(presence_penalty)
     params = params_type(temperature=0.0, max_tokens=budget, allowed_token_ids=allowed,
                          stop_token_ids=list(stops), output_kind=delta, detokenize=False,
                          ignore_eos=False, **extra)
@@ -139,6 +141,7 @@ async def worker(job, output):
                             engine, code_prefix, allowed, job['cfg']['max_abstract_tokens'], {end},
                             repetition_penalty=float(job['cfg'].get('abstract_repetition_penalty', 1.0)),
                             frequency_penalty=float(job['cfg'].get('abstract_frequency_penalty', 0.0)),
+                            presence_penalty=float(job['cfg'].get('abstract_presence_penalty', 0.0)),
                         )
                         codes = raw[:-1] if raw and raw[-1] == end else raw
                     code_info.update(code_tokens=len(codes), unique_codes=len(set(codes)),

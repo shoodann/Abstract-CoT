@@ -1,0 +1,81 @@
+{
+  "created": "2026-12-04T00:55:10.978485+00:00",
+  "files": [
+    {
+      "path": "answers.jsonl",
+      "bytes": 12883,
+      "sha256": "fbc1e0d506602a0f557c6c3e682f2409f8af083e1cc8baca8e0838642a4d2a72"
+    },
+    {
+      "path": "answers.md",
+      "bytes": 2248,
+      "sha256": "84b397ac8398b8c786e07e7df8273cc34d36dc82f9e8701244c10920550c03a0"
+    },
+    {
+      "path": "diagnose.stderr.log",
+      "bytes": 248,
+      "sha256": "393b0c5e4cf0c81260758de77bbb7d0df8b4ecd65fcebff30905875ccb15c4dc"
+    },
+    {
+      "path": "diagnose.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "diagnostics/0000-13b3c7a2ce.pt",
+      "bytes": 1282209,
+      "sha256": "77d011ded570bfae6a5c0e205db91e295b77fbc713fbec8c5f2def7773333df5"
+    },
+    {
+      "path": "diagnostics/0001-c7aa6a850c.pt",
+      "bytes": 708641,
+      "sha256": "909829d3266673903ccd508e1beac14ba16d3d87c2c467da75584bc162e1f61a"
+    },
+    {
+      "path": "diagnostics/0002-999352834f.pt",
+      "bytes": 4313953,
+      "sha256": "f2507bbce631e608093dcdc54c68bbeb72941428edf472c35faf692ad64d64c5"
+    },
+    {
+      "path": "diagnostics.jsonl",
+      "bytes": 514,
+      "sha256": "c3422e8cc8d3b09df908f0ca18105ae4caa5d40c23a999f3fde4ea97eb9a2b51"
+    },
+    {
+      "path": "events.jsonl",
+      "bytes": 941,
+      "sha256": "46ac6b2aa82ae63b229ca3b32499cefcc6857113f725d27a78cb86564fdbe528"
+    },
+    {
+      "path": "gpu.jsonl",
+      "bytes": 15837,
+      "sha256": "6065b00785f9f1e1763cc2233fe21bbe33bf0be4394ecc6bc5f84a8a9bbd9a5d"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 7212,
+      "sha256": "98ec770bf0c82febb0d531bf849b70d249f7f261c2245299533afdfa0d6ad13a"
+    },
+    {
+      "path": "manual-review.csv",
+      "bytes": 2169,
+      "sha256": "b0c813960d1226d25c006f135fcabff8aee62dd9571e219c31cf2830411d2b8f"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 336,
+      "sha256": "253bd98c47e65a6f98ffe6a17e99b9bd6808314722383a0c2cbdd5deff0adf15"
+    },
+    {
+      "path": "worker.stderr.log",
+      "bytes": 3151,
+      "sha256": "a0c89bd4d18ad112ead8a6084887a4f74ccfa03738f9f41d49a3ffd5908ed8df"
+    },
+    {
+      "path": "worker.stdout.log",
+      "bytes": 5979,
+      "sha256": "b74c6bc7d403a72445ccda0a9037d91a4b883d18c7cd3a43a3fe56f0b91ffe38"
+    }
+  ],
+  "note": "Inventory files exclude themselves. Rebuilt after each invocation."
+}

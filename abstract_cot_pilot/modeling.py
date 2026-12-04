@@ -5,7 +5,7 @@ import time
 import torch
 from torch import nn
 from torch.nn import functional as F
-from .protocol import ANSWER, BEGIN, COT, END, TEXT, layout, code_names
+from .protocol import ABSTRACT, ANSWER, BEGIN, COT, END, PROMPT, TEXT, layout, code_names
 
 
 class TokenRows(nn.Module):
@@ -118,10 +118,16 @@ def make_batch(tokenizer, row, codes, config, bottleneck):
     return ids, segments, targets
 
 
-def make_cot_batch(tokenizer, row, config):
-    """Build standard causal verbal-CoT batch ([TEXT prompt] + [solution] + [EOS]) to prevent CoT forgetting."""
+def make_cot_batch(tokenizer, row, config, include_eos=True, max_cot_tokens=0):
+    """Build standard causal verbal-CoT batch ([TEXT prompt] + [solution]) to prevent CoT forgetting."""
     prompt = prompt_ids(tokenizer, row['problem'], TEXT)
-    cot = tokenizer.encode(row['solution'], add_special_tokens=False) + [tokenizer.eos_token_id]
+    cot = tokenizer.encode(row['solution'], add_special_tokens=False)
+    if max_cot_tokens and max_cot_tokens > 0:
+        cot = cot[:int(max_cot_tokens)]
+    if include_eos:
+        cot = cot + [tokenizer.eos_token_id]
+    if not cot:
+        return None
     ids = prompt + cot
     if len(ids) > config['max_length']:
         return None
@@ -130,14 +136,102 @@ def make_cot_batch(tokenizer, row, config):
     return ids, segments, targets
 
 
-def attention_bias(segments, bottleneck, device, dtype):
+def cot_self_kl_loss(model, batches, temp=1.0, normal_vocab_size=None):
+    """Compute KL(P_base || P_lora) on TEXT-mode CoT prefixes to preserve base reasoning without memorizing short solutions."""
+    from contextlib import nullcontext
+    device = model.device
+    length = max(len(b[0]) for b in batches)
+    inputs = torch.zeros((len(batches), length), device=device, dtype=torch.long)
+    mask = torch.zeros((len(batches), length), device=device, dtype=torch.long)
+    for i, (ids, _, _) in enumerate(batches):
+        n = len(ids)
+        inputs[i, :n] = torch.tensor(ids, device=device)
+        mask[i, :n] = 1
+    base = model.get_base_model() if hasattr(model, 'get_base_model') else model
+    head = model.get_output_embeddings()
+    ctx = model.disable_adapter() if hasattr(model, 'disable_adapter') else nullcontext()
+    was_training = model.training
+    model.eval()
+    base_probs = []
+    try:
+        with torch.no_grad(), ctx:
+            base_hid = base.model(input_ids=inputs, attention_mask=mask, use_cache=False).last_hidden_state
+            for i, (ids, _, targets) in enumerate(batches):
+                sel = torch.tensor(targets[1:], device=device)
+                h_sel = base_hid[i, :len(ids) - 1][sel]
+                lg = head(h_sel).float()
+                if normal_vocab_size:
+                    lg = lg[:, :int(normal_vocab_size)]
+                base_probs.append(F.softmax(lg / float(temp), dim=-1).detach().clone())
+    finally:
+        model.train(was_training)
+
+    lora_hid = base.model(input_ids=inputs, attention_mask=mask, use_cache=False).last_hidden_state
+    losses = []
+    for i, (ids, _, targets) in enumerate(batches):
+        sel = torch.tensor(targets[1:], device=device)
+        h_sel = lora_hid[i, :len(ids) - 1][sel]
+        lg = head(h_sel).float()
+        if normal_vocab_size:
+            lg = lg[:, :int(normal_vocab_size)]
+        log_p = F.log_softmax(lg / float(temp), dim=-1)
+        losses.append(F.kl_div(log_p, base_probs[i], reduction='batchmean') * (float(temp) * float(temp)))
+    loss = torch.stack(losses).mean()
+    return loss, {'cot_self_kl': float(loss.item())}
+
+
+def attention_bias(segments, bottleneck, device, dtype, blocked_cols=None):
     groups = torch.tensor(segments, device=device)
     allowed = torch.ones((len(segments), len(segments)), device=device, dtype=torch.bool).tril_()
     if bottleneck:
         blocked = ((groups == END) | (groups == ANSWER))[:, None] & ((groups == COT) | (groups == BEGIN))[None, :]
         allowed &= ~blocked
+    if blocked_cols:
+        cols = torch.zeros(len(segments), device=device, dtype=torch.bool)
+        cols[list(blocked_cols)] = True
+        p_block = ((groups == END) | (groups == ANSWER))[:, None] & cols[None, :]
+        allowed &= ~p_block
     mask = torch.zeros((1, 1, len(segments), len(segments)), device=device, dtype=dtype)
     return mask.masked_fill_(~allowed, torch.finfo(dtype).min)
+
+
+def blocked_prompt_indices(tokenizer, problem_text, config, prompt_tokens=None):
+    """Return PROMPT token indices to hide from (END, ANSWER) under v7 bottleneck modes."""
+    mode = str(config.get('answer_prompt_mask_mode', 'none') or 'none').lower()
+    if mode == 'none':
+        return []
+    ptoks = prompt_tokens if prompt_tokens is not None else prompt_ids(tokenizer, problem_text, ABSTRACT)
+    if mode == 'all':
+        return list(range(len(ptoks)))
+    if mode != 'numbers':
+        raise ValueError(f'Unknown answer_prompt_mask_mode: {mode}')
+    etoks = prompt_ids(tokenizer, '', ABSTRACT)
+    l_pre = 0
+    lim = min(len(ptoks), len(etoks))
+    while l_pre < lim and ptoks[l_pre] == etoks[l_pre]:
+        l_pre += 1
+    l_suf = 0
+    while l_suf < (lim - l_pre) and ptoks[len(ptoks) - 1 - l_suf] == etoks[len(etoks) - 1 - l_suf]:
+        l_suf += 1
+    end_idx = len(ptoks) - l_suf
+    blocked = []
+    in_dollar = False
+    in_bracket = False
+    for idx in range(l_pre, end_idx):
+        s = tokenizer.decode([ptoks[idx]])
+        was_math = in_dollar or in_bracket
+        has_math = any(ch.isdigit() or ch in '$\\^_{}=+-*/<>|%' for ch in s)
+        # Toggle delimiter tracking on unescaped $ or \[ / \] or \( / \)
+        clean_s = s.replace('\\$', '')
+        if clean_s.count('$') % 2 == 1:
+            in_dollar = not in_dollar
+        if '\\[' in s or '\\(' in s:
+            in_bracket = True
+        if '\\]' in s or '\\)' in s:
+            in_bracket = False
+        if was_math or has_math or in_dollar or in_bracket:
+            blocked.append(idx)
+    return blocked
 
 
 def corrupt_codes(codes, codebook_ids, donor_codes=None, seed=0):
@@ -201,14 +295,15 @@ def teacher_cot_targets(model, tokenizer, row, config):
 
 
 def compute_v4_aux_loss(model, tokenizer, row, good_codes, donor_codes, good_aux, config, seed,
-                        codebook_ids=None, normal_vocab_size=None, bottleneck=False):
-    """Compute symmetric counterfactual margin/KL divergence, donor state repulsion, prefix info gain, and teacher distillation."""
+                        codebook_ids=None, normal_vocab_size=None, bottleneck=False, blocked_cols=None):
+    """Compute symmetric counterfactual margin/KL divergence, unlikelihood, donor repulsion, prefix gain, and teacher distillation."""
     cf_w = float(config.get('counterfactual_margin_weight', 0.0))
     cf_margin = float(config.get('counterfactual_margin', 0.5))
     rep_w = float(config.get('cf_state_repulsion_weight', 0.0))
     rep_max_cos = float(config.get('cf_state_repulsion_max_cos', 0.85))
     logit_cf_w = float(config.get('answer_logit_cf_weight', 0.0))
     logit_cf_margin = float(config.get('answer_logit_cf_margin', 0.5))
+    unlik_w = float(config.get('bad_code_unlikelihood_weight', 0.0))
     pref_w = float(config.get('prefix_info_gain_weight', 0.0))
     pref_margin = float(config.get('prefix_info_gain_margin', 0.2))
     kl_w = float(config.get('teacher_logit_kl_weight', 0.0))
@@ -216,7 +311,7 @@ def compute_v4_aux_loss(model, tokenizer, row, good_codes, donor_codes, good_aux
     total = good_aux['answer_loss_tensor'].new_zeros(())
     detail = {}
 
-    need_bad = (cf_w > 0 or rep_w > 0 or logit_cf_w > 0) and len(good_codes) >= 2
+    need_bad = (cf_w > 0 or rep_w > 0 or logit_cf_w > 0 or unlik_w > 0) and len(good_codes) >= 2
     need_pref = (pref_w > 0) and len(good_codes) >= 4
     if need_bad or need_pref:
         extra_batches, roles = [], []
@@ -232,8 +327,10 @@ def compute_v4_aux_loss(model, tokenizer, row, good_codes, donor_codes, good_aux
             extra_batches.append(make_batch(tokenizer, row, half_codes, config, False))
             roles.append('half')
 
+        extra_blocks = [blocked_cols] * len(extra_batches) if blocked_cols else None
         _, extra_info = loss_many(model, extra_batches, False,
-                                  balance_losses=True, abstract_loss_weight=0.0, return_aux=True)
+                                  balance_losses=True, abstract_loss_weight=0.0, return_aux=True,
+                                  blocked_cols_list=extra_blocks)
         by_role = {role: aux for role, aux in zip(roles, extra_info['_aux'])}
         good_cf = by_role['good'] if 'good' in by_role else good_aux
         good_cf_ans = good_cf['answer_loss_tensor']
@@ -256,24 +353,34 @@ def compute_v4_aux_loss(model, tokenizer, row, good_codes, donor_codes, good_aux
                 total = total + rep_w * rep_hinge
                 detail['cf_state_cos'] = float(cf_cos.item())
                 detail['cf_state_repulsion'] = float(rep_hinge.item())
-            if logit_cf_w > 0 and good_cf_logits.shape == bad_logits.shape:
+            if (logit_cf_w > 0 or unlik_w > 0) and good_cf_logits.shape == bad_logits.shape:
                 v_lim = int(normal_vocab_size) if normal_vocab_size else good_cf_logits.shape[-1]
                 # Unidirectional by default: push bad_codes prediction away from detached good distribution
                 # so the model cannot degrade good_codes accuracy just to create separation.
                 detach_good = bool(config.get('answer_logit_cf_detach_good', True))
                 lg = F.log_softmax(good_cf_logits[:, :v_lim].float(), dim=-1)
                 lb = F.log_softmax(bad_logits[:, :v_lim].float(), dim=-1)
-                if detach_good:
-                    pg = lg.detach().exp()
-                    div_val = (pg * (lg.detach() - lb)).sum(dim=-1).mean()
-                else:
-                    pg = lg.exp()
-                    pb = lb.exp()
-                    div_val = 0.5 * ((pg * (lg - lb)).sum(dim=-1).mean() + (pb * (lb - lg)).sum(dim=-1).mean())
-                lcf_hinge = F.relu(logit_cf_margin - div_val)
-                total = total + logit_cf_w * lcf_hinge
-                detail['answer_logit_sym_kl'] = float(div_val.item())
-                detail['answer_logit_cf_loss'] = float(lcf_hinge.item())
+                if logit_cf_w > 0:
+                    if detach_good:
+                        pg = lg.detach().exp()
+                        div_val = (pg * (lg.detach() - lb)).sum(dim=-1).mean()
+                    else:
+                        pg = lg.exp()
+                        pb = lb.exp()
+                        div_val = 0.5 * ((pg * (lg - lb)).sum(dim=-1).mean() + (pb * (lb - lg)).sum(dim=-1).mean())
+                    lcf_hinge = F.relu(logit_cf_margin - div_val)
+                    total = total + logit_cf_w * lcf_hinge
+                    detail['answer_logit_sym_kl'] = float(div_val.item())
+                    detail['answer_logit_cf_loss'] = float(lcf_hinge.item())
+                if unlik_w > 0:
+                    ans_lbl = bad_cf['answer_labels']
+                    valid = ans_lbl < v_lim
+                    if valid.any():
+                        p_bad_gold = lb[valid].exp().gather(-1, ans_lbl[valid].unsqueeze(-1)).squeeze(-1).clamp(max=1.0 - 1e-6)
+                        unlik_loss = -torch.log((1.0 - p_bad_gold).clamp_min(1e-6)).mean()
+                        total = total + unlik_w * unlik_loss
+                        detail['bad_code_unlikelihood'] = float(unlik_loss.item())
+                        detail['bad_p_gold_mean'] = float(p_bad_gold.mean().item())
 
         if need_pref:
             half_ans = by_role['half']['answer_loss_tensor']
@@ -306,16 +413,18 @@ def compute_v4_aux_loss(model, tokenizer, row, good_codes, donor_codes, good_aux
 
 def loss_parts(model, batch, bottleneck, balance_losses=False, abstract_loss_weight=1.0,
                codebook_ids=None, codebook_balance_weight=0.0, codebook_label_smoothing=0.0,
-               return_aux=False):
+               return_aux=False, blocked_cols=None):
+    b_list = [blocked_cols] if blocked_cols is not None else None
     return loss_many(model, [batch], bottleneck, balance_losses=balance_losses,
                      abstract_loss_weight=abstract_loss_weight, codebook_ids=codebook_ids,
                      codebook_balance_weight=codebook_balance_weight,
-                     codebook_label_smoothing=codebook_label_smoothing, return_aux=return_aux)
+                     codebook_label_smoothing=codebook_label_smoothing, return_aux=return_aux,
+                     blocked_cols_list=b_list)
 
 
 def loss_many(model, batches, bottleneck, balance_losses=False, abstract_loss_weight=1.0,
               codebook_ids=None, codebook_balance_weight=0.0, codebook_label_smoothing=0.0,
-              return_aux=False):
+              return_aux=False, blocked_cols_list=None):
     device = model.device
     length = max(len(batch[0]) for batch in batches)
     inputs = torch.zeros((len(batches), length), device=device, dtype=torch.long)
@@ -324,7 +433,8 @@ def loss_many(model, batches, bottleneck, balance_losses=False, abstract_loss_we
     for i, (ids, segments, _) in enumerate(batches):
         n = len(ids)
         inputs[i, :n] = torch.tensor(ids, device=device)
-        mask[i, :, :n, :n] = attention_bias(segments, bottleneck, device, model.dtype)[0]
+        b_cols = blocked_cols_list[i] if blocked_cols_list and i < len(blocked_cols_list) else None
+        mask[i, :, :n, :n] = attention_bias(segments, bottleneck, device, model.dtype, blocked_cols=b_cols)[0]
         for j in range(n, length):
             mask[i, 0, j, j] = 0
     base = model.get_base_model() if hasattr(model, "get_base_model") else model
@@ -560,6 +670,68 @@ def decode_batch(model, prefix, allowed_ids, max_tokens, stop_ids, batch_size, s
     finally:
         model.train(was_training)
     return sequences, reasons
+
+
+@torch.inference_mode()
+def decode_masked_answer(model, pre_end_prefix, end_id, blocked_cols, allowed_ids, max_tokens, stop_ids,
+                         sample=False, seed=0, temperature=1.0):
+    """Autoregressive answer decode from [end_id] while masking blocked_cols of pre_end_prefix via explicit position_ids."""
+    if not blocked_cols:
+        return decode(model, pre_end_prefix + [end_id], allowed_ids, max_tokens, stop_ids,
+                      sample=sample, seed=seed, temperature=temperature)
+    if not pre_end_prefix:
+        raise ValueError('Empty prefix before end_id.')
+    was_training = model.training
+    model.eval()
+    device = model.device
+    generator = torch.Generator(device=device).manual_seed(seed)
+    allowed = torch.tensor(allowed_ids, device=device)
+    tokens = []
+    n_pre = len(pre_end_prefix)
+    ans_mask = torch.ones((1, n_pre + 1 + max_tokens), device=device, dtype=torch.long)
+    ans_mask[0, list(blocked_cols)] = 0
+    pre_ids = torch.tensor([pre_end_prefix], device=device)
+    pre_mask = torch.ones((1, n_pre), device=device, dtype=torch.long)
+    pre_pos = torch.arange(n_pre, device=device).unsqueeze(0)
+    sync()
+    start = time.perf_counter()
+    ttft = None
+    reason = 'length'
+    try:
+        out = model(input_ids=pre_ids, attention_mask=pre_mask, position_ids=pre_pos,
+                    use_cache=True, logits_to_keep=1)
+        cache = out.past_key_values
+        del out
+        cur_id = torch.tensor([[end_id]], device=device)
+        for i in range(max_tokens):
+            total = n_pre + 1 + i
+            pos = torch.tensor([[total - 1]], device=device)
+            out = model(input_ids=cur_id, attention_mask=ans_mask[:, :total], position_ids=pos,
+                        past_key_values=cache, use_cache=True, logits_to_keep=1)
+            cache = out.past_key_values
+            scores = out.logits[0, -1, allowed].float()
+            if sample:
+                probs = (scores / max(1e-5, temperature)).softmax(-1)
+                choice = torch.multinomial(probs, 1, generator=generator)
+            else:
+                choice = scores.argmax().reshape(1)
+            token = int(allowed[choice].item())
+            if ttft is None:
+                sync()
+                ttft = time.perf_counter() - start
+            tokens.append(token)
+            if token in stop_ids:
+                reason = 'stop'
+                break
+            cur_id = torch.tensor([[token]], device=device)
+            del out
+    finally:
+        model.train(was_training)
+    sync()
+    elapsed = time.perf_counter() - start
+    return tokens, {'seconds': elapsed, 'ttft_seconds': ttft, 'prefill_and_first_token_seconds': ttft,
+                    'generated_tokens': len(tokens), 'finish_reason': reason,
+                    'tokens_per_second': len(tokens) / elapsed if elapsed else None}, []
 
 
 @torch.inference_mode()

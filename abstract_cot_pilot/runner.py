@@ -272,17 +272,18 @@ def smoke(config, root):
         if cot_batch is not None:
             cot_loss, cot_detail = loss_parts(restored, cot_batch, False)
             record('cot anchor loss', bool(torch.isfinite(cot_loss)), cot_detail)
-    if any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'cf_state_repulsion_weight', 'answer_logit_cf_weight', 'prefix_info_gain_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight')):
-        from .modeling import compute_v4_aux_loss
+    if any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'cf_state_repulsion_weight', 'answer_logit_cf_weight', 'bad_code_unlikelihood_weight', 'prefix_info_gain_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight')):
+        from .modeling import blocked_prompt_indices, compute_v4_aux_loss
         aux_batch = make_batch(tokenizer, row, ids[:4], manifest['resolved_config'], True)
+        b_cols = blocked_prompt_indices(tokenizer, row['problem'], manifest['resolved_config'])
         b_loss, b_st = loss_parts(restored, aux_batch, True,
                                   balance_losses=bool(cfg.get('balance_losses', False)),
                                   abstract_loss_weight=float(cfg.get('abstract_loss_weight', 1.0)),
-                                  codebook_ids=cb_ids, return_aux=True)
+                                  codebook_ids=cb_ids, return_aux=True, blocked_cols=b_cols)
         v4_aux, v4_detail = compute_v4_aux_loss(
             restored, tokenizer, row, ids[:4], ids[4:8], b_st['_aux'][0], manifest['resolved_config'],
             cfg['seed'], codebook_ids=cb_ids[:-1] if cb_ids else None, normal_vocab_size=manifest['original_vocab_size'],
-            bottleneck=True,
+            bottleneck=True, blocked_cols=b_cols,
         )
         (b_loss + v4_aux).backward()
         restored.zero_grad(set_to_none=True)
@@ -325,7 +326,7 @@ def checkpoint(model, embedding, tokenizer, optimizer, state, root):
 
 def validate(model, tokenizer, config, root, phase):
     import torch
-    from .modeling import decode, loss_parts, make_batch, prompt_ids
+    from .modeling import blocked_prompt_indices, decode, decode_masked_answer, loss_parts, make_batch, prompt_ids
     from .verifier import verify_math_answer
     rows = json.loads((root/'data/validation.json').read_text(encoding='utf-8'))[:config['validation_probes']]
     was_training = model.training
@@ -343,12 +344,20 @@ def validate(model, tokenizer, config, root, phase):
             with torch.inference_mode():
                 codes, info, _ = codes_for(model, tokenizer, row, config, False, False, config['seed'],
                                            repetition_penalty=rep_pen, frequency_penalty=freq_pen)
-                _, stats = loss_parts(model, make_batch(tokenizer, row, codes, config, False), False)
+                p_ids = prompt_ids(tokenizer, row['problem'], ABSTRACT)
+                b_cols = blocked_prompt_indices(tokenizer, row['problem'], config, p_ids)
+                _, stats = loss_parts(model, make_batch(tokenizer, row, codes, config, False), False, blocked_cols=b_cols)
                 extra = {'code_tokens': info['code_tokens'], 'empty_abstract': info['empty_abstract']}
                 if can_decode:
-                    prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT) + [begin] + codes + [end]
-                    ans_tokens, ans_info, _ = decode(model, prefix, normal_ids, min(256, int(config['max_answer_tokens'])),
-                                                     {tokenizer.eos_token_id})
+                    if b_cols:
+                        ans_tokens, ans_info, _ = decode_masked_answer(
+                            model, p_ids + [begin] + codes, end, b_cols, normal_ids,
+                            min(256, int(config['max_answer_tokens'])), {tokenizer.eos_token_id},
+                        )
+                    else:
+                        prefix = p_ids + [begin] + codes + [end]
+                        ans_tokens, ans_info, _ = decode(model, prefix, normal_ids, min(256, int(config['max_answer_tokens'])),
+                                                         {tokenizer.eos_token_id})
                     ans_text = tokenizer.decode(ans_tokens, skip_special_tokens=True)
                     ok, ext, reason = verify_math_answer(ans_text, row['gold'])
                     extra.update({'auto_verified': ok, 'auto_extracted': ext, 'auto_verify_reason': reason,
@@ -413,7 +422,7 @@ def train(config, root, microbatch=None):
     freq_pen = float(cfg.get('abstract_frequency_penalty', 0.0))
     ngram_sz = int(cfg.get('abstract_no_repeat_ngram_size', 0))
     cot_w = float(cfg.get('cot_anchor_weight', 0.0))
-    v4_aux_on = any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'cf_state_repulsion_weight', 'answer_logit_cf_weight', 'prefix_info_gain_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight'))
+    v4_aux_on = any(float(cfg.get(k, 0.0)) > 0 for k in ('counterfactual_margin_weight', 'cf_state_repulsion_weight', 'answer_logit_cf_weight', 'bad_code_unlikelihood_weight', 'prefix_info_gain_weight', 'teacher_logit_kl_weight', 'teacher_hidden_align_weight')) or str(cfg.get('answer_prompt_mask_mode', 'none')).lower() != 'none'
     code_only_ids = cb_ids[:-1] if cb_ids else tokenizer.convert_tokens_to_ids(code_names(cfg['codebook_size']))
     normal_vocab_size = int(manifest.get('original_vocab_size', len(tokenizer) - cfg['codebook_size'] - 2))
     for phase in range(state['phase'], phases):
@@ -456,10 +465,11 @@ def train(config, root, microbatch=None):
             sync()
             start = time.perf_counter()
             stats = []
-            from .modeling import compute_v4_aux_loss, loss_many, make_cot_batch
+            from .modeling import blocked_prompt_indices, compute_v4_aux_loss, loss_many, make_cot_batch
             if v4_aux_on:
                 for ci, (row_c, trace_c) in enumerate(chunk):
                     batch_c = make_batch(tokenizer, row_c, trace_c['codes'], cfg, bottleneck)
+                    b_cols = blocked_prompt_indices(tokenizer, row_c['problem'], cfg)
                     donor_c = chunk[(ci + 1) % len(chunk)][1]['codes'] if len(chunk) > 1 else None
                     loss, detail = loss_many(model, [batch_c], bottleneck,
                                              balance_losses=bool(cfg.get('balance_losses', False)),
@@ -467,13 +477,13 @@ def train(config, root, microbatch=None):
                                              codebook_ids=cb_ids,
                                              codebook_balance_weight=float(cfg.get('codebook_balance_weight', 0.0)),
                                              codebook_label_smoothing=float(cfg.get('codebook_label_smoothing', 0.0)),
-                                             return_aux=True)
+                                             return_aux=True, blocked_cols_list=[b_cols] if b_cols else None)
                     aux_items = detail.pop('_aux')
                     v4_aux, v4_detail = compute_v4_aux_loss(
                         model, tokenizer, row_c, trace_c['codes'], donor_c, aux_items[0], cfg,
                         cfg['seed'] + state['updates'] * 32 + ci,
                         codebook_ids=code_only_ids, normal_vocab_size=normal_vocab_size,
-                        bottleneck=bottleneck,
+                        bottleneck=bottleneck, blocked_cols=b_cols,
                     )
                     total_c = loss + v4_aux
                     if not torch.isfinite(total_c):
@@ -497,14 +507,22 @@ def train(config, root, microbatch=None):
                     (loss*len(inputs)/len(chunk)).backward()
                     stats.append(detail)
             if cot_w > 0:
-                cot_batches = [b for row, _ in chunk if (b := make_cot_batch(tokenizer, row, cfg)) is not None]
+                from .modeling import cot_self_kl_loss
+                use_self_kl = str(cfg.get('cot_anchor_mode', 'ce')).lower() == 'self_kl'
+                max_cot_tok = int(cfg.get('cot_anchor_max_tokens', 128 if use_self_kl else 0))
+                cot_batches = [b for row, _ in chunk if (b := make_cot_batch(tokenizer, row, cfg, include_eos=not use_self_kl, max_cot_tokens=max_cot_tok)) is not None]
                 for offset in range(0, len(cot_batches), microbatch):
                     c_in = cot_batches[offset:offset+microbatch]
-                    c_loss, c_detail = loss_many(model, c_in, False)
+                    if use_self_kl:
+                        c_loss, c_detail = cot_self_kl_loss(model, c_in, normal_vocab_size=normal_vocab_size)
+                        val = c_detail['cot_self_kl']
+                    else:
+                        c_loss, c_detail = loss_many(model, c_in, False)
+                        val = float(c_detail['answer_loss'])
                     if not torch.isfinite(c_loss):
                         raise FloatingPointError('Non-finite CoT anchor loss; stopped without marking training complete.')
                     (cot_w * c_loss * len(c_in) / len(cot_batches)).backward()
-                    stats.append({'loss': float(c_detail['answer_loss']), 'cot_anchor_loss': float(c_detail['answer_loss'])})
+                    stats.append({'loss': val, 'cot_anchor_loss': val})
             norm = torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], cfg['max_grad_norm'])
             if not torch.isfinite(norm):
                 raise FloatingPointError('Non-finite gradient; optimizer step was not applied.')
@@ -623,10 +641,17 @@ def evaluate(config, root, smoke_mode=False, interventions=False):
                                                               no_repeat_ngram_size=int(cfg.get('abstract_no_repeat_ngram_size', 0)))
                 prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT)+[begin]+codes+[end]
             else:
-                prefix = prompt_ids(tokenizer, row['problem'], TEXT if condition == 'original_text' else DIRECT)
-            budget = cfg['max_text_tokens'] if condition == 'original_text' else cfg['max_answer_tokens']
-            tokens, answer_info, hidden = decode(model, prefix, normal_ids, budget, {tokenizer.eos_token_id},
-                                                 capture=False)
+                prefix = prompt_ids(tokenizer, row['problem'], TEXT if condition in ('original_text', 'trained_text') else DIRECT)
+            budget = cfg['max_text_tokens'] if condition in ('original_text', 'trained_text') else cfg['max_answer_tokens']
+            b_cols = blocked_prompt_indices(tokenizer, row['problem'], cfg) if is_abstract else []
+            if is_abstract and b_cols:
+                from .modeling import decode_masked_answer
+                tokens, answer_info, hidden = decode_masked_answer(
+                    model, prompt_ids(tokenizer, row['problem'], ABSTRACT) + [begin] + codes,
+                    end, b_cols, normal_ids, budget, {tokenizer.eos_token_id})
+            else:
+                tokens, answer_info, hidden = decode(model, prefix, normal_ids, budget, {tokenizer.eos_token_id},
+                                                     capture=False)
             elapsed = time.perf_counter()-start
             answer = tokenizer.decode(tokens, skip_special_tokens=True)
             extracted = boxed(answer)

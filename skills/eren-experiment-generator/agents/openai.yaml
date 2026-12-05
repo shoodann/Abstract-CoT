@@ -1,4 +1,4 @@
 interface:
   display_name: "Eren-Experiment-Generator (EEG)"
-  short_description: "Tekrarlanabilir LLM deneyleri, kayıt ve analiz"
-  default_prompt: "Use $eren-experiment-generator to build a reproducible experiment with smoke tests, full runs, inference and inspectable results."
+  short_description: "Bilimsel deney tasarımı, kayıt ve doğrulama"
+  default_prompt: "Use $eren-experiment-generator to design a reproducible experiment with validated execution, inspectable records and critical analysis."

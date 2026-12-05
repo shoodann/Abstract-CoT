@@ -1,21 +1,23 @@
 # Measurement contract
 
-Adapt names to the project; retain the distinctions below. Missing or unsupported metrics are null with an explanation, never fabricated zeros.
+Choose fields that answer the current research question. Unsupported measurements are absent or null with an explanation, never fabricated zeros.
 
-| Scope | Useful evidence |
+| Scope | Relevant records |
 |---|---|
-| Run identity | UTC timestamps, run/attempt IDs, exact resolved config, code/source hash, immutable model/data revisions, tokenizer and checkpoint identities, package versions, hardware/backend/precision |
-| Example | Stable sample ID and question; benchmark gold and reference solution if available; condition, role, actual prompts or recoverable prompt IDs, decoding parameters and seeds |
-| Generation | Complete raw text and token IDs, intermediate messages where relevant, actual input/generated counts, stage-wise budgets, stop/EOS versus length, forced transitions or inserted delimiters |
-| Latency | Model load and warm-up separately; prefill/first token timing with precise boundaries; answer TTFT versus intermediate-reasoning TTFT; generation, shared preparation and end-to-end time; synchronization and instrumentation overhead |
-| Training | Phase, sample/update cursor, loss components and denominators, gradient norm/nonfinite status, trainable parameter groups, actual/effective batch, optimizer/scheduler state, reproducible checkpoint/RNG state |
-| Resources | CUDA allocated/reserved/peaks separately from device-wide VRAM; timestamped utilization, memory, power and temperature when supported; sampling interval and instrumentation gaps |
-| Diagnostics | Fixed bounded sample policy; layer/position identities, predictor-state versus token-embedding distinction, dtype and transform stage. Store enough vectors for the accepted geometry question without unbounded full-KV archives |
-| Review | Human decision, reason, answer/reference identity; separate parser hints and heuristic labels; missing reference is not an incorrect answer |
-| Completion | Expected keys versus saved unique keys, duplicates/missing/error records, partial/final marker, output inventory with sizes and hashes |
+| Identity | Run/attempt IDs, timestamps, resolved parameters, source/input versions, software and hardware environment |
+| Observation | Stable unit ID, input, assigned condition, raw output, reference or target where applicable |
+| Procedure | Actual operations and parameters, randomization, seeds, stage order, limits, stopping and exclusion reasons |
+| Quality | Primary outcome, evaluation method, automated hints versus adjudicated decisions, uncertainty and failure categories |
+| Time | Explicit start/end boundaries, initialization and warm-up, stage times, total wall time, shared work, analysis/recording overhead |
+| Resources | Applicable memory, utilization, energy, storage, network, API or monetary costs; sampling method and gaps |
+| State | Progress cursor, artifact/checkpoint identities, recovery state and actual resumption granularity |
+| Diagnostics | Bounded selection policy, representation/measurement definition, transformation stages, precision and instrumentation effects |
+| Completion | Expected versus completed unique observations, duplicates, missing records, failures and artifact inventory |
 
-Timing conventions must describe whether tokenization, host/device transfer, prefill, forced transitions, cache replay and diagnostic CPU copies are included. For agent graphs, retain role-level times and shared work so parallel wall time is not confused with summed compute time. Do not call a hybrid multi-copy deployment pure-backend performance.
+Avoid universal schemas tied to one domain. For example, token counts and first-output latency matter for generation systems; throughput and numerical error may matter for simulations. Define the terms before comparing them.
 
-Keep the initial dataset/sampling protocol and protocol deviations visible. Preserve the full denominator for primary accuracy; show completed-only or budget-censored analyses separately. Record the practical effect of caps without claiming what the model would have answered with more tokens.
+Distinguish component time, user-visible latency and whole-workflow wall time. Concurrent operation times cannot generally be summed to obtain elapsed time. Shared preparation, external services and analysis-only processing need separately visible costs. Resource readings from a controller may not describe child workers or the whole device.
 
-A concise log entry uses: date/run ID; hypothesis/change; command/config; revisions; expected/completed; time/token/resources; review method/results; limitations; artifact locations.
+Keep sampling and protocol deviations visible. Do not silently improve results by removing incomplete or difficult observations. Report conditional subset analyses separately from the primary denominator.
+
+A concise log entry records: date/run ID; hypothesis/change; command/settings; versions; expected/completed; principal measurements; evaluation method; limitations; artifact locations.

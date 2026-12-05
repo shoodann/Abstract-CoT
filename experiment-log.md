@@ -114,5 +114,12 @@ Artefakt yolu:
 - Bulgular: `trained_text` **`36/100 (%36.0)`** (`506.3` tok) ile baz `original_text %79.0`'a göre **`-43` puan** çöktü (`p < 1e-10`; `21/100` soruda kısa cevaba düşüş, uzunlarda `35/79` başarı) — `v6` eğitiminin genel CoT muhakemesini bozduğunu kanıtladı. `original_direct_2048` **`68/100 (%68.0)`** ile `1024` limitindeki `%59.0`'a göre `+9` puan arttı (`cap 23 → 7`, `p = 0.0039`). `trained_abstract_no_pp` `%17.0` (`16.80` abs, `oq %15 [77/100=TA]`, `rp %14 [54/100=TA]`), `trained_direct_strict` `%12.0` (`8.2` tok), `original_direct_strict` `%62.0` (`645.4` tok) oldu.
 - Artefakt yolu: `experiments/abstract-cot-qwen3-4b-v6.5/report/abstract_cot_v6_5_report.md`, `.html`, `.pdf` ve `report/figures/fig1_v6_5_diagnostics.svg`.
 
+## 2026-12-04 — `experiment-v7` Tamamlandı (`abstract-cot-qwen3-4b-v7`)
+
+- Amaç ve değişiklik: `5` kollu ön-ablasyon + `2` kollu Seçenek A doğrulaması sonrasında `cot_anchor_mode="self_kl"` (SFT `1.0` + GRPO `0.75`), `answer_prompt_mask_mode="numbers"`, `bad_code_unlikelihood_weight=0.35`, `max_answer_tokens=2048`, `presence_penalty=0.0`, `no_repeat_ngram_size=0`, `grpo_causal_gate_min_gain=0.15` ve standart `5.` koşul `trained_text` ile tam `2,600` train / `200` Pure-LLM GRPO (`openai/gpt-oss-120b`) çalıştırıldı.
+- Test ve doğrulama: CPU (`59/59 PASS`), vLLM (`8/8 PASS`), GPU `smoke` (`17/17 PASS`), GPU `train` (`8,931.4 s = 2.48 saat`, `199/200` GRPO, `judge=140.1 s / gpu=1,848.1 s`), `export_model.py`, `vllm full` (`500`) + `interventions` (`400`) + maskeli `HF` (`500`).
+- Bulgular: `original_text` `%79.0`, `original_direct` `%68.0`, **`trained_text` `%71.0` (`1,060.2` tok — `v6.5 %36.0`'dan +35 puan kurtuluş)**, **`trained_direct` `%70.0` (`822.6` tok — `v6 %8.0`'dan +62 puan)**, `trained_abstract` `%7.0` (`vLLM`, `123.94` abs, `64/64` sözlük, `H=4.849 bit`) / `%1.0` (`masked HF`). Kopya kırıldı (`same_to_TA: oq=%0, random=%0, repeated=%4, shuffled=%7`, `GRPO cf_gain_mean=+1.4803`); ancak `GRPO max_kl=59.32` sıçraması ve `91/100` soruda `128` taşması (`cap128=91`) `TA` skorunu düşürdü.
+- Artefakt yolu: `experiments/abstract-cot-qwen3-4b-v7/report/abstract_cot_v7_report.md`, `.html`, `.pdf` ve `report/figures/*.svg`.
+
 
 

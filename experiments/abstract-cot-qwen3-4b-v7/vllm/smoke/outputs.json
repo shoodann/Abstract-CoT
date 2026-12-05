@@ -1,0 +1,421 @@
+{
+  "created": "2026-12-04T18:20:33.916451+00:00",
+  "files": [
+    {
+      "path": "answers.jsonl",
+      "bytes": 131750,
+      "sha256": "ac4746baf7e89a8df07ba0753dbb0db887d67344c2688d1e4570fdd8a0f47e01"
+    },
+    {
+      "path": "answers.md",
+      "bytes": 29730,
+      "sha256": "aff0a329628bb58b00c1a11d09216d488c06b6edd72d7fcd7a67ad20fff0b406"
+    },
+    {
+      "path": "comparison.json",
+      "bytes": 1766,
+      "sha256": "753d6621e15ef0935eb9df3369c85c66594529afc99dfda50371a229d90f3d4c"
+    },
+    {
+      "path": "complete.json",
+      "bytes": 141,
+      "sha256": "6e302a1ca3523f9c6174c647607a2409cc3a27f7c1012eb8c744fdef2cbd070b"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 4419,
+      "sha256": "a956d6cd82081ce218e6f8eedb83da922aa5c025761d7fa276b4c0e4761f40d0"
+    },
+    {
+      "path": "manual-review.csv",
+      "bytes": 29044,
+      "sha256": "00f7773524f34a147b0939dc3b3ef58b5f4377a4d80e67b70d4b415f416b1e5e"
+    },
+    {
+      "path": "original_direct/answers.jsonl",
+      "bytes": 21213,
+      "sha256": "78d92180ef541039cbdff9e23ddf86631d83ebf74726b0cd599ac05278b24655"
+    },
+    {
+      "path": "original_direct/answers.md",
+      "bytes": 4570,
+      "sha256": "162cc6e3076e853ca60c84b0e85c7092118fa58e8d559af6fe159b4db0f333bf"
+    },
+    {
+      "path": "original_direct/diagnose.stderr.log",
+      "bytes": 160,
+      "sha256": "f9224cf1312782f6ccd435f0b6a70c13b5d4565bbd13898289bdac60b3ea0f91"
+    },
+    {
+      "path": "original_direct/diagnose.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_direct/diagnostics/0000-13b3c7a2ce.pt",
+      "bytes": 9865505,
+      "sha256": "282d98397336ea43e880e7bb5a07cb515d867c21c96cd15b7a7aa13414b6b56e"
+    },
+    {
+      "path": "original_direct/diagnostics/0001-c7aa6a850c.pt",
+      "bytes": 2664993,
+      "sha256": "26f3c6a0b2a63ab1979ef4623c77443dde5bc93e2e021c67201e5bc81c83a46c"
+    },
+    {
+      "path": "original_direct/diagnostics/0002-999352834f.pt",
+      "bytes": 4979745,
+      "sha256": "5497901b590d0fb812e0cf376f3feb7fd21a6559c61da9ec21d15199e12a4e88"
+    },
+    {
+      "path": "original_direct/diagnostics.jsonl",
+      "bytes": 513,
+      "sha256": "37d5fd7a5cf9d635744292a60d50d44b824c2de2683bc5584628c4a160d1e7bd"
+    },
+    {
+      "path": "original_direct/events.jsonl",
+      "bytes": 938,
+      "sha256": "a5f7f4870228de552f1f96caae88f4f4e416b1b18f950ffb1569f3e0e82c1b03"
+    },
+    {
+      "path": "original_direct/gpu.jsonl",
+      "bytes": 15311,
+      "sha256": "84d97159def63dcc451b3c06bedbfc93b38312657ccf5479f66e72445b97b0e0"
+    },
+    {
+      "path": "original_direct/manifest.json",
+      "bytes": 7721,
+      "sha256": "23640f011bf759033c4f222edea7b9e49e367fcb5b4c03411d51c5423c9bada5"
+    },
+    {
+      "path": "original_direct/manual-review.csv",
+      "bytes": 4498,
+      "sha256": "498f8432a364fb24d19fb5ec35effff79a85d6421c1ad9f332d564fcde0f195e"
+    },
+    {
+      "path": "original_direct/summary.json",
+      "bytes": 320,
+      "sha256": "a2aff875d5dce4286b549474800bae5de2db8d6be6ddcf4ed555875f71536c3d"
+    },
+    {
+      "path": "original_direct/worker.stderr.log",
+      "bytes": 1431,
+      "sha256": "f2b5132465b68567d1636e45b3ba7da77fab2ae9f4c07b6cea0cb90b6186d634"
+    },
+    {
+      "path": "original_direct/worker.stdout.log",
+      "bytes": 5637,
+      "sha256": "06c7c9df29ca02973b93043d9c4e27a502399774523537e0e3626c62e00995d4"
+    },
+    {
+      "path": "original_text/answers.jsonl",
+      "bytes": 28718,
+      "sha256": "561f06665edb49953bec53ca4a2be7c6832e66f953fc1203e469297fd6da6b0e"
+    },
+    {
+      "path": "original_text/answers.md",
+      "bytes": 6816,
+      "sha256": "8027cebf751f3d75c522d45f0d84a0d90e2016ab91d1e3ecee10266fea4c1da9"
+    },
+    {
+      "path": "original_text/diagnose.stderr.log",
+      "bytes": 160,
+      "sha256": "f977a57d497d5e0c7ff802d67043f2f3ed1d4862367e43e617afce00287fa8c2"
+    },
+    {
+      "path": "original_text/diagnose.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_text/diagnostics/0000-13b3c7a2ce.pt",
+      "bytes": 12610465,
+      "sha256": "f452156d525018be107c16e0ffd019cfd1d7cab918acffde14c1c4aea65d1140"
+    },
+    {
+      "path": "original_text/diagnostics/0001-c7aa6a850c.pt",
+      "bytes": 5266657,
+      "sha256": "05e00d0953cf7c0512616685ea40d5a14c5b0794178489b6dff7cd0bb92e3207"
+    },
+    {
+      "path": "original_text/diagnostics/0002-999352834f.pt",
+      "bytes": 9588833,
+      "sha256": "224177b7a200ac8529247f49d05c077ed622d262102335710ff9174fc86a5de6"
+    },
+    {
+      "path": "original_text/diagnostics.jsonl",
+      "bytes": 510,
+      "sha256": "28ee21294df0155747f8df066fd94a27e49f68ddbc89410d45fc5eb7f4048450"
+    },
+    {
+      "path": "original_text/events.jsonl",
+      "bytes": 939,
+      "sha256": "865300b827176fd4cdb96d763a84f232d285253f4e67306bdd0e8d4d2c466609"
+    },
+    {
+      "path": "original_text/gpu.jsonl",
+      "bytes": 14030,
+      "sha256": "98ed41299b67138ce89bce92ee0b14a8008d3f25401ee023c36a0fd912ee4845"
+    },
+    {
+      "path": "original_text/manifest.json",
+      "bytes": 7717,
+      "sha256": "083fa11f12016112052a4dd3796e8488b81b9a0c7b49aec806c2c00c39e979ef"
+    },
+    {
+      "path": "original_text/manual-review.csv",
+      "bytes": 6743,
+      "sha256": "67bf8c24d47152f51625e2e7c984a8ff4804dcf9e0b85e17dc47d37ebf501237"
+    },
+    {
+      "path": "original_text/summary.json",
+      "bytes": 320,
+      "sha256": "5bd3c4b602231caf8b5edbba2d541b13e0fe68a3ef6c8f5ae202001ebab3a4cb"
+    },
+    {
+      "path": "original_text/worker.stderr.log",
+      "bytes": 1431,
+      "sha256": "e54590bf70d2b9880717e8fd3fc2b5551479b1ad774af751d27c84fb9653b84b"
+    },
+    {
+      "path": "original_text/worker.stdout.log",
+      "bytes": 5632,
+      "sha256": "2ac8042e7ae0bfb5335a162cf9ee44eff40f682e9e06560780bd9c20556cf507"
+    },
+    {
+      "path": "run.json",
+      "bytes": 4292,
+      "sha256": "e2b90174c6ecee8882bec84a1ed7baf8329979d6db90eb2e39912ea30f48a8a1"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 337,
+      "sha256": "f6fcedbe10dd215897393c717c7dc850004f9ec13f003bd0fac0ba60486cd22e"
+    },
+    {
+      "path": "trained_abstract/answers.jsonl",
+      "bytes": 21290,
+      "sha256": "edb22276615b4eb6c726d5e0059e98921a8336b8be2daaeafc7e826898c525bd"
+    },
+    {
+      "path": "trained_abstract/answers.md",
+      "bytes": 4691,
+      "sha256": "126c8759d852a2bc7efa4fc67af67107d7e2189c1a2c7c5d1c3ec76fd2e61612"
+    },
+    {
+      "path": "trained_abstract/diagnose.stderr.log",
+      "bytes": 248,
+      "sha256": "45d183cc417187044a578a276d2c096298c543fb6aa17b7df1608a6c25f4956c"
+    },
+    {
+      "path": "trained_abstract/diagnose.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trained_abstract/diagnostics/0000-13b3c7a2ce.pt",
+      "bytes": 1354469,
+      "sha256": "63718f725d7b062a6e83505f71a0dfa5aac1e19aeefa65af88bb9a3877b7d33e"
+    },
+    {
+      "path": "trained_abstract/diagnostics/0001-c7aa6a850c.pt",
+      "bytes": 1354469,
+      "sha256": "e80faabe40393234ebed564a02e2de7650fab4b49d653489e8112e77613c0ea0"
+    },
+    {
+      "path": "trained_abstract/diagnostics/0002-999352834f.pt",
+      "bytes": 1385189,
+      "sha256": "0fb4ad6f2e19ea520a66d0d730cb429623e959239d08a425a76ea648782799a7"
+    },
+    {
+      "path": "trained_abstract/diagnostics.jsonl",
+      "bytes": 514,
+      "sha256": "ee9845629d9fed991fb1fe9beaa93f4cdaaa637cecc8444d057d07c5d81b3c29"
+    },
+    {
+      "path": "trained_abstract/events.jsonl",
+      "bytes": 941,
+      "sha256": "7a14ea7e4431fca570e6339b8c26286170dfdf2f0fbb6124ad1a194fa3f2d715"
+    },
+    {
+      "path": "trained_abstract/gpu.jsonl",
+      "bytes": 15835,
+      "sha256": "85f338afc31d4abb4af808fd4466ea92ed82a470ad84e84ff2a24ae5db6f002f"
+    },
+    {
+      "path": "trained_abstract/manifest.json",
+      "bytes": 7785,
+      "sha256": "627bf7257941f09ca788f3fa2a49d388ff133c71e31464fc2f7cc62a77f7aead"
+    },
+    {
+      "path": "trained_abstract/manual-review.csv",
+      "bytes": 4613,
+      "sha256": "58f7c62ba8f0fc254fe07fc950764e12e3ffd4b75d350e33ff2ed6f208c44245"
+    },
+    {
+      "path": "trained_abstract/summary.json",
+      "bytes": 320,
+      "sha256": "dcb7a4ac38585cde00e1c80c800bc9e7a54e9d0741e257322c5d16e71077fa3c"
+    },
+    {
+      "path": "trained_abstract/worker.stderr.log",
+      "bytes": 3151,
+      "sha256": "9d969ea6bba209d0d131b593cd885705e24ffdeedc50af073cb436b5cf2ff2ae"
+    },
+    {
+      "path": "trained_abstract/worker.stdout.log",
+      "bytes": 6077,
+      "sha256": "0315e3b637b6c0a8f33070003ebd0be914482e23be01cf72cafc5398a8af6d20"
+    },
+    {
+      "path": "trained_direct/answers.jsonl",
+      "bytes": 32889,
+      "sha256": "d5cd0f5096926e6634695246aeb499319fa8f80e7c33e4b16815fa40b47ff45b"
+    },
+    {
+      "path": "trained_direct/answers.md",
+      "bytes": 7570,
+      "sha256": "426d5a3aa36ff6f77f7c3f865194c4953a19c9a53ed1a3ca1385c2e341c852e5"
+    },
+    {
+      "path": "trained_direct/diagnose.stderr.log",
+      "bytes": 248,
+      "sha256": "d4748356fcc44af2c9c842f468bc76ac31170e9919fa3e59250d71e541094ac6"
+    },
+    {
+      "path": "trained_direct/diagnose.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trained_direct/diagnostics/0000-13b3c7a2ce.pt",
+      "bytes": 9486497,
+      "sha256": "37191252383e2d928c64e87b50229f8d477e5d14cafce43908f4489a0ae48aa0"
+    },
+    {
+      "path": "trained_direct/diagnostics/0001-c7aa6a850c.pt",
+      "bytes": 4785249,
+      "sha256": "f09ed467424e5a4e64493e03209f0442b52ec00f0cca1095fab26f11f0adf2e7"
+    },
+    {
+      "path": "trained_direct/diagnostics/0002-999352834f.pt",
+      "bytes": 20978337,
+      "sha256": "6d073ae9e342ac023456230269ee98c9fc6303cf49047733bfccd0cd65b4bfe1"
+    },
+    {
+      "path": "trained_direct/diagnostics.jsonl",
+      "bytes": 513,
+      "sha256": "d171506b4ec99f45f8cb23f9717ec72631d1d2ca0a14b46d4f7f863a62209d1f"
+    },
+    {
+      "path": "trained_direct/events.jsonl",
+      "bytes": 942,
+      "sha256": "458d2ef71449a2427daed0ed95b1e98240343d5f044e9796e20a50d72ca14d95"
+    },
+    {
+      "path": "trained_direct/gpu.jsonl",
+      "bytes": 18277,
+      "sha256": "81019598adc6bb674ba69a73fb5ed69de9b33053fff67affaf1c9a8162ce3fea"
+    },
+    {
+      "path": "trained_direct/manifest.json",
+      "bytes": 7781,
+      "sha256": "a9d96f21b5002acb02c699369efc26b73c7559e511f6f735b36d395d996d3144"
+    },
+    {
+      "path": "trained_direct/manual-review.csv",
+      "bytes": 7496,
+      "sha256": "63e02e598487821d1922ebb94fd974889821a8ceacb21a6104cb4f59b4aec364"
+    },
+    {
+      "path": "trained_direct/summary.json",
+      "bytes": 335,
+      "sha256": "69a6801832ca7d9bd56616e0f86109516a30d105318aee1aceeeea1d1cf14220"
+    },
+    {
+      "path": "trained_direct/worker.stderr.log",
+      "bytes": 3151,
+      "sha256": "e404b193ab4901a4909f38a12d8d1623b20598402fdf851f809d4401f68a35f0"
+    },
+    {
+      "path": "trained_direct/worker.stdout.log",
+      "bytes": 5982,
+      "sha256": "38e60a0f44a4252d606618df06d97e4081f507c5adcd5b4cf49e4867f2ed242b"
+    },
+    {
+      "path": "trained_text/answers.jsonl",
+      "bytes": 27640,
+      "sha256": "9ebf2525bfbc7e3acb5b92a2b7acbc4f60c7ab9dcf6c38eab2c4ccd3c34b40ee"
+    },
+    {
+      "path": "trained_text/answers.md",
+      "bytes": 6483,
+      "sha256": "12f31db74550703a6326c0e0c9597d5f1e9ac21bc0f900af5eaec8defba52d5a"
+    },
+    {
+      "path": "trained_text/diagnose.stderr.log",
+      "bytes": 248,
+      "sha256": "03bebf5101893f0fcf1db47e815b12c9276ba037752c1e10137d1281d8a47370"
+    },
+    {
+      "path": "trained_text/diagnose.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trained_text/diagnostics/0000-13b3c7a2ce.pt",
+      "bytes": 11340449,
+      "sha256": "42211bbb5e0cc019d2ab5347f954d99f63c74a160be34c36b5c46ebacefa8b6e"
+    },
+    {
+      "path": "trained_text/diagnostics/0001-c7aa6a850c.pt",
+      "bytes": 4918433,
+      "sha256": "78c4a8710840ebe89519c444e21ae4066b35735a780231fa37c5462183c75f19"
+    },
+    {
+      "path": "trained_text/diagnostics/0002-999352834f.pt",
+      "bytes": 9732257,
+      "sha256": "12ab56385ec9faf0ca702f3c10277621db5eb7fbaeb35193ac6582cdb1ebb2b3"
+    },
+    {
+      "path": "trained_text/diagnostics.jsonl",
+      "bytes": 512,
+      "sha256": "7fd255d9cf855439b639694d25034777916800d12c5134d0519a0c161f176078"
+    },
+    {
+      "path": "trained_text/events.jsonl",
+      "bytes": 940,
+      "sha256": "61f5e4234952f1a26f6ffe52394246e9f79284ec8ef0c5f3e9547d4321ebb9f9"
+    },
+    {
+      "path": "trained_text/gpu.jsonl",
+      "bytes": 17609,
+      "sha256": "52e39141ad3e6840cbc67e5dcfd6dc6950dedab25acc34d0541a025b608614a6"
+    },
+    {
+      "path": "trained_text/manifest.json",
+      "bytes": 7777,
+      "sha256": "c9b19fdf25df1cd42ca3a265ec8099c3c477af309f077cde8d5963a4667ff6a4"
+    },
+    {
+      "path": "trained_text/manual-review.csv",
+      "bytes": 6410,
+      "sha256": "5ce6dd10d87f54fc7e50bdd9c0f693da7acae5e90470bbc178b784755a26adce"
+    },
+    {
+      "path": "trained_text/summary.json",
+      "bytes": 320,
+      "sha256": "ba95a4d17a1e7011742b587f45faf27d6b3c4269f5144b49a0fd4a7d362668f6"
+    },
+    {
+      "path": "trained_text/worker.stderr.log",
+      "bytes": 3151,
+      "sha256": "0c626aae576773833258601c280c031cecd727e25d4c08969558dff99869bc0f"
+    },
+    {
+      "path": "trained_text/worker.stdout.log",
+      "bytes": 5975,
+      "sha256": "38b531b7165921b8fa713b0a9d32ec5c057504705ca103ecbfea339241234443"
+    }
+  ],
+  "note": "Inventory files exclude themselves. Rebuilt after each invocation."
+}

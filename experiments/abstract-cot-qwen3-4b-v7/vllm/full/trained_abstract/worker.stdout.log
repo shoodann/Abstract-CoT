@@ -1,0 +1,128 @@
+INFO 12-04 21:49:58 [model.py:631] Resolved architecture: Qwen3ForCausalLM
+INFO 12-04 21:49:58 [model.py:1745] Using max model len 8192
+INFO 12-04 21:49:59 [scheduler.py:216] Chunked prefill is enabled with max_num_batched_tokens=4096.
+WARNING 12-04 21:49:59 [interface.py:409] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:49:59 [core.py:93] Initializing a V1 LLM engine (v0.11.2) with config: model='/mnt/c/Users/PC_7467/Desktop/LatCom/abstract-cot/Abstract-CoT/experiments/abstract-cot-qwen3-4b-v7/exported-model', speculative_config=None, tokenizer='/mnt/c/Users/PC_7467/Desktop/LatCom/abstract-cot/Abstract-CoT/experiments/abstract-cot-qwen3-4b-v7/exported-model', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=67, served_model_name=/mnt/c/Users/PC_7467/Desktop/LatCom/abstract-cot/Abstract-CoT/experiments/abstract-cot-qwen3-4b-v7/exported-model, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer'], 'compile_mm_encoder': False, 'use_inductor': None, 'compile_sizes': [], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {}, 'max_cudagraph_capture_size': 2, 'local_cache_dir': None}
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:03 [parallel_state.py:1208] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.20.78.3:46539 backend=nccl
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:05 [parallel_state.py:1394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:05 [gpu_model_runner.py:3259] Starting to load model /mnt/c/Users/PC_7467/Desktop/LatCom/abstract-cot/Abstract-CoT/experiments/abstract-cot-qwen3-4b-v7/exported-model...
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:17 [cuda.py:418] Valid backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION']
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:17 [cuda.py:427] Using FLASH_ATTN backend.
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:39 [default_loader.py:314] Loading weights took 21.32 seconds
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:39 [gpu_model_runner.py:3338] Model loading took 7.5552 GiB memory and 33.257287 seconds
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:50 [backends.py:631] Using cache directory: /home/pc_7467/.cache/vllm/torch_compile_cache/ac9c1545e8/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:50 [backends.py:647] Dynamo bytecode transform time: 10.97 s
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:52 [backends.py:210] Directly load the compiled graph(s) for dynamic shape from the cache, took 2.153 s
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:53 [monitor.py:34] torch.compile takes 13.13 s in total
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:54 [gpu_worker.py:359] Available KV cache memory: 17.59 GiB
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:54 [kv_cache_utils.py:1229] GPU KV cache size: 128,112 tokens
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:54 [kv_cache_utils.py:1234] Maximum concurrency for 8,192 tokens per request: 15.64x
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:55 [gpu_model_runner.py:4244] Graph capturing finished in 1 secs, took 0.05 GiB
+[1;36m(EngineCore_DP0 pid=1786)[0;0m INFO 12-04 21:50:55 [core.py:250] init engine (profile, create kv cache, warmup model) took 16.19 seconds
+WARNING 12-04 21:50:56 [async_llm.py:288] Processor has been moved under OpenAIServing and will be removed from AsyncLLM in v0.13.
+[saved vLLM] trained_abstract 1/100 | 1.01s | 132 tokens
+[saved vLLM] trained_abstract 2/100 | 1.00s | 132 tokens
+[saved vLLM] trained_abstract 3/100 | 1.01s | 135 tokens
+[saved vLLM] trained_abstract 4/100 | 0.98s | 130 tokens
+[saved vLLM] trained_abstract 5/100 | 1.03s | 138 tokens
+[saved vLLM] trained_abstract 6/100 | 1.03s | 138 tokens
+[saved vLLM] trained_abstract 7/100 | 1.06s | 133 tokens
+[saved vLLM] trained_abstract 8/100 | 1.02s | 134 tokens
+[saved vLLM] trained_abstract 9/100 | 1.04s | 131 tokens
+[saved vLLM] trained_abstract 10/100 | 1.02s | 131 tokens
+[saved vLLM] trained_abstract 11/100 | 1.01s | 135 tokens
+[saved vLLM] trained_abstract 12/100 | 1.05s | 141 tokens
+[saved vLLM] trained_abstract 13/100 | 1.04s | 141 tokens
+[saved vLLM] trained_abstract 14/100 | 0.37s | 43 tokens
+[saved vLLM] trained_abstract 15/100 | 0.98s | 132 tokens
+[saved vLLM] trained_abstract 16/100 | 0.97s | 131 tokens
+[saved vLLM] trained_abstract 17/100 | 1.03s | 138 tokens
+[saved vLLM] trained_abstract 18/100 | 1.00s | 134 tokens
+[saved vLLM] trained_abstract 19/100 | 1.06s | 131 tokens
+[saved vLLM] trained_abstract 20/100 | 1.37s | 177 tokens
+[saved vLLM] trained_abstract 21/100 | 0.75s | 97 tokens
+[saved vLLM] trained_abstract 22/100 | 1.01s | 134 tokens
+[saved vLLM] trained_abstract 23/100 | 0.58s | 74 tokens
+[saved vLLM] trained_abstract 24/100 | 0.99s | 132 tokens
+[saved vLLM] trained_abstract 25/100 | 1.03s | 138 tokens
+[saved vLLM] trained_abstract 26/100 | 0.98s | 132 tokens
+[saved vLLM] trained_abstract 27/100 | 1.01s | 134 tokens
+[saved vLLM] trained_abstract 28/100 | 15.54s | 2176 tokens
+[saved vLLM] trained_abstract 29/100 | 15.44s | 2176 tokens
+[saved vLLM] trained_abstract 30/100 | 15.65s | 2176 tokens
+[saved vLLM] trained_abstract 31/100 | 0.99s | 133 tokens
+[saved vLLM] trained_abstract 32/100 | 1.01s | 135 tokens
+[saved vLLM] trained_abstract 33/100 | 1.05s | 141 tokens
+[saved vLLM] trained_abstract 34/100 | 1.00s | 134 tokens
+[saved vLLM] trained_abstract 35/100 | 1.08s | 137 tokens
+[saved vLLM] trained_abstract 36/100 | 0.95s | 118 tokens
+[saved vLLM] trained_abstract 37/100 | 1.01s | 132 tokens
+[saved vLLM] trained_abstract 38/100 | 1.00s | 134 tokens
+[saved vLLM] trained_abstract 39/100 | 0.99s | 132 tokens
+[saved vLLM] trained_abstract 40/100 | 0.98s | 130 tokens
+[saved vLLM] trained_abstract 41/100 | 1.01s | 134 tokens
+[saved vLLM] trained_abstract 42/100 | 1.06s | 140 tokens
+[saved vLLM] trained_abstract 43/100 | 1.17s | 158 tokens
+[saved vLLM] trained_abstract 44/100 | 1.07s | 140 tokens
+[saved vLLM] trained_abstract 45/100 | 1.29s | 164 tokens
+[saved vLLM] trained_abstract 46/100 | 1.01s | 130 tokens
+[saved vLLM] trained_abstract 47/100 | 1.17s | 157 tokens
+[saved vLLM] trained_abstract 48/100 | 1.02s | 136 tokens
+[saved vLLM] trained_abstract 49/100 | 0.97s | 130 tokens
+[saved vLLM] trained_abstract 50/100 | 0.98s | 131 tokens
+[saved vLLM] trained_abstract 51/100 | 1.11s | 148 tokens
+[saved vLLM] trained_abstract 52/100 | 0.99s | 132 tokens
+[saved vLLM] trained_abstract 53/100 | 0.99s | 132 tokens
+[saved vLLM] trained_abstract 54/100 | 2.90s | 386 tokens
+[saved vLLM] trained_abstract 55/100 | 0.99s | 130 tokens
+[saved vLLM] trained_abstract 56/100 | 0.98s | 132 tokens
+[saved vLLM] trained_abstract 57/100 | 1.14s | 153 tokens
+[saved vLLM] trained_abstract 58/100 | 1.01s | 134 tokens
+[saved vLLM] trained_abstract 59/100 | 1.02s | 137 tokens
+[saved vLLM] trained_abstract 60/100 | 0.99s | 132 tokens
+[saved vLLM] trained_abstract 61/100 | 1.07s | 133 tokens
+[saved vLLM] trained_abstract 62/100 | 15.61s | 2176 tokens
+[saved vLLM] trained_abstract 63/100 | 1.05s | 139 tokens
+[saved vLLM] trained_abstract 64/100 | 0.99s | 132 tokens
+[saved vLLM] trained_abstract 65/100 | 0.99s | 133 tokens
+[saved vLLM] trained_abstract 66/100 | 1.08s | 146 tokens
+[saved vLLM] trained_abstract 67/100 | 1.07s | 137 tokens
+[saved vLLM] trained_abstract 68/100 | 1.10s | 130 tokens
+[saved vLLM] trained_abstract 69/100 | 0.92s | 121 tokens
+[saved vLLM] trained_abstract 70/100 | 1.00s | 135 tokens
+[saved vLLM] trained_abstract 71/100 | 1.00s | 134 tokens
+[saved vLLM] trained_abstract 72/100 | 0.98s | 132 tokens
+[saved vLLM] trained_abstract 73/100 | 0.99s | 133 tokens
+[saved vLLM] trained_abstract 74/100 | 1.03s | 139 tokens
+[saved vLLM] trained_abstract 75/100 | 1.08s | 145 tokens
+[saved vLLM] trained_abstract 76/100 | 1.38s | 184 tokens
+[saved vLLM] trained_abstract 77/100 | 1.21s | 152 tokens
+[saved vLLM] trained_abstract 78/100 | 1.06s | 139 tokens
+[saved vLLM] trained_abstract 79/100 | 1.04s | 138 tokens
+[saved vLLM] trained_abstract 80/100 | 0.99s | 132 tokens
+[saved vLLM] trained_abstract 81/100 | 0.98s | 131 tokens
+[saved vLLM] trained_abstract 82/100 | 1.03s | 140 tokens
+[saved vLLM] trained_abstract 83/100 | 1.17s | 158 tokens
+[saved vLLM] trained_abstract 84/100 | 0.99s | 130 tokens
+[saved vLLM] trained_abstract 85/100 | 0.99s | 132 tokens
+[saved vLLM] trained_abstract 86/100 | 1.07s | 135 tokens
+[saved vLLM] trained_abstract 87/100 | 0.32s | 33 tokens
+[saved vLLM] trained_abstract 88/100 | 1.50s | 175 tokens
+[saved vLLM] trained_abstract 89/100 | 1.02s | 133 tokens
+[saved vLLM] trained_abstract 90/100 | 1.07s | 141 tokens
+[saved vLLM] trained_abstract 91/100 | 1.04s | 139 tokens
+[saved vLLM] trained_abstract 92/100 | 1.36s | 185 tokens
+[saved vLLM] trained_abstract 93/100 | 1.01s | 134 tokens
+[saved vLLM] trained_abstract 94/100 | 0.91s | 121 tokens
+[saved vLLM] trained_abstract 95/100 | 1.00s | 130 tokens
+[saved vLLM] trained_abstract 96/100 | 0.64s | 77 tokens
+[saved vLLM] trained_abstract 97/100 | 1.06s | 133 tokens
+[saved vLLM] trained_abstract 98/100 | 1.06s | 143 tokens
+[saved vLLM] trained_abstract 99/100 | 1.05s | 141 tokens
+[saved vLLM] trained_abstract 100/100 | 0.79s | 104 tokens

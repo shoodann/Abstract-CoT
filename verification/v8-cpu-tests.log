@@ -1,0 +1,29 @@
+test_exact_policy_rejects_sampling_mismatch (test_v8_protocol.ProtocolRepairTests.test_exact_policy_rejects_sampling_mismatch) ... ok
+test_hf_evaluate_imports_both_mask_helpers (test_v8_protocol.ProtocolRepairTests.test_hf_evaluate_imports_both_mask_helpers) ... ok
+[full original_direct] 1/1 | q
+[saved] original_direct | 0.0s | abstract=0 answer=1 | C:\Users\PC_421~3\AppData\Local\Temp\tmpeza8u757\1\answers.jsonl
+[full original_text] 1/1 | q
+[saved] original_text | 0.0s | abstract=0 answer=1 | C:\Users\PC_421~3\AppData\Local\Temp\tmpeza8u757\1\answers.jsonl
+[full trained_abstract] 1/1 | q
+[saved] trained_abstract | 0.0s | abstract=1 answer=1 | C:\Users\PC_421~3\AppData\Local\Temp\tmpeza8u757\1\answers.jsonl
+[full trained_direct] 1/1 | q
+[saved] trained_direct | 0.0s | abstract=0 answer=1 | C:\Users\PC_421~3\AppData\Local\Temp\tmpeza8u757\1\answers.jsonl
+[full trained_text] 1/1 | q
+[saved] trained_text | 0.0s | abstract=0 answer=1 | C:\Users\PC_421~3\AppData\Local\Temp\tmpeza8u757\1\answers.jsonl
+[reference cache] Reused original_direct: 1 answers; stored timings are from the original reference run.
+[reference cache] Reused original_text: 1 answers; stored timings are from the original reference run.
+[full trained_abstract] 1/1 | q
+[saved] trained_abstract | 0.0s | abstract=1 answer=1 | C:\Users\PC_421~3\AppData\Local\Temp\tmpeza8u757\2\answers.jsonl
+[full trained_direct] 1/1 | q
+[saved] trained_direct | 0.0s | abstract=0 answer=1 | C:\Users\PC_421~3\AppData\Local\Temp\tmpeza8u757\2\answers.jsonl
+[full trained_text] 1/1 | q
+[saved] trained_text | 0.0s | abstract=0 answer=1 | C:\Users\PC_421~3\AppData\Local\Temp\tmpeza8u757\2\answers.jsonl
+test_hf_full_runs_five_conditions_and_reuses_references (test_v8_protocol.ProtocolRepairTests.test_hf_full_runs_five_conditions_and_reuses_references) ... ok
+test_judge_keeps_every_character_and_reference (test_v8_protocol.ProtocolRepairTests.test_judge_keeps_every_character_and_reference) ... ok
+test_real_judge_client_records_full_payload_without_secret (test_v8_protocol.ProtocolRepairTests.test_real_judge_client_records_full_payload_without_secret) ... ok
+test_reference_cache_rejects_incomplete_and_tampered (test_v8_protocol.ProtocolRepairTests.test_reference_cache_rejects_incomplete_and_tampered) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.176s
+
+OK

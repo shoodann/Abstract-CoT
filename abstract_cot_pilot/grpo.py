@@ -15,6 +15,16 @@ from .protocol import ABSTRACT, ANSWER, END, PROMPT, append_jsonl, code_names, w
 from .verifier import verify_math_answer
 
 
+def validate_sampling_contract(cfg):
+    """Require rollout sampling to match the raw constrained policy scored by GRPO."""
+    expected = {'grpo_temp_abstract': 1.0, 'grpo_temp_answer': 1.0,
+                'grpo_repetition_penalty': 1.0, 'grpo_frequency_penalty': 0.0,
+                'grpo_no_repeat_ngram_size': 0}
+    for key, value in expected.items():
+        if cfg.get(key) != value:
+            raise ValueError(f'Exact GRPO policy requires {key}={value}; got {cfg.get(key)}')
+
+
 def _trainable_state(model):
     return [(name, param) for name, param in model.named_parameters() if param.requires_grad]
 
@@ -125,9 +135,9 @@ def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begi
         batch_size=group_size, sample=True, seeds=seeds,
         min_tokens=int(cfg.get('min_grpo_abstract_tokens', 0)),
         temperature=float(cfg.get('grpo_temp_abstract', 0.9)),
-        repetition_penalty=float(cfg.get('abstract_repetition_penalty', 1.0)),
-        frequency_penalty=float(cfg.get('abstract_frequency_penalty', 0.0)),
-        no_repeat_ngram_size=int(cfg.get('abstract_no_repeat_ngram_size', 0)),
+        repetition_penalty=float(cfg.get('grpo_repetition_penalty', cfg.get('abstract_repetition_penalty', 1.0))),
+        frequency_penalty=float(cfg.get('grpo_frequency_penalty', cfg.get('abstract_frequency_penalty', 0.0))),
+        no_repeat_ngram_size=int(cfg.get('grpo_no_repeat_ngram_size', cfg.get('abstract_no_repeat_ngram_size', 0))),
     )
     rollouts = []
     empty_penalty = float(cfg.get('grpo_empty_penalty', 0.25))
@@ -179,6 +189,8 @@ def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begi
                 llm_scores, judge_meta = score_group_with_groq(
                     row['problem'], row.get('solution', ''), row['gold'], rollouts, cfg, request_fn=request_fn,
                 )
+        if cfg.get('grpo_require_full_judge', False) and llm_scores is None:
+            raise RuntimeError(f'Full-evidence judge failed; no reward update applied: {judge_meta}')
         for g, r in enumerate(rollouts):
             sc = llm_scores[g] if llm_scores is not None else None
             r['judge_score'] = sc
@@ -315,6 +327,8 @@ def smoke_grpo_step(model, embedding, tokenizer, row, cfg):
 
 def run_grpo(model, embedding, tokenizer, train_rows, cfg, root, state, checkpoint_fn, validate_fn, resume_optimizer=False):
     """Run resumable constrained on-policy GRPO RL stage and save final checkpoint."""
+    if cfg.get('grpo_exact_policy', False):
+        validate_sampling_contract(cfg)
     root = Path(root)
     ref_path = root / 'grpo-ref.pt'
     named_params = _trainable_state(model)

@@ -134,3 +134,13 @@ Artefakt yolu:
 - V7’de metinsel becerinin toparlanması ile abstract kanalın yararlı olması ayrıldı; sayı maskesinin dolaylı yolları ve RL politikası uyumsuzluğu raporlandı.
 - Yeni GPU koşusu açılmadı, deney kodu değiştirilmedi. CPU testlerinde Windows açık dosya temizliği ERROR’ları saklandı; bağımsız küçük maske kontrolü geçti.
 - Çıktılar: `output/pdf/` ve `reports/project-xray-20261205/`.
+
+
+## 2026-12-05 — V8 protokol onarımı (henüz GPU sonucu yok)
+
+Tam hakem kanıtı, istek/yanıt arşivi, HF-only ana koşullar, maskeli eval importu,
+GRPO örnekleme/puanlama eşliği, referans cache ve kararlılık tanısı eklendi.
+V7 kayıp ağırlıkları korunuyor; kararlılık için yeni eğitim kaybı eklenmedi.
+GPU eğitimini kullanıcı çalıştıracak. Ayrıntı: docs/experiment-v8.md.
+
+Doğrulama: 6/6 yeni CPU regresyon testi ve Python AST sözdizimi kontrolü geçti; GPU smoke bekleniyor.

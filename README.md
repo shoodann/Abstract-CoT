@@ -3,6 +3,13 @@
 Bu bağımsız proje, **Abstract-CoT mekanizmasının küçük bir LoRA deneyiyle öğrenilip öğrenilemediğini** sınar. LatentMAS koduna veya ortamına bağlı değildir. Pilot-002’den v7’ye GPU eğitimleri ve değerlendirmeler tamamlanmıştır; v6.5 yeni eğitim içermeyen bir teşhis çalışmasıdır.
 
 
+## Sonraki deney: V8 / yalnız HF
+
+**[Kurulum, smoke, full ve tanı komutları](docs/experiment-v8.md).** V8 dalında
+`run.py full` kullanılır; vLLM komutları bu protokolün ana değerlendirmesi değildir.
+Tam hakem girdisi, ödül istek arşivi ve uyumlu HF baseline önbelleği eklendi.
+GPU eğitimi kullanıcı tarafından smoke sonrasında başlatılacaktır.
+
 ## Güncel araştırma kesiti: v7 ve iki eşlenmiş rapor
 
 `experiment-v7`, sonuç commit’i `63118cc` korunarak `main` dalına birleştirildi.

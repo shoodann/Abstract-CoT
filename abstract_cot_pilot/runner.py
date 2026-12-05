@@ -555,7 +555,7 @@ def train(config, root, microbatch=None):
 
 def evaluate(config, root, smoke_mode=False, interventions=False):
     import torch
-    from .modeling import decode, load_model, prompt_ids
+    from .modeling import blocked_prompt_indices, decode, decode_masked_answer, load_model, prompt_ids
     assert_smoke(config, root)
     manifest = prepare(config, root)
     cfg = manifest['resolved_config']
@@ -576,6 +576,9 @@ def evaluate(config, root, smoke_mode=False, interventions=False):
     output = root/('interventions.jsonl' if interventions else 'answers.jsonl')
     completed = {(r['condition'], r['id']) for r in read_jsonl(output)}
     conditions = ('shuffled', 'random', 'other_question', 'repeated') if interventions else CONDITIONS
+    from .reference_cache import reference_key, load_reference, save_reference
+    reference_environment = dict(environment(), cuda=torch.version.cuda,
+        gpu=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None)
     trained = None
     model = None
     original_limit = manifest['original_vocab_size']
@@ -584,6 +587,18 @@ def evaluate(config, root, smoke_mode=False, interventions=False):
     abstract_rows = {(r['id']): r for r in read_jsonl(root/'answers.jsonl') if r['condition'] == 'trained_abstract'}
     for condition in conditions:
         if all((condition, row['id']) in completed for row in test):
+            continue
+        cache_key = reference_key(manifest, test, condition, reference_environment) if condition.startswith('original') and cfg.get('reuse_hf_references', False) else None
+        cache_dir = ROOT / 'experiments' / 'hf-reference-cache'
+        cached = load_reference(cache_dir, cache_key, test, condition) if cache_key else None
+        if cached is not None:
+            for record in cached:
+                if (condition, record['id']) not in completed:
+                    cached_record = dict(record, reference_cache_hit=True, timing_origin='cached_reference_run')
+                    if 'diagnostic' in cached_record:
+                        cached_record['cached_diagnostic_path'] = cached_record.pop('diagnostic')
+                    append_jsonl(output, cached_record)
+            print(f'[reference cache] Reused {condition}: {len(cached)} answers; stored timings are from the original reference run.', flush=True)
             continue
         needs_adapter = not condition.startswith('original')
         if model is None or needs_adapter != trained:
@@ -681,7 +696,7 @@ def evaluate(config, root, smoke_mode=False, interventions=False):
                     code_prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT)+[begin]
                     code_hidden = replay_predictors(model, code_prefix, codes)
                 record['diagnostic_seconds'] = time.perf_counter()-diagnostic_start
-                record['diagnostic_method'] = 'post-timing teacher-forced replay; not cached online states'
+                record['diagnostic_method'] = 'post-timing causal replay; not masked-answer states or cached online states'
                 diagnostic = root/'diagnostics'/f'{condition}-{index:03d}.pt'
                 diagnostic.parent.mkdir(exist_ok=True)
                 torch.save({'answer_last_layer_states_fp32': torch.stack(hidden) if hidden else None, 'answer_ids': tokens,
@@ -691,7 +706,10 @@ def evaluate(config, root, smoke_mode=False, interventions=False):
                 record['diagnostic'] = str(diagnostic.relative_to(root))
             append_jsonl(output, record)
             print(f"[saved] {condition} | {elapsed:.1f}s | abstract={len(codes)} answer={len(tokens)} | {output}", flush=True)
-    export(root)
+        if cache_key:
+            save_reference(cache_dir, cache_key, [dict(r, reference_source_root=str(root.resolve())) for r in read_jsonl(output) if r['condition'] == condition], test, condition)
+    if cfg.get('export_after_hf_evaluation', True):
+        export(root)
     final = read_jsonl(output)
     expected = {(condition, row['id']) for condition in conditions for row in test}
     actual = {(r['condition'], r['id']) for r in final}

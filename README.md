@@ -1,10 +1,35 @@
 # Abstract-CoT — Qwen3-4B LoRA pilotu
 
-Bu bağımsız proje, **Abstract-CoT warm-up mekanizmasının küçük bir LoRA deneyiyle öğrenilip öğrenilemediğini** sınar. LatentMAS koduna veya ortamına bağlı değildir. Henüz bu projeyle Qwen3-4B eğitimi ya da başarı ölçümü yapılmadı; hazırlanan kod ve CPU testleri, 5090 üzerinde yapılacak GPU smoke testinden ayrıdır.
+Bu bağımsız proje, **Abstract-CoT mekanizmasının küçük bir LoRA deneyiyle öğrenilip öğrenilemediğini** sınar. LatentMAS koduna veya ortamına bağlı değildir. Pilot-002’den v7’ye GPU eğitimleri ve değerlendirmeler tamamlanmıştır; v6.5 yeni eğitim içermeyen bir teşhis çalışmasıdır.
+
+
+## Güncel araştırma kesiti: v7 ve iki eşlenmiş rapor
+
+`experiment-v7`, sonuç commit’i `63118cc` korunarak `main` dalına birleştirildi.
+5 Aralık 2026 tarihli raporlar ilk hazırlık commitlerinden son değerlendirmeye kadar
+yöntemleri, matematiği, kod yollarını, gerçek cevap örneklerini ve geçerlilik risklerini inceler.
+İki rapor **aynı 16 bölüm numarasını** kullanır:
+
+- [Teknik PDF](output/pdf/abstract-cot-proje-rontgeni-teknik-20261205.pdf)
+- [Sezgisel PDF](output/pdf/abstract-cot-proje-rontgeni-sezgisel-20261205.pdf)
+- [Kanıt paketi ve yeniden üretim](reports/project-xray-20261205/README.md)
+
+V7’de kayıtlı vLLM doğrulukları: original_text **79/100**, trained_text **71/100**,
+trained_direct **70/100**, original_direct **68/100**, trained_abstract **7/100**.
+Maskeli HF abstract değerlendirmesi ayrı protokolde **1/100** otomatik puan verir.
+Normal metinsel beceri belirgin toparlanmıştır; yararlı ve daha verimli bir abstract kanal henüz gösterilmemiştir.
+Puanlama kökeni ve açık uygulama riskleri raporların 1 ve 15. bölümlerindedir.
+
+**Aşağıdaki ilk pilot talimatlarının bazı örnek sayısı/bütçe açıklamaları tarihseldir.**
+Güncel `config.json` v7 için 2.600 train / 100 validation / 100 test, beş ana koşul,
+128 abstract adımı, 2.048 cevap ve 4.096 text token bütçesi tanımlar; GRPO aktiftir.
+Bu raporlama güncellemesi deney algoritmasını veya geçmiş sonuç dosyalarını değiştirmez.
+Yeni GPU koşusundan önce özellikle maskeli değerlendirme yolunun ve RL örnekleme/puanlama eşliğinin
+teknik raporda belirtilen açık risklerini ele alın.
 
 ## Güncel akış: eğitim HF, inference vLLM
 
-**`infer.py` artık varsayılan olarak vLLM kullanır.** Dört koşullu ana değerlendirme `vllm_run.py full` komutudur. `run.py full` ve `infer.py --backend hf` yalnız HF referans yollarıdır. Yerel CPU testleri geçmiştir; gerçek vLLM/CUDA koşusu bu bilgisayarda çalıştırılmamıştır.
+**`infer.py` artık varsayılan olarak vLLM kullanır.** Güncel beş koşullu ana değerlendirme `vllm_run.py full` komutudur. `run.py full` ve `infer.py --backend hf` yalnız HF referans yollarıdır. Yerel CPU testleri geçmiştir; gerçek vLLM/CUDA koşusu bu bilgisayarda çalıştırılmamıştır.
 
 Eğitim ortamında önce teknik smoke, warm-up ve birleşik model export yapılır:
 
@@ -41,7 +66,7 @@ python vllm_run.py smoke
 python vllm_run.py full
 ```
 
-Smoke ilk **3 sabit soruda dört koşulu**, toplam 12 cevabı çalıştırır. Bu bir eğitim değildir. Full aynı 25 test sorusunun dört koşulunu, toplam 100 cevabı çalıştırır. Full öncesinde aynı kod/model/veri/ortam/engine ayarlarıyla tamamlanmış smoke aranır. Modelin doğru cevap vermesi PASS şartı değildir; beklenen gözlemlerin, token kısıtlarının ve kayıtların tamamlanması şarttır. Her koşul ayrı vLLM sürecinde çalışır; shutdown ve süreç bitişi sonrasında sonraki koşula geçilir. Yarım kalınca aynı komut tamamlanmış soru/koşulları atlar; bitmemiş cevabı baştan üretir.
+Güncel smoke ilk **3 sabit soruda beş koşulu**, toplam 15 cevabı çalıştırır. Bu bir eğitim değildir. Full aynı 100 test sorusunun beş koşulunu, toplam 500 cevabı çalıştırır. İlk pilotta bunlar dört koşul / 25 soru idi. Full öncesinde aynı kod/model/veri/ortam/engine ayarlarıyla tamamlanmış smoke aranır. Modelin doğru cevap vermesi PASS şartı değildir; beklenen gözlemlerin, token kısıtlarının ve kayıtların tamamlanması şarttır. Her koşul ayrı vLLM sürecinde çalışır; shutdown ve süreç bitişi sonrasında sonraki koşula geçilir. Yarım kalınca aynı komut tamamlanmış soru/koşulları atlar; bitmemiş cevabı baştan üretir.
 
 Varsayılanlar: BF16, tek GPU, CUDA Graph açık, chunked prefill açık, prefill bütçesi 4096, `max_model_len=8192`, eşzamanlı soru sayısı 1 ve GPU bellek oranı 0.8. Bu oran 32 GB kartta yaklaşık 25.6 GB engine bütçesi demektir; toplam sistem VRAM kullanımına kesin üst sınır değildir. Prefix cache, soruların geçmiş sırasına göre cache-hit avantajı almaması için kapalıdır. Yeni sorular eski sorunun semantik KV bağlamını almaz.
 
@@ -93,7 +118,7 @@ Warm-up iki bölümü sırayla tekrarlar:
 
 Varsayılan iki tur, her alt aşamada bir epoch, ayrık dört eğitim dilimi ve toplam 1.000 eğitim örneğidir. Loss, abstract kodların ve cevap/EOS hedeflerinin standart kaydırılmış cross-entropy ortalamasıdır; soru ve verbal çözüm loss hedefi değildir. `<beginabstract>` loss dışındadır; `<endabstract>` yeni `supervise_end: true` seçeneğiyle hedef olarak öğretilir. Bu yerel hedef değişikliği inceleme belgesinde açıklanır. İlk cevabı tahmin eden `<endabstract>` konumu da verbal çözümü doğrudan göremez: causal loss kaydırması nedeniyle bu sınırı ayrıca kapatıyoruz.
 
-**Bu, makalenin tam replikasyonu değildir:** Tam fine-tuning yerine LoRA; Dolci yerine MATH çözümleri; azaltılmış warm-up ve veri kullanılır. GRPO/RL yoktur. Berty'nin resmî olmayan uygulaması yöntem/kod referansıdır; bu klasör onun fork'u değildir. Kapanış öğretilmesine rağmen model 128 sınırına kadar kod üretebilir; zorunlu kapanış açıkça kaydedilir. Başarılı kod çalışması, abstract dilin faydalı öğrenildiği anlamına gelmez.
+**Bu, makalenin tam replikasyonu değildir:** Tam fine-tuning yerine LoRA; Dolci yerine MATH çözümleri; azaltılmış warm-up ve veri kullanılır. İlk pilotta GRPO/RL yoktu; v2’den itibaren eklenmiştir. Berty'nin resmî olmayan uygulaması yöntem/kod referansıdır; bu klasör onun fork'u değildir. Kapanış öğretilmesine rağmen model 128 sınırına kadar kod üretebilir; zorunlu kapanış açıkça kaydedilir. Başarılı kod çalışması, abstract dilin faydalı öğrenildiği anlamına gelmez.
 
 ## Veri ve dört koşul
 

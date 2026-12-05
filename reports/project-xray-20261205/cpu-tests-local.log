@@ -1,0 +1,464 @@
+test_balanced_loss_weights_answer_and_abstract (test_grpo.GrpoAndProtocolV2Tests.test_balanced_loss_weights_answer_and_abstract) ... ERROR
+test_begin_segment_blocks_empty_cot_leak (test_grpo.GrpoAndProtocolV2Tests.test_begin_segment_blocks_empty_cot_leak) ... ok
+test_decode_batch_min_tokens_and_constrained_log_probs (test_grpo.GrpoAndProtocolV2Tests.test_decode_batch_min_tokens_and_constrained_log_probs) ... ERROR
+test_grpo_kl_zero_and_checkpoint_resume (test_grpo.GrpoAndProtocolV2Tests.test_grpo_kl_zero_and_checkpoint_resume) ... C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\.venv-directml\Lib\site-packages\torch\utils\checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+[grpo 1/2] r=0.00 ok=0/2 empty=0/2 abs=4.0 uniq=4.0 kl=0.0000 SKIP gpu=0.0s judge=0.0s
+[checkpoint] Saved: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpvq77lmbp\checkpoints\update-0000003-phase-02
+[grpo 2/2] r=0.00 ok=0/2 empty=0/2 abs=4.0 uniq=4.0 kl=0.0000 SKIP gpu=0.0s judge=0.0s
+[validation phase 3] 1/1 | answer loss=5.6905 | abs=4 ok=False
+[checkpoint] Saved: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpvq77lmbp\checkpoints\update-0000004-phase-03
+ERROR
+test_random_codes_scale_and_minimum (test_grpo.GrpoAndProtocolV2Tests.test_random_codes_scale_and_minimum) ... ok
+test_duplicate_question_ids_rejected (test_inference.InferenceTests.test_duplicate_question_ids_rejected) ... ok
+[inference] Checkpoint: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpfszp0923\checkpoints\final
+[inference] Output: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpfszp0923\out
+[inference] 1/1 one � direct
+[saved] 0.00s | tokens=2
+42
+[inference] 1/1 one � abstract
+[saved] 0.00s | tokens=4
+42
+[inventory] C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpfszp0923\out\outputs.md
+[inference] Checkpoint: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpfszp0923\checkpoints\final
+[inference] Output: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpfszp0923\out
+[resume] All requested answers already exist.
+[inventory] C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpfszp0923\out\outputs.md
+test_inference_resume_and_inventory_without_gpu (test_inference.InferenceTests.test_inference_resume_and_inventory_without_gpu) ... ok
+test_profile_selection_excludes_oom_and_low_headroom (test_integration.MaskTests.test_profile_selection_excludes_oom_and_low_headroom) ... ok
+test_vectorized_mask_matches_edge_contract (test_integration.MaskTests.test_vectorized_mask_matches_edge_contract) ... ok
+PASS first-answer query cannot directly read CoT: {'layer1_end_delta': 0.0}
+PASS abstract query reads CoT: {'layer1_abstract_delta': 0.019935712218284607}
+PASS CoT reaches answer boundary indirectly: {'final_end_delta': 0.20463550090789795}
+PASS future gold does not leak: {'future_delta': 0.0}
+PASS empty abstract blocks CoT leak through begin: {'empty_final_end_delta': 0.0}
+[checkpoint] Saved: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmp75szed7i\run\checkpoints\update-0000001-phase-00
+test_real_mask_gradients_and_lora_roundtrip (test_integration.QwenIntegrationTests.test_real_mask_gradients_and_lora_roundtrip) ... ok
+test_greedy_decode_caches_and_stops (test_modeling.RowTests.test_greedy_decode_caches_and_stops) ... ok
+test_rows_are_tied_and_base_frozen (test_modeling.RowTests.test_rows_are_tied_and_base_frozen) ... ok
+test_timer_closes_before_diagnostics_and_no_per_token_sync (test_modeling.RowTests.test_timer_closes_before_diagnostics_and_no_per_token_sync) ... ok
+test_alphabet (test_protocol.ProtocolTests.test_alphabet) ... ok
+test_append_does_not_read_entire_file (test_protocol.ProtocolTests.test_append_does_not_read_entire_file) ... ok
+test_first_answer_boundary (test_protocol.ProtocolTests.test_first_answer_boundary) ... ok
+test_insufficient_data_is_error (test_protocol.ProtocolTests.test_insufficient_data_is_error) ... ok
+test_loss_mask (test_protocol.ProtocolTests.test_loss_mask) ... ok
+test_nested_gold (test_protocol.ProtocolTests.test_nested_gold) ... ok
+test_only_end_delimiter_is_supervised (test_protocol.ProtocolTests.test_only_end_delimiter_is_supervised) ... ok
+test_random_initialization (test_protocol.ProtocolTests.test_random_initialization) ... ok
+test_splits (test_protocol.ProtocolTests.test_splits) ... ok
+test_torn_jsonl (test_protocol.ProtocolTests.test_torn_jsonl) ... ok
+test_torn_utf8_trailing_record (test_protocol.ProtocolTests.test_torn_utf8_trailing_record) ... ok
+test_valid_unterminated_jsonl (test_protocol.ProtocolTests.test_valid_unterminated_jsonl) ... ok
+[train] Parameters: {'total': 32384, 'trainable': 4160, 'token_rows': 2112, 'lora': 2048}. Staged disjoint training subsets; no test-driven filtering.
+[trace phase 1/4] 1/2
+[train phase 1/4] 2/2 | loss=5.7226 | update=0.0s | phase ETA~0.0min
+[checkpoint] Saved: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpgojbh3yb\checkpoints\update-0000001-phase-00
+[train] Parameters: {'total': 32384, 'trainable': 4160, 'token_rows': 2112, 'lora': 2048}. Staged disjoint training subsets; no test-driven filtering.
+[validation phase 1] 1/1 | answer loss=5.7492
+[checkpoint] Saved: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpgojbh3yb\checkpoints\update-0000001-phase-01
+[trace phase 2/4] 1/2
+[train phase 2/4] 2/2 | loss=5.7141 | update=0.0s | phase ETA~0.0min
+[checkpoint] Saved: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpgojbh3yb\checkpoints\update-0000002-phase-01
+[validation phase 2] 1/1 | answer loss=5.7375
+[checkpoint] Saved: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpgojbh3yb\checkpoints\update-0000002-phase-02
+[trace phase 3/4] 1/2
+[train phase 3/4] 2/2 | loss=5.7412 | update=0.0s | phase ETA~0.0min
+[checkpoint] Saved: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpgojbh3yb\checkpoints\update-0000003-phase-02
+[validation phase 3] 1/1 | answer loss=5.7265
+[checkpoint] Saved: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpgojbh3yb\checkpoints\update-0000003-phase-03
+[trace phase 4/4] 1/2
+[train phase 4/4] 2/2 | loss=5.7095 | update=0.0s | phase ETA~0.0min
+[checkpoint] Saved: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpgojbh3yb\checkpoints\update-0000004-phase-03
+[validation phase 4] 1/1 | answer loss=5.7153
+[checkpoint] Saved: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpgojbh3yb\checkpoints\update-0000004-phase-04
+[train] Complete. Saved: C:\Users\PC_4218_GD26\Desktop\codex\LatentMAS\tmp\xray-test-temp\tmpgojbh3yb\latest.json. Next: python run.py full
+Training already complete. Next: python run.py full
+test_all_phases_resume_validation_and_completed_noop (test_training_flow.TrainingFlowTests.test_all_phases_resume_validation_and_completed_noop) ... ok
+test_constrained_codebook_loss_and_diversity_entropy (test_v3_judge_and_diversity.JudgeAndV3Tests.test_constrained_codebook_loss_and_diversity_entropy) ... ERROR
+test_cot_anchor_and_repetition_penalty_decode (test_v3_judge_and_diversity.JudgeAndV3Tests.test_cot_anchor_and_repetition_penalty_decode) ... ERROR
+test_groq_client_mock_and_retry_on_429 (test_v3_judge_and_diversity.JudgeAndV3Tests.test_groq_client_mock_and_retry_on_429) ... ok
+test_grpo_group_uses_groq_scores (test_v3_judge_and_diversity.JudgeAndV3Tests.test_grpo_group_uses_groq_scores) ... ERROR
+test_hybrid_reward_ordering_prevents_reward_hacking (test_v3_judge_and_diversity.JudgeAndV3Tests.test_hybrid_reward_ordering_prevents_reward_hacking) ... ok
+test_live_groq_api_if_key_configured (test_v3_judge_and_diversity.JudgeAndV3Tests.test_live_groq_api_if_key_configured) ... skipped 'Groq API key not configured in environment or ../groq-api.txt'
+test_parse_group_scores_and_clamping (test_v3_judge_and_diversity.JudgeAndV3Tests.test_parse_group_scores_and_clamping) ... ok
+test_corrupt_codes_changes_sequence (test_v4_objectives.V4ObjectivesTests.test_corrupt_codes_changes_sequence) ... ok
+test_counterfactual_and_teacher_losses_finite_grads (test_v4_objectives.V4ObjectivesTests.test_counterfactual_and_teacher_losses_finite_grads) ... ERROR
+test_frequency_penalty_breaks_greedy_ping_pong (test_v4_objectives.V4ObjectivesTests.test_frequency_penalty_breaks_greedy_ping_pong) ... ok
+test_grpo_uncertain_judge_gating_and_cf_bonus (test_v4_objectives.V4ObjectivesTests.test_grpo_uncertain_judge_gating_and_cf_bonus) ... ERROR
+test_stream_decode_passes_frequency_penalty (test_v4_objectives.VllmFreqPenaltyTest.test_stream_decode_passes_frequency_penalty) ... ok
+test_symmetric_counterfactual_and_state_repulsion_bottleneck_true (test_v5_objectives.V5ObjectivesTests.test_symmetric_counterfactual_and_state_repulsion_bottleneck_true) ... ERROR
+test_answer_logit_cf_and_prefix_info_gain_grads (test_v6_objectives.V6ObjectivesTests.test_answer_logit_cf_and_prefix_info_gain_grads) ... ERROR
+test_no_repeat_ngram_blocks_three_gram_cycle_without_blocking_stop (test_v6_objectives.V6ObjectivesTests.test_no_repeat_ngram_blocks_three_gram_cycle_without_blocking_stop) ... ok
+test_pure_llm_judge_reward_not_capped_at_six (test_v6_objectives.V6ObjectivesTests.test_pure_llm_judge_reward_not_capped_at_six) ... ok
+test_bad_code_unlikelihood_and_grpo_cot_anchor (test_v7_objectives.V7ObjectivesTests.test_bad_code_unlikelihood_and_grpo_cot_anchor) ... ERROR
+test_blocked_prompt_indices_modes (test_v7_objectives.V7ObjectivesTests.test_blocked_prompt_indices_modes) ... ok
+test_decode_masked_answer_matches_4d_attention_bias (test_v7_objectives.V7ObjectivesTests.test_decode_masked_answer_matches_4d_attention_bias) ... ERROR
+test_trained_text_in_conditions (test_v7_objectives.V7ObjectivesTests.test_trained_text_in_conditions) ... ok
+test_exact_arithmetic_and_fractions (test_verifier.VerifierTests.test_exact_arithmetic_and_fractions) ... ok
+test_intervals_ratios_tuples_and_functions (test_verifier.VerifierTests.test_intervals_ratios_tuples_and_functions) ... ok
+test_mismatches_and_malformed_inputs (test_verifier.VerifierTests.test_mismatches_and_malformed_inputs) ... ok
+test_prose_extraction_and_bold_answer (test_verifier.VerifierTests.test_prose_extraction_and_bold_answer) ... ok
+test_v4_discovered_format_cases (test_verifier.VerifierTests.test_v4_discovered_format_cases) ... ok
+test_bad_token_fails_instead_of_saving_success (test_vllm.StreamTests.test_bad_token_fails_instead_of_saving_success) ... ok
+test_cyclic_donor_ignores_completion_order_and_skips_empty (test_vllm.StreamTests.test_cyclic_donor_ignores_completion_order_and_skips_empty) ... ok
+test_cyclic_donors_are_unique_and_never_self_for_dense_set (test_vllm.StreamTests.test_cyclic_donors_are_unique_and_never_self_for_dense_set) ... ok
+test_delta_ttft_skips_empty_updates (test_vllm.StreamTests.test_delta_ttft_skips_empty_updates) ... ok
+test_incomplete_stream_fails (test_vllm.StreamTests.test_incomplete_stream_fails) ... ok
+test_intervention_length_donor_and_empty_cases (test_vllm.StreamTests.test_intervention_length_donor_and_empty_cases) ... ok
+test_omitted_immediate_stop_is_valid_without_invented_ttft (test_vllm.StreamTests.test_omitted_immediate_stop_is_valid_without_invented_ttft) ... ok
+[saved vLLM] trained_abstract 1/1 | 0.00s | 4 tokens
+[saved vLLM] repeated 1/1 | 0.00s | 2 tokens
+test_worker_keeps_two_token_phases_and_shuts_down (test_vllm.StreamTests.test_worker_keeps_two_token_phases_and_shuts_down) ... ok
+
+======================================================================
+ERROR: test_balanced_loss_weights_answer_and_abstract (test_grpo.GrpoAndProtocolV2Tests.test_balanced_loss_weights_answer_and_abstract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpu2nmyr76\\base\\model.safetensors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\Desktop\abstract-cot\Abstract-CoT\tests\test_grpo.py", line 58, in test_balanced_loss_weights_answer_and_abstract
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpu2nmyr76\\base\\model.safetensors'
+
+======================================================================
+ERROR: test_decode_batch_min_tokens_and_constrained_log_probs (test_grpo.GrpoAndProtocolV2Tests.test_decode_batch_min_tokens_and_constrained_log_probs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpunz41zre\\base\\model.safetensors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\Desktop\abstract-cot\Abstract-CoT\tests\test_grpo.py", line 75, in test_decode_batch_min_tokens_and_constrained_log_probs
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpunz41zre\\base\\model.safetensors'
+
+======================================================================
+ERROR: test_grpo_kl_zero_and_checkpoint_resume (test_grpo.GrpoAndProtocolV2Tests.test_grpo_kl_zero_and_checkpoint_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpvq77lmbp\\base\\model.safetensors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\Desktop\abstract-cot\Abstract-CoT\tests\test_grpo.py", line 106, in test_grpo_kl_zero_and_checkpoint_resume
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpvq77lmbp\\base\\model.safetensors'
+
+======================================================================
+ERROR: test_constrained_codebook_loss_and_diversity_entropy (test_v3_judge_and_diversity.JudgeAndV3Tests.test_constrained_codebook_loss_and_diversity_entropy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmp7enjpmo4\\base\\model.safetensors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\Desktop\abstract-cot\Abstract-CoT\tests\test_v3_judge_and_diversity.py", line 78, in test_constrained_codebook_loss_and_diversity_entropy
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmp7enjpmo4\\base\\model.safetensors'
+
+======================================================================
+ERROR: test_cot_anchor_and_repetition_penalty_decode (test_v3_judge_and_diversity.JudgeAndV3Tests.test_cot_anchor_and_repetition_penalty_decode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmp5vx209r_\\base\\model.safetensors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\Desktop\abstract-cot\Abstract-CoT\tests\test_v3_judge_and_diversity.py", line 102, in test_cot_anchor_and_repetition_penalty_decode
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmp5vx209r_\\base\\model.safetensors'
+
+======================================================================
+ERROR: test_grpo_group_uses_groq_scores (test_v3_judge_and_diversity.JudgeAndV3Tests.test_grpo_group_uses_groq_scores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpx3u6mt2x\\base\\model.safetensors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\Desktop\abstract-cot\Abstract-CoT\tests\test_v3_judge_and_diversity.py", line 122, in test_grpo_group_uses_groq_scores
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpx3u6mt2x\\base\\model.safetensors'
+
+======================================================================
+ERROR: test_counterfactual_and_teacher_losses_finite_grads (test_v4_objectives.V4ObjectivesTests.test_counterfactual_and_teacher_losses_finite_grads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpeb_rud5_\\base\\model.safetensors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\Desktop\abstract-cot\Abstract-CoT\tests\test_v4_objectives.py", line 56, in test_counterfactual_and_teacher_losses_finite_grads
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpeb_rud5_\\base\\model.safetensors'
+
+======================================================================
+ERROR: test_grpo_uncertain_judge_gating_and_cf_bonus (test_v4_objectives.V4ObjectivesTests.test_grpo_uncertain_judge_gating_and_cf_bonus)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpjnczx21i\\base\\model.safetensors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\Desktop\abstract-cot\Abstract-CoT\tests\test_v4_objectives.py", line 90, in test_grpo_uncertain_judge_gating_and_cf_bonus
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpjnczx21i\\base\\model.safetensors'
+
+======================================================================
+ERROR: test_symmetric_counterfactual_and_state_repulsion_bottleneck_true (test_v5_objectives.V5ObjectivesTests.test_symmetric_counterfactual_and_state_repulsion_bottleneck_true)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpvpfvm9i6\\base\\model.safetensors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\Desktop\abstract-cot\Abstract-CoT\tests\test_v5_objectives.py", line 17, in test_symmetric_counterfactual_and_state_repulsion_bottleneck_true
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpvpfvm9i6\\base\\model.safetensors'
+
+======================================================================
+ERROR: test_answer_logit_cf_and_prefix_info_gain_grads (test_v6_objectives.V6ObjectivesTests.test_answer_logit_cf_and_prefix_info_gain_grads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpunf429xs\\base\\model.safetensors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\Desktop\abstract-cot\Abstract-CoT\tests\test_v6_objectives.py", line 31, in test_answer_logit_cf_and_prefix_info_gain_grads
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmpunf429xs\\base\\model.safetensors'
+
+======================================================================
+ERROR: test_bad_code_unlikelihood_and_grpo_cot_anchor (test_v7_objectives.V7ObjectivesTests.test_bad_code_unlikelihood_and_grpo_cot_anchor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmp66w9sj3z\\base\\model.safetensors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\Desktop\abstract-cot\Abstract-CoT\tests\test_v7_objectives.py", line 92, in test_bad_code_unlikelihood_and_grpo_cot_anchor
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmp66w9sj3z\\base\\model.safetensors'
+
+======================================================================
+ERROR: test_decode_masked_answer_matches_4d_attention_bias (test_v7_objectives.V7ObjectivesTests.test_decode_masked_answer_matches_4d_attention_bias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmp4lck3qxv\\base\\model.safetensors'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\PC_4218_GD26\Desktop\abstract-cot\Abstract-CoT\tests\test_v7_objectives.py", line 50, in test_decode_masked_answer_matches_4d_attention_bias
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\PC_4218_GD26\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 5] Eri�im engellendi: 'C:\\Users\\PC_4218_GD26\\Desktop\\codex\\LatentMAS\\tmp\\xray-test-temp\\tmp4lck3qxv\\base\\model.safetensors'
+
+----------------------------------------------------------------------
+Ran 59 tests in 2.575s
+
+FAILED (errors=12, skipped=1)

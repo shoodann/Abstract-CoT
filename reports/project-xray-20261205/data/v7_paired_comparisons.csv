@@ -1,0 +1,7 @@
+﻿comparison,n,a_only,b_only,exact_two_sided_p
+trained_direct__original_direct,100,10,8,0.8145294189453125
+trained_text__original_text,100,3,11,0.057373046875
+trained_abstract__repeated,100,2,9,0.0654296875
+trained_abstract__random,100,6,0,0.03125
+trained_abstract__shuffled,100,4,1,0.375
+trained_abstract__other_question,100,7,3,0.34375

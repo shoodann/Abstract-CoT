@@ -123,3 +123,14 @@ Artefakt yolu:
 
 
 
+
+
+## 2026-12-05 — Proje röntgeni ve v7 main birleşimi
+
+- experiment-v7 (`63118cc`) main ile birleştirildi; genel EEG değişiklikleri ayrı committe korundu.
+- Pilot-002 → v7 için teknik/sezgisel, aynı 16 bölümlü PDF raporlar ve denetlenebilir veri paketi oluşturuldu.
+- 4.400 vLLM cevabının kayıt/etiket kökeni çıkarıldı; 500 maskeli HF kayıt ayrıca kontrol edildi. Bütün yanıtların bu turda elle yeniden notlandırıldığı iddia edilmedi.
+- Günlüklerden metrikler yeniden hesaplandı; gerçek aynı-soru örnekleri ve altı grafik eklendi.
+- V7’de metinsel becerinin toparlanması ile abstract kanalın yararlı olması ayrıldı; sayı maskesinin dolaylı yolları ve RL politikası uyumsuzluğu raporlandı.
+- Yeni GPU koşusu açılmadı, deney kodu değiştirilmedi. CPU testlerinde Windows açık dosya temizliği ERROR’ları saklandı; bağımsız küçük maske kontrolü geçti.
+- Çıktılar: `output/pdf/` ve `reports/project-xray-20261205/`.

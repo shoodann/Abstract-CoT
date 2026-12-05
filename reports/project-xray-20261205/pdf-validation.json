@@ -1,0 +1,38 @@
+{
+  "sezgisel": {
+    "pages": 25,
+    "bytes": 586929,
+    "total_characters": 45695,
+    "replacement_glyphs": 0,
+    "out_of_margin_text": [],
+    "minimum_body_characters": 296,
+    "bookmarks": 16,
+    "sha256": "db8762716a879ea9e3f9345f79a6a6ddb910e0754f90299f844c5aea9a9bc572",
+    "image_bounds_ok": true,
+    "section_page_map_ok": true
+  },
+  "teknik": {
+    "pages": 27,
+    "bytes": 600237,
+    "total_characters": 55610,
+    "replacement_glyphs": 0,
+    "out_of_margin_text": [],
+    "minimum_body_characters": 542,
+    "bookmarks": 16,
+    "sha256": "a881cea75e6c0656a9aa20066b353f26172c749a127fd4f0bc13157d92f0d6d5",
+    "image_bounds_ok": true,
+    "section_page_map_ok": true
+  },
+  "inspection": "Every final page was rendered and reviewed in contact sheets; selected chart, example and audit pages were reviewed at full size. No clipped text/images or replacement glyphs found.",
+  "data_checks": {
+    "v4_to_v7_same_100_ids": true,
+    "v65_same_100_ids": true,
+    "per_condition_rows_unique_expected_equal": true,
+    "vllm_answer_hashes": 4400,
+    "masked_hf_answer_hashes": 500,
+    "independent_human_regrade_of_all_answers": false,
+    "new_gpu_run": false,
+    "mask_probe_passed": true,
+    "cpu_suite": "59 attempted, 46 normally completed, 12 Windows mapped-file cleanup errors, 1 skipped"
+  }
+}

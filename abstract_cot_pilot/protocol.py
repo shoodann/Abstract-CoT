@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 PROMPT, COT, BEGIN, ABS, END, ANSWER = range(6)
-CONDITIONS = ('original_direct', 'original_text', 'trained_abstract', 'trained_direct')
+CONDITIONS = ('original_direct', 'original_text', 'trained_abstract', 'trained_direct', 'trained_text')
 SYSTEM = 'You solve mathematical problems carefully and accurately.'
 DIRECT = 'Return your final answer without explaining your reasoning.'
 TEXT = 'Work through the problem carefully, then give your final answer.'
@@ -83,11 +83,15 @@ def layout(prompt, cot, codes, begin, end, answer, eos, bottleneck, supervise_de
     return ids, segments, targets
 
 
-def allowed_edge(q, k, segments, bottleneck):
+def allowed_edge(q, k, segments, bottleneck, blocked_cols=None):
     if k > q:
         return False
     # END predicts the first answer token under shifted causal loss; BEGIN must not leak COT when codes=[].
-    return not (bottleneck and segments[q] in (END, ANSWER) and segments[k] in (COT, BEGIN))
+    if bottleneck and segments[q] in (END, ANSWER) and segments[k] in (COT, BEGIN):
+        return False
+    if blocked_cols and segments[q] in (END, ANSWER) and k in blocked_cols:
+        return False
+    return True
 
 
 def read_jsonl(path):

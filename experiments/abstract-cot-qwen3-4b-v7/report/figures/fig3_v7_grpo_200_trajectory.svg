@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" style="background:#ffffff;font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+<text x="480.0" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">v7 Pure-LLM GRPO (200 Adım): Güçlü CF Kazancı (+1.48) ama KL=59.3 Sıçraması</text>
+<text x="480.0" y="50" text-anchor="middle" font-size="12.2" fill="#4B5563">199/200 güncelleme · 26/1200 (%2.2) doğru rollout · judge=140.1s · GPU=1848.1s · max KL=59.32</text>
+<line x1="70" y1="340.0" x2="915" y2="340.0" stroke="#E5E7EB"/>
+<text x="62" y="344.0" text-anchor="end" font-size="11" fill="#6B7280">0</text>
+<line x1="70" y1="273.5" x2="915" y2="273.5" stroke="#E5E7EB"/>
+<text x="62" y="277.5" text-anchor="end" font-size="11" fill="#6B7280">25</text>
+<line x1="70" y1="207.0" x2="915" y2="207.0" stroke="#E5E7EB"/>
+<text x="62" y="211.0" text-anchor="end" font-size="11" fill="#6B7280">50</text>
+<line x1="70" y1="140.5" x2="915" y2="140.5" stroke="#E5E7EB"/>
+<text x="62" y="144.5" text-anchor="end" font-size="11" fill="#6B7280">75</text>
+<line x1="70" y1="74.0" x2="915" y2="74.0" stroke="#E5E7EB"/>
+<text x="62" y="78.0" text-anchor="end" font-size="11" fill="#6B7280">100</text>
+<text x="154.5" y="358" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Adım 1-40</text>
+<text x="154.5" y="374" text-anchor="middle" font-size="9.8" fill="#065F46">ok=2.9% abs=71.3 uniq=38.3</text>
+<text x="323.5" y="358" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Adım 41-80</text>
+<text x="323.5" y="374" text-anchor="middle" font-size="9.8" fill="#065F46">ok=1.2% abs=87.7 uniq=43.6</text>
+<text x="492.5" y="358" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Adım 81-120</text>
+<text x="492.5" y="374" text-anchor="middle" font-size="9.8" fill="#065F46">ok=3.3% abs=88.3 uniq=43.4</text>
+<text x="661.5" y="358" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Adım 121-160</text>
+<text x="661.5" y="374" text-anchor="middle" font-size="9.8" fill="#065F46">ok=1.7% abs=88.2 uniq=42.7</text>
+<text x="830.5" y="358" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Adım 161-200</text>
+<text x="830.5" y="374" text-anchor="middle" font-size="9.8" fill="#065F46">ok=1.7% abs=86.0 uniq=41.4</text>
+<polyline fill="none" stroke="#2563EB" stroke-width="2.8" points="154.5,150.4 323.5,106.8 492.5,105.2 661.5,105.5 830.5,111.3"/>
+<circle cx="154.5" cy="150.4" r="4.5" fill="#2563EB"/>
+<circle cx="323.5" cy="106.8" r="4.5" fill="#2563EB"/>
+<circle cx="492.5" cy="105.2" r="4.5" fill="#2563EB"/>
+<circle cx="661.5" cy="105.5" r="4.5" fill="#2563EB"/>
+<circle cx="830.5" cy="111.3" r="4.5" fill="#2563EB"/>
+<polyline fill="none" stroke="#10B981" stroke-width="2.8" points="154.5,238.1 323.5,224.0 492.5,224.7 661.5,226.5 830.5,230.0"/>
+<circle cx="154.5" cy="238.1" r="4.5" fill="#10B981"/>
+<circle cx="323.5" cy="224.0" r="4.5" fill="#10B981"/>
+<circle cx="492.5" cy="224.7" r="4.5" fill="#10B981"/>
+<circle cx="661.5" cy="226.5" r="4.5" fill="#10B981"/>
+<circle cx="830.5" cy="230.0" r="4.5" fill="#10B981"/>
+<polyline fill="none" stroke="#F59E0B" stroke-width="2.8" points="154.5,332.2 323.5,336.7 492.5,331.1 661.5,335.6 830.5,335.6"/>
+<circle cx="154.5" cy="332.2" r="4.5" fill="#F59E0B"/>
+<circle cx="323.5" cy="336.7" r="4.5" fill="#F59E0B"/>
+<circle cx="492.5" cy="331.1" r="4.5" fill="#F59E0B"/>
+<circle cx="661.5" cy="335.6" r="4.5" fill="#F59E0B"/>
+<circle cx="830.5" cy="335.6" r="4.5" fill="#F59E0B"/>
+<text x="480.0" y="404" text-anchor="middle" font-size="11.5" fill="#374151">Mavi: Ort. Abstract Uzunluk (~85t) · Yeşil: Ort. Benzersiz Kod (~41) · Turuncu: Grup Doğruluk (%2.2)</text>
+</svg>

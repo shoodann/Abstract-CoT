@@ -1,0 +1,62 @@
+[
+  {
+    "condition": "original_direct",
+    "n": 100,
+    "mean_seconds": 5.309040010489698,
+    "mean_tokens": 740.57,
+    "mean_abstract_tokens": 0.0,
+    "mean_shared_preparation_seconds": 0.0,
+    "cost_scope": "whole question generation",
+    "accuracy": null,
+    "auto_accuracy": 0.68,
+    "review": "original_direct/manual-review.csv"
+  },
+  {
+    "condition": "original_text",
+    "n": 100,
+    "mean_seconds": 7.32875017868,
+    "mean_tokens": 1025.79,
+    "mean_abstract_tokens": 0.0,
+    "mean_shared_preparation_seconds": 0.0,
+    "cost_scope": "whole question generation",
+    "accuracy": null,
+    "auto_accuracy": 0.79,
+    "review": "original_text/manual-review.csv"
+  },
+  {
+    "condition": "trained_abstract",
+    "n": 100,
+    "mean_seconds": 1.6171073649199934,
+    "mean_tokens": 217.93,
+    "mean_abstract_tokens": 123.94,
+    "mean_shared_preparation_seconds": 0.0,
+    "cost_scope": "whole question generation",
+    "accuracy": null,
+    "auto_accuracy": 0.07,
+    "review": "trained_abstract/manual-review.csv"
+  },
+  {
+    "condition": "trained_direct",
+    "n": 100,
+    "mean_seconds": 5.876335178679986,
+    "mean_tokens": 822.65,
+    "mean_abstract_tokens": 0.0,
+    "mean_shared_preparation_seconds": 0.0,
+    "cost_scope": "whole question generation",
+    "accuracy": null,
+    "auto_accuracy": 0.7,
+    "review": "trained_direct/manual-review.csv"
+  },
+  {
+    "condition": "trained_text",
+    "n": 100,
+    "mean_seconds": 7.59413528554001,
+    "mean_tokens": 1060.22,
+    "mean_abstract_tokens": 0.0,
+    "mean_shared_preparation_seconds": 0.0,
+    "cost_scope": "whole question generation",
+    "accuracy": null,
+    "auto_accuracy": 0.71,
+    "review": "trained_text/manual-review.csv"
+  }
+]

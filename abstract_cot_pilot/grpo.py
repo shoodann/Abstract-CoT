@@ -9,8 +9,9 @@ import torch
 from torch.nn import functional as F
 
 from .judge import combine_hybrid_reward, score_group_with_groq
-from .modeling import corrupt_codes, decode, decode_batch, prompt_ids, sync
-from .protocol import ABSTRACT, append_jsonl, code_names, write_json
+from .modeling import (blocked_prompt_indices, corrupt_codes, cot_self_kl_loss, decode, decode_batch,
+                       decode_masked_answer, loss_many, make_cot_batch, prompt_ids, sync)
+from .protocol import ABSTRACT, ANSWER, END, PROMPT, append_jsonl, code_names, write_json
 from .verifier import verify_math_answer
 
 
@@ -44,19 +45,25 @@ def _constrained_log_probs(logits, targets, allowed_tensor, mask_stop_mask=None,
 
 
 def rollout_log_probs(model, rollout, abs_tensor, norm_tensor, stop_mask, min_abs_tokens):
-    """Single causal forward pass returning concatenated constrained token log-probs (abstract + answer)."""
+    """Single causal (or prompt-masked) forward pass returning concatenated constrained token log-probs."""
     device = model.device
     full_seq = rollout['abs_prefix'] + rollout['codes'] + [rollout['end_id']] + rollout['ans_tokens']
     ids = torch.tensor([full_seq], device=device, dtype=torch.long)
-    mask = torch.ones_like(ids)
-    base = model.get_base_model() if hasattr(model, 'get_base_model') else model
-    hidden = base.model(input_ids=ids, attention_mask=mask, use_cache=False).last_hidden_state[0]
-    head = model.get_output_embeddings()
-
+    b_cols = rollout.get('blocked_cols') or []
     n_prefix = len(rollout['abs_prefix'])
     n_abs = len(rollout['raw_abs'])
     n_codes = len(rollout['codes'])
     n_ans = len(rollout['ans_tokens'])
+    if b_cols:
+        from .modeling import attention_bias
+        from .protocol import ABS
+        segs = [PROMPT] * n_prefix + [ABS] * n_codes + [END] + [ANSWER] * n_ans
+        mask = attention_bias(segs, False, device, model.dtype, blocked_cols=b_cols)
+    else:
+        mask = torch.ones_like(ids)
+    base = model.get_base_model() if hasattr(model, 'get_base_model') else model
+    hidden = base.model(input_ids=ids, attention_mask=mask, use_cache=False).last_hidden_state[0]
+    head = model.get_output_embeddings()
 
     parts = []
     if n_abs > 0:
@@ -86,12 +93,18 @@ def score_rollout(ans_text, gold, ans_reason, code_len, empty_penalty):
 
 
 @torch.inference_mode()
-def _answer_mean_log_prob(model, prefix_no_codes, codes, end_id, ans_tokens, norm_tensor):
+def _answer_mean_log_prob(model, prefix_no_codes, codes, end_id, ans_tokens, norm_tensor, blocked_cols=None):
     if not ans_tokens:
         return 0.0
     seq = prefix_no_codes + codes + [end_id] + ans_tokens
     ids = torch.tensor([seq], device=model.device, dtype=torch.long)
-    mask = torch.ones_like(ids)
+    if blocked_cols:
+        from .modeling import attention_bias
+        from .protocol import ABS
+        segs = [PROMPT] * len(prefix_no_codes) + [ABS] * len(codes) + [END] + [ANSWER] * len(ans_tokens)
+        mask = attention_bias(segs, False, model.device, model.dtype, blocked_cols=blocked_cols)
+    else:
+        mask = torch.ones_like(ids)
     base = model.get_base_model() if hasattr(model, 'get_base_model') else model
     hidden = base.model(input_ids=ids, attention_mask=mask, use_cache=False).last_hidden_state[0]
     ans_start = len(prefix_no_codes) + len(codes)
@@ -103,7 +116,9 @@ def _answer_mean_log_prob(model, prefix_no_codes, codes, end_id, ans_tokens, nor
 def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begin, end, request_fn=None):
     group_size = int(cfg['grpo_group_size'])
     abs_allowed = code_ids + [end]
-    abs_prefix = prompt_ids(tokenizer, row['problem'], ABSTRACT) + [begin]
+    prompt_only = prompt_ids(tokenizer, row['problem'], ABSTRACT)
+    b_cols = blocked_prompt_indices(tokenizer, row['problem'], cfg, prompt_only)
+    abs_prefix = prompt_only + [begin]
     seeds = [int(cfg['seed']) + 100000 + step * 100 + g for g in range(group_size)]
     abs_seqs, abs_reasons = decode_batch(
         model, abs_prefix, abs_allowed, int(cfg['grpo_max_abstract_tokens']), {end},
@@ -123,15 +138,22 @@ def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begi
         raw_abs = abs_seqs[g]
         abs_reason = abs_reasons[g]
         codes = raw_abs[:-1] if (raw_abs and raw_abs[-1] == end) else list(raw_abs)
-        ans_prefix = abs_prefix + codes + [end]
-        ans_tokens, ans_info, _ = decode(
-            model, ans_prefix, normal_ids, max_ans, {tokenizer.eos_token_id},
-            sample=True, seed=seeds[g] + 50, temperature=temp_ans,
-        )
+        if b_cols:
+            ans_tokens, ans_info, _ = decode_masked_answer(
+                model, abs_prefix + codes, end, b_cols, normal_ids, max_ans, {tokenizer.eos_token_id},
+                sample=True, seed=seeds[g] + 50, temperature=temp_ans,
+            )
+        else:
+            ans_prefix = abs_prefix + codes + [end]
+            ans_tokens, ans_info, _ = decode(
+                model, ans_prefix, normal_ids, max_ans, {tokenizer.eos_token_id},
+                sample=True, seed=seeds[g] + 50, temperature=temp_ans,
+            )
         ans_text = tokenizer.decode(ans_tokens, skip_special_tokens=True)
         reward, detail = score_rollout(ans_text, row['gold'], ans_info['finish_reason'], len(codes), empty_penalty)
         rollouts.append({
             'abs_prefix': abs_prefix,
+            'blocked_cols': b_cols,
             'raw_abs': raw_abs,
             'codes': codes,
             'unique_codes': len(set(codes)),
@@ -166,76 +188,97 @@ def _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begi
                 r['verified'], r['ans_reason'], sc, len(r['codes']), r['unique_codes'], cfg,
             )
     cf_w = float(cfg.get('grpo_counterfactual_weight', 0.0))
-    if cf_w > 0:
+    gate_min = float(cfg.get('grpo_causal_gate_min_gain', 0.0))
+    if cf_w > 0 or gate_min > 0:
         norm_tensor = torch.tensor(normal_ids, device=model.device, dtype=torch.long)
         for g, r in enumerate(rollouts):
             if len(r['codes']) >= 4 and r['ans_tokens']:
                 shuf = corrupt_codes(r['codes'], code_ids, donor_codes=None, seed=seeds[g] + 999)
-                real_lp = _answer_mean_log_prob(model, abs_prefix, r['codes'], end, r['ans_tokens'], norm_tensor)
-                shuf_lp = _answer_mean_log_prob(model, abs_prefix, shuf, end, r['ans_tokens'], norm_tensor)
+                real_lp = _answer_mean_log_prob(model, abs_prefix, r['codes'], end, r['ans_tokens'], norm_tensor, blocked_cols=b_cols)
+                shuf_lp = _answer_mean_log_prob(model, abs_prefix, shuf, end, r['ans_tokens'], norm_tensor, blocked_cols=b_cols)
                 gain = real_lp - shuf_lp
                 r['cf_gain'] = gain
-                r['reward'] += cf_w * max(0.0, min(1.5, gain))
+                if gate_min > 0 and gain < gate_min:
+                    r['reward'] *= 0.5
+                if cf_w > 0:
+                    r['reward'] += cf_w * max(0.0, min(1.5, gain))
     for r in rollouts:
         r['judge_meta'] = judge_meta
     return rollouts
 
 
-def _grpo_update_step(model, optimizer, ref_snapshot, rollouts, cfg, abs_tensor, norm_tensor, stop_mask):
+def _grpo_update_step(model, optimizer, ref_snapshot, rollouts, cfg, abs_tensor, norm_tensor, stop_mask,
+                      cot_batch=None):
     rewards = [r['reward'] for r in rollouts]
     mean_r = sum(rewards) / len(rewards)
     var_r = sum((r - mean_r) ** 2 for r in rewards) / len(rewards)
     std_r = math.sqrt(var_r)
-    if std_r < 1e-6:
+    cot_anchor_w = float(cfg.get('grpo_cot_anchor_weight', 0.0))
+    has_rl = std_r >= 1e-6
+    if not has_rl and not (cot_anchor_w > 0 and cot_batch is not None):
         return {'skipped': True, 'mean_reward': mean_r, 'std_reward': std_r,
                 'loss': 0.0, 'kl': 0.0, 'grad_norm': 0.0}
 
-    advantages = [(r - mean_r) / std_r for r in rewards]
     min_abs = int(cfg.get('min_grpo_abstract_tokens', 0))
     kl_coef = float(cfg.get('grpo_kl_coef', 0.02))
     named_params = _trainable_state(model)
 
-    cur_snapshot = _snapshot_cpu(named_params)
     ref_log_probs = []
-    was_training = model.training
-    model.eval()
-    try:
-        _load_snapshot(named_params, ref_snapshot)
-        with torch.inference_mode():
-            for rollout in rollouts:
-                lp = rollout_log_probs(model, rollout, abs_tensor, norm_tensor, stop_mask, min_abs)
-                ref_log_probs.append(lp.detach())
-    finally:
-        _load_snapshot(named_params, cur_snapshot)
-        model.train(was_training)
+    if has_rl:
+        cur_snapshot = _snapshot_cpu(named_params)
+        was_training = model.training
+        model.eval()
+        try:
+            _load_snapshot(named_params, ref_snapshot)
+            with torch.inference_mode():
+                for rollout in rollouts:
+                    lp = rollout_log_probs(model, rollout, abs_tensor, norm_tensor, stop_mask, min_abs)
+                    ref_log_probs.append(lp.detach())
+        finally:
+            _load_snapshot(named_params, cur_snapshot)
+            model.train(was_training)
 
     optimizer.zero_grad(set_to_none=True)
     model.train()
     total_loss = 0.0
     total_kl = 0.0
     group_size = len(rollouts)
-    for g, rollout in enumerate(rollouts):
-        pol_lp = rollout_log_probs(model, rollout, abs_tensor, norm_tensor, stop_mask, min_abs)
-        if pol_lp.numel() == 0:
-            continue
-        ref_lp = ref_log_probs[g]
-        diff = ref_lp - pol_lp
-        # Schulman k3 unbiased non-negative KL estimator.
-        kl = diff.clamp(-20.0, 20.0).exp() - diff - 1.0
-        adv = advantages[g]
-        loss_g = (-(adv * pol_lp - kl_coef * kl).mean()) / group_size
-        if not torch.isfinite(loss_g):
-            raise FloatingPointError('Non-finite GRPO loss; stopped without corrupting weights.')
-        loss_g.backward()
-        total_loss += float(loss_g.item())
-        total_kl += float(kl.mean().item()) / group_size
+    if has_rl:
+        advantages = [(r - mean_r) / std_r for r in rewards]
+        for g, rollout in enumerate(rollouts):
+            pol_lp = rollout_log_probs(model, rollout, abs_tensor, norm_tensor, stop_mask, min_abs)
+            if pol_lp.numel() == 0:
+                continue
+            ref_lp = ref_log_probs[g]
+            diff = ref_lp - pol_lp
+            # Schulman k3 unbiased non-negative KL estimator.
+            kl = diff.clamp(-20.0, 20.0).exp() - diff - 1.0
+            adv = advantages[g]
+            loss_g = (-(adv * pol_lp - kl_coef * kl).mean()) / group_size
+            if not torch.isfinite(loss_g):
+                raise FloatingPointError('Non-finite GRPO loss; stopped without corrupting weights.')
+            loss_g.backward()
+            total_loss += float(loss_g.item())
+            total_kl += float(kl.mean().item()) / group_size
+
+    cot_loss_val = None
+    if cot_anchor_w > 0 and cot_batch is not None:
+        if str(cfg.get('cot_anchor_mode', 'ce')).lower() == 'self_kl':
+            c_loss, c_detail = cot_self_kl_loss(model, [cot_batch], normal_vocab_size=norm_tensor.shape[0] if norm_tensor.numel() else None)
+            cot_loss_val = float(c_detail['cot_self_kl'])
+        else:
+            c_loss, c_detail = loss_many(model, [cot_batch], False)
+            cot_loss_val = float(c_detail['answer_loss'])
+        if not torch.isfinite(c_loss):
+            raise FloatingPointError('Non-finite GRPO CoT anchor loss; stopped without corrupting weights.')
+        (cot_anchor_w * c_loss).backward()
 
     norm = torch.nn.utils.clip_grad_norm_([p for _, p in named_params], float(cfg['max_grad_norm']))
     if not torch.isfinite(norm):
         raise FloatingPointError('Non-finite GRPO gradient; optimizer step not applied.')
     optimizer.step()
-    return {'skipped': False, 'mean_reward': mean_r, 'std_reward': std_r,
-            'loss': total_loss, 'kl': total_kl, 'grad_norm': float(norm)}
+    return {'skipped': not has_rl, 'mean_reward': mean_r, 'std_reward': std_r,
+            'loss': total_loss, 'kl': total_kl, 'cot_anchor_loss': cot_loss_val, 'grad_norm': float(norm)}
 
 
 def smoke_grpo_step(model, embedding, tokenizer, row, cfg):
@@ -323,7 +366,10 @@ def run_grpo(model, embedding, tokenizer, train_rows, cfg, root, state, checkpoi
         sync()
         t0 = time.perf_counter()
         rollouts = _generate_group(model, tokenizer, row, cfg, step, code_ids, normal_ids, begin, end)
-        stats = _grpo_update_step(model, optimizer, ref_snapshot, rollouts, cfg, abs_tensor, norm_tensor, stop_mask)
+        use_self_kl = str(cfg.get('cot_anchor_mode', 'ce')).lower() == 'self_kl'
+        max_cot_tok = int(cfg.get('cot_anchor_max_tokens', 128 if use_self_kl else 0))
+        cot_batch = make_cot_batch(tokenizer, row, cfg, include_eos=not use_self_kl, max_cot_tokens=max_cot_tok) if float(cfg.get('grpo_cot_anchor_weight', 0.0)) > 0 else None
+        stats = _grpo_update_step(model, optimizer, ref_snapshot, rollouts, cfg, abs_tensor, norm_tensor, stop_mask, cot_batch=cot_batch)
         sync()
         elapsed = time.perf_counter() - t0
 

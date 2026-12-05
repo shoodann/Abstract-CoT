@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" style="background:#ffffff;font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+<text x="490.0" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">v7 Ön-Ablasyonu (5 Kol, N=480 / 50): Kısıtsız Çöküş ve Sayı-Maskeli Direnç</text>
+<text x="490" y="50" text-anchor="middle" font-size="12" fill="#4B5563">Sol: P3 SFT Trace Uzunluğu vs Test Greedy Uzunluğu (min=0 çöküşü) · Sağ: TA Doğruluk (%) ve trained_text Koruma (%/25, ref=20)</text>
+<text x="267.5" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">SFT P2/P3 Uzunluğu vs Test Greedy Uzunluğu (token)</text>
+<line x1="65" y1="350.0" x2="470" y2="350.0" stroke="#E5E7EB"/>
+<text x="57" y="354.0" text-anchor="end" font-size="10.5" fill="#6B7280">0</text>
+<line x1="65" y1="283.8" x2="470" y2="283.8" stroke="#E5E7EB"/>
+<text x="57" y="287.8" text-anchor="end" font-size="10.5" fill="#6B7280">10</text>
+<line x1="65" y1="217.5" x2="470" y2="217.5" stroke="#E5E7EB"/>
+<text x="57" y="221.5" text-anchor="end" font-size="10.5" fill="#6B7280">20</text>
+<line x1="65" y1="151.2" x2="470" y2="151.2" stroke="#E5E7EB"/>
+<text x="57" y="155.2" text-anchor="end" font-size="10.5" fill="#6B7280">30</text>
+<line x1="65" y1="85.0" x2="470" y2="85.0" stroke="#E5E7EB"/>
+<text x="57" y="89.0" text-anchor="end" font-size="10.5" fill="#6B7280">40</text>
+<rect x="73.5" y="341.4" width="20" height="8.6" rx="3" fill="#3B82F6" opacity="0.88"/>
+<text x="83.5" y="337.4" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">1.3</text>
+<rect x="95.5" y="346.7" width="20" height="3.3" rx="3" fill="#059669" opacity="0.88"/>
+<text x="105.5" y="342.7" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">0.5</text>
+<rect x="117.5" y="348.7" width="20" height="1.3" rx="3" fill="#DC2626" opacity="0.88"/>
+<text x="127.5" y="344.7" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">0.2</text>
+<text x="105.5" y="366" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">Arm1</text>
+<text x="105.5" y="379" text-anchor="middle" font-size="9.5" fill="#4B5563">Ctrl</text>
+<rect x="154.5" y="349.3" width="20" height="0.7" rx="3" fill="#3B82F6" opacity="0.88"/>
+<text x="164.5" y="345.3" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">0.1</text>
+<rect x="176.5" y="349.3" width="20" height="0.7" rx="3" fill="#059669" opacity="0.88"/>
+<text x="186.5" y="345.3" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">0.1</text>
+<rect x="198.5" y="349.9" width="20" height="0.1" rx="3" fill="#DC2626" opacity="0.88"/>
+<text x="208.5" y="345.9" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">0.0</text>
+<text x="186.5" y="366" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">Arm2</text>
+<text x="186.5" y="379" text-anchor="middle" font-size="9.5" fill="#4B5563">FullBlk</text>
+<rect x="235.5" y="157.2" width="20" height="192.8" rx="3" fill="#3B82F6" opacity="0.88"/>
+<text x="245.5" y="153.2" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">29.1</text>
+<rect x="257.5" y="210.2" width="20" height="139.8" rx="3" fill="#059669" opacity="0.88"/>
+<text x="267.5" y="206.2" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">21.1</text>
+<rect x="279.5" y="350.0" width="20" height="0.0" rx="3" fill="#DC2626" opacity="0.88"/>
+<text x="289.5" y="346.0" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">0.0</text>
+<text x="267.5" y="366" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">Arm3</text>
+<text x="267.5" y="379" text-anchor="middle" font-size="9.5" fill="#4B5563">NumMask</text>
+<rect x="316.5" y="345.4" width="20" height="4.6" rx="3" fill="#3B82F6" opacity="0.88"/>
+<text x="326.5" y="341.4" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">0.7</text>
+<rect x="338.5" y="349.3" width="20" height="0.7" rx="3" fill="#059669" opacity="0.88"/>
+<text x="348.5" y="345.3" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">0.1</text>
+<rect x="360.5" y="350.0" width="20" height="0.0" rx="3" fill="#DC2626" opacity="0.88"/>
+<text x="370.5" y="346.0" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">0.0</text>
+<text x="348.5" y="366" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">Arm4</text>
+<text x="348.5" y="379" text-anchor="middle" font-size="9.5" fill="#4B5563">Unlik</text>
+<rect x="397.5" y="297.0" width="20" height="53.0" rx="3" fill="#3B82F6" opacity="0.88"/>
+<text x="407.5" y="293.0" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">8.0</text>
+<rect x="419.5" y="304.9" width="20" height="45.0" rx="3" fill="#059669" opacity="0.88"/>
+<text x="429.5" y="300.9" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">6.8</text>
+<rect x="441.5" y="349.7" width="20" height="0.3" rx="3" fill="#DC2626" opacity="0.88"/>
+<text x="451.5" y="345.7" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">0.0</text>
+<text x="429.5" y="366" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">Arm5</text>
+<text x="429.5" y="379" text-anchor="middle" font-size="9.5" fill="#4B5563">Num+Unl</text>
+<text x="267.5" y="402" text-anchor="middle" font-size="10" fill="#374151">Mavi: SFT P2 · Yeşil: SFT P3 · Kırmızı: Test Greedy (≤0.2)</text>
+<text x="737.5" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">TA (% / 50) ve trained_text (% / 25) Koruma (Baz=80%)</text>
+<line x1="535" y1="350.0" x2="940" y2="350.0" stroke="#E5E7EB"/>
+<text x="527" y="354.0" text-anchor="end" font-size="10.5" fill="#6B7280">0%</text>
+<line x1="535" y1="291.1" x2="940" y2="291.1" stroke="#E5E7EB"/>
+<text x="527" y="295.1" text-anchor="end" font-size="10.5" fill="#6B7280">20%</text>
+<line x1="535" y1="232.2" x2="940" y2="232.2" stroke="#E5E7EB"/>
+<text x="527" y="236.2" text-anchor="end" font-size="10.5" fill="#6B7280">40%</text>
+<line x1="535" y1="173.3" x2="940" y2="173.3" stroke="#E5E7EB"/>
+<text x="527" y="177.3" text-anchor="end" font-size="10.5" fill="#6B7280">60%</text>
+<line x1="535" y1="114.4" x2="940" y2="114.4" stroke="#E5E7EB"/>
+<text x="527" y="118.4" text-anchor="end" font-size="10.5" fill="#6B7280">80%</text>
+<line x1="535" y1="114.4" x2="940" y2="114.4" stroke="#047857" stroke-dasharray="5,4" stroke-width="1.5"/>
+<rect x="545.5" y="302.9" width="28" height="47.1" rx="3" fill="#2563EB" opacity="0.88"/>
+<text x="559.5" y="298.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">16%</text>
+<rect x="577.5" y="220.4" width="28" height="129.6" rx="3" fill="#F59E0B" opacity="0.88"/>
+<text x="591.5" y="216.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">44%</text>
+<text x="575.5" y="366" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">Arm1</text>
+<text x="575.5" y="379" text-anchor="middle" font-size="9.5" fill="#4B5563">Ctrl</text>
+<rect x="626.5" y="344.1" width="28" height="5.9" rx="3" fill="#2563EB" opacity="0.88"/>
+<text x="640.5" y="340.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">2%</text>
+<rect x="658.5" y="244.0" width="28" height="106.0" rx="3" fill="#F59E0B" opacity="0.88"/>
+<text x="672.5" y="240.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">36%</text>
+<text x="656.5" y="366" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">Arm2</text>
+<text x="656.5" y="379" text-anchor="middle" font-size="9.5" fill="#4B5563">FullBlk</text>
+<rect x="707.5" y="314.7" width="28" height="35.3" rx="3" fill="#2563EB" opacity="0.88"/>
+<text x="721.5" y="310.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">12%</text>
+<rect x="739.5" y="185.1" width="28" height="164.9" rx="3" fill="#F59E0B" opacity="0.88"/>
+<text x="753.5" y="181.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">56%</text>
+<text x="737.5" y="366" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">Arm3</text>
+<text x="737.5" y="379" text-anchor="middle" font-size="9.5" fill="#4B5563">NumMask</text>
+<rect x="788.5" y="320.6" width="28" height="29.4" rx="3" fill="#2563EB" opacity="0.88"/>
+<text x="802.5" y="316.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">10%</text>
+<rect x="820.5" y="232.2" width="28" height="117.8" rx="3" fill="#F59E0B" opacity="0.88"/>
+<text x="834.5" y="228.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">40%</text>
+<text x="818.5" y="366" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">Arm4</text>
+<text x="818.5" y="379" text-anchor="middle" font-size="9.5" fill="#4B5563">Unlik</text>
+<rect x="869.5" y="326.4" width="28" height="23.6" rx="3" fill="#2563EB" opacity="0.88"/>
+<text x="883.5" y="322.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">8%</text>
+<rect x="901.5" y="208.7" width="28" height="141.3" rx="3" fill="#F59E0B" opacity="0.88"/>
+<text x="915.5" y="204.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">48%</text>
+<text x="899.5" y="366" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">Arm5</text>
+<text x="899.5" y="379" text-anchor="middle" font-size="9.5" fill="#4B5563">Num+Unl</text>
+<text x="737.5" y="402" text-anchor="middle" font-size="10" fill="#374151">Mavi: TA % · Turuncu: trained_text % · Kesikli Yeşil: Baz OT %80</text>
+</svg>

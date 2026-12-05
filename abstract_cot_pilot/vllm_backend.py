@@ -123,7 +123,7 @@ async def worker(job, output):
             async with semaphore:
                 start = time.perf_counter()
                 codes, code_info, code_prefix = [], {}, []
-                instruction = TEXT if condition == 'original_text' else DIRECT
+                instruction = TEXT if condition in ('original_text', 'trained_text') else DIRECT
                 prefix = prompt_ids(tokenizer, row['problem'], instruction)
                 if condition == 'trained_abstract' or condition in INTERVENTIONS:
                     begin, end = tokenizer.convert_tokens_to_ids(['<beginabstract>', '<endabstract>'])
@@ -147,7 +147,7 @@ async def worker(job, output):
                     code_info.update(code_tokens=len(codes), unique_codes=len(set(codes)),
                                      empty_abstract=not codes, forced_closure=code_info.get('finish_reason')=='length')
                     prefix = prefix+[begin]+codes+[end]
-                budget = job['cfg']['max_text_tokens'] if condition == 'original_text' else job['cfg']['max_answer_tokens']
+                budget = job['cfg']['max_text_tokens'] if condition in ('original_text', 'trained_text') else job['cfg']['max_answer_tokens']
                 tokens, metrics = await stream_decode(engine, prefix, normal, budget, {tokenizer.eos_token_id})
                 elapsed = time.perf_counter()-start
                 record = {'time': stamp(), 'id': row['id'], 'mode': condition, 'condition': condition,
@@ -303,8 +303,9 @@ def invoke(args):
     from transformers import AutoTokenizer
     from .modeling import prompt_ids
     tokenizer = AutoTokenizer.from_pretrained(bundle, local_files_only=True)
-    required = max(len(prompt_ids(tokenizer, row['problem'], TEXT if 'original_text' in conditions else DIRECT))
-                   + max(manifest['resolved_config']['max_text_tokens'] if 'original_text' in conditions else 0,
+    has_text_cond = any(c in conditions for c in ('original_text', 'trained_text'))
+    required = max(len(prompt_ids(tokenizer, row['problem'], TEXT if has_text_cond else DIRECT))
+                   + max(manifest['resolved_config']['max_text_tokens'] if has_text_cond else 0,
                          manifest['resolved_config']['max_answer_tokens']+manifest['resolved_config']['max_abstract_tokens']+2)
                    for row in rows)
     if required > args.max_model_len:
